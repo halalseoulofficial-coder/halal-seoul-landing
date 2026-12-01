@@ -233,3 +233,52 @@
 .bp .kr p.t{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.12em;color:#6b7280}
 .bp .kr a{display:block;border:1px solid #e7e9ee;border-radius:12px;padding:14px 16px;margin:0 0 10px;font-size:16px;font-weight:700;color:#1d4a38}
 .bp .kr a:hover{background:#F1F7F3}
+
+/* ---------- Halal check pages ---------- */
+.pg-check .hsm .chk{padding:56px 0 96px}
+.pg-check .hsm .chk .w{max-width:820px}
+.pg-check .hsm .crumb{font-size:14px;font-weight:600;color:var(--mute);margin-bottom:18px}
+.pg-check .hsm .crumb a{color:var(--g)}
+.pg-check .hsm .chk h1{font-size:clamp(30px,4.2vw,48px);line-height:1.18;letter-spacing:-.03em}
+.pg-check .hsm .chk h2{font-size:22px;letter-spacing:-.02em;margin:48px 0 12px}
+.pg-check .hsm .ko{margin-top:10px;font-size:16px;color:var(--mute)}
+.pg-check .hsm .lead2{margin-top:16px;font-size:17px;color:var(--mute);max-width:680px}
+.pg-check .hsm .vb{display:inline-block;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.06em;line-height:1.4;white-space:nowrap}
+.pg-check .hsm .vb.h{background:#E6F5EC;color:#11683A}
+.pg-check .hsm .vb.hi{background:#EEF8E4;color:#3F6B12}
+.pg-check .hsm .vb.m{background:#FFF3D6;color:#8A5A00}
+.pg-check .hsm .vb.x{background:#FDEAEA;color:#B42318}
+.pg-check .hsm .vcard{display:flex;gap:24px;align-items:flex-start;margin-top:28px;padding:26px 26px 22px;border-radius:20px;border:1px solid var(--line);border-left-width:6px}
+.pg-check .hsm .vcard.h{border-left-color:#2fa36b;background:#F4FBF7}
+.pg-check .hsm .vcard.hi{border-left-color:#7cb342;background:#F8FCF3}
+.pg-check .hsm .vcard.m{border-left-color:#e3982f;background:#FFFAEE}
+.pg-check .hsm .vcard.x{border-left-color:#d64f4a;background:#FEF6F6}
+.pg-check .hsm .vcard .vb{font-size:14px;padding:7px 16px}
+.pg-check .hsm .pimg{flex:none;width:120px;border-radius:12px;overflow:hidden;background:#fff}
+.pg-check .hsm .pimg img{display:block;width:100%;height:auto}
+.pg-check .hsm .ans{margin-top:14px;font-size:19px;font-weight:700;line-height:1.55;letter-spacing:-.01em}
+.pg-check .hsm .why{margin-top:10px;font-size:15px;color:#3d4a46}
+.pg-check .hsm .fixed{margin-top:14px;font-size:13px;font-weight:700;color:var(--mute)}
+.pg-check .hsm .sub{font-size:14px;color:var(--mute);margin-bottom:12px}
+.pg-check .hsm .ing{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.pg-check .hsm .ing li{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;line-height:1.5}
+.pg-check .hsm .lv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.pg-check .hsm .lv div{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.pg-check .hsm .lv p{margin-top:8px;font-size:14px;color:#3d4a46;line-height:1.6}
+.pg-check .hsm .cta{margin:44px 0 20px;background:var(--g);color:#fff;border-radius:20px;padding:28px 26px}
+.pg-check .hsm .cta b{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.pg-check .hsm .cta p{margin-top:6px;color:rgba(255,255,255,.8);font-size:15px}
+.pg-check .hsm .cta .stores{margin-top:20px}
+.pg-check .hsm .fine{font-size:13px;color:var(--mute);line-height:1.7}
+.pg-check .hsm .rel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pg-check .hsm .rel a{display:flex;flex-direction:column;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:border-color .2s}
+.pg-check .hsm .rel a:hover{border-color:var(--g)}
+.pg-check .hsm .rel b{font-size:16px;font-weight:700;line-height:1.4}
+.pg-check .hsm .rel small{font-size:13px;color:var(--mute)}
+.pg-check .hsm .rel.big{grid-template-columns:repeat(3,1fr)}
+.pg-check .hsm .all{margin-top:20px;font-weight:700;color:var(--g)}
+@media(max-width:700px){
+.pg-check .hsm .vcard{flex-direction:column;padding:20px}
+.pg-check .hsm .ans{font-size:17px}
+.pg-check .hsm .lv,.pg-check .hsm .rel,.pg-check .hsm .rel.big{grid-template-columns:1fr}
+}
