@@ -12,6 +12,7 @@
 #              "verdict": "h|hi|m|x", "note": "one line reason",
 #              "body": ["paragraph", ...],
 #              "ingredients": "원재료명 excerpt (Korean, as printed)", "contains": "밀, 우유", "facility": "제조시설 line (Korean) or null"}],
+#   "gallery": {"files": ["img file in img/", ...], "caption": "..."} | null,   # photos (reel thumbnails link to Instagram)
 #   "tip": {"color": "blue|amber|red", "title": "...", "text": "..."} | null,
 #   "outro": ["paragraph", ...],
 #   "checked": "Checked November 2026 at CU and GS25 in Seoul."
@@ -38,6 +39,8 @@ def render(d, P):
         P.tally(*t),
     ]
     parts += [P.p(x) for x in d.get('intro', [])]
+    if d.get('gallery'):
+        parts.append(P.gallery(d['gallery']['files'], d['gallery']['caption']))
     parts.append(P.h2('At a glance'))
     parts.append(P.vl([(i['verdict'], i['name'], i.get('note')) for i in items]))
     for n, i in enumerate(items, 1):

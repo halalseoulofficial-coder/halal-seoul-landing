@@ -61,7 +61,11 @@ UPDATED = '<div class="tip blue"><p class="t">Updated December 2026</p><p>We mov
 
 
 def ab(title):
-    return f'''<div class="ab"><p>{title}</p><p class="s">Scan the barcode with the Halal Seoul app and get HALAL / HARAM / MASHBOOH instantly.</p><p class="b"><a href="{AS}" target="_blank" rel="noopener">Download on App Store</a><a href="{GP}" target="_blank" rel="noopener">Get it on Google Play</a></p><p class="ig"><a href="{IG}" target="_blank" rel="noopener">Follow daily halal checks on Instagram @halalseoul</a></p></div>'''
+    return f'''<aside class="ab"><div class="ab-t"><span class="ab-k">Halal Seoul app · Free</span><p class="ab-h">{title}</p>
+<ul><li>Scan any Korean barcode or label</li><li>See the verdict and the exact ingredient behind it</li><li>Find halal restaurants and prayer rooms nearby</li></ul>
+<div class="ab-b"><a class="sb" href="{AS}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.4-3.67zM14.1 5.85c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.68-1.1 1.77-.96 2.81 1.02.08 2.06-.52 2.69-1.28z"/></svg><span><small>Download on the</small>App Store</span></a><a class="sb" href="{GP}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#00D7FE" d="M3.6 2.2c-.3.3-.4.7-.4 1.3v17c0 .6.1 1 .4 1.3l9.4-9.8z"/><path fill="#FFCE00" d="M16.2 15.2 13 12l3.2-3.2 3.9 2.2c1.1.6 1.1 1.7 0 2.3z"/><path fill="#FF3A44" d="M16.2 15.2 13 12l-9.4 9.8c.4.4 1 .4 1.6.1z"/><path fill="#00F076" d="M16.2 8.8 5.2 2.1c-.6-.4-1.2-.3-1.6.1L13 12z"/></svg><span><small>Get it on</small>Google Play</span></a></div>
+<a class="ab-ig" href="{IG}" target="_blank" rel="noopener">Daily halal checks on Instagram @halalseoul →</a></div>
+<div class="ab-p"><div class="phone"><img src="/img/app-screen-scan.jpg" alt="Halal Seoul app showing a HARAM verdict for a triangle kimbap" loading="lazy"></div></div></aside>'''
 
 def fine(t):
     return f'<p class="fine">{t}</p>'
@@ -78,6 +82,27 @@ def kr(*slugs):
 
 LABELS_LINK = 'How to Check if Korean Food Is Halal: Reading Korean Labels'
 
+
+REEL = {'b78a57117ed7b.jpg': 'DfKAWQKEsor', '2224d6aacc9ad.jpg': 'DeY8W8YIMO_', '99eb22b3d7bd0.jpg': 'DeRda5vpZdZ', 'dfe0dff6d6184.jpg': 'DeMTwU7k7cB',
+        'd1c986df11e52.jpg': 'Db8LIcWIP2e', 'b3923d44c9d0a.jpg': 'DdWIPghkY6j', '2227a4355437f.jpg': 'Dc8jYxsTvOd', 'e135de5904de4.jpg': 'DcI_QQTEV01',
+        'e1de0cd545347.jpg': 'DcVphVhkQ_p', '9a52b332e1a31.jpg': 'DcQf4f8Dry7', '117d6b13b95b9.jpg': 'DcyL_dHkUM4', '85a4ce3dc587b.jpg': 'Ddyqx4jkcwc',
+        '9ac18344bf23c.jpg': 'DdllBhnkVOr', '5d87f1535b7ce.jpg': 'DdgIcTCokZ-', '19cff6068b1c2.jpg': 'DdthMHokztl'}
+
+def _shot(f, alt):
+    r = REEL.get(f)
+    inner = f'<img src="/img/{f}" alt="{alt}" loading="lazy">' + ('<span class="play">▶</span>' if r else '')
+    return f'<a class="sh" href="https://www.instagram.com/reel/{r}/" target="_blank" rel="noopener">{inner}</a>' if r else f'<span class="sh">{inner}</span>'
+
+def gallery(files, caption, alt='Halal Seoul check at a Korean convenience store'):
+    return f'<figure class="gal n{len(files)}"><div>' + ''.join(_shot(f, alt) for f in files) + f'</div><figcaption>{caption}</figcaption></figure>'
+
+def reelcard(f, title, text, alt='Halal Seoul check at a Korean convenience store'):
+    r = REEL.get(f)
+    tag = 'a' if r else 'div'
+    href = f' href="https://www.instagram.com/reel/{r}/" target="_blank" rel="noopener"' if r else ''
+    more = '<span class="go">Watch on Instagram →</span>' if r else ''
+    return f'<{tag} class="rc"{href}><img src="/img/{f}" alt="{alt}" loading="lazy"><span><b>{title}</b><span class="tx">{text}</span>{more}</span></{tag}>'
+
 # ------------------------------------------------------------------ posts
 buldak = ''.join([
     hero('cover-buldak-v2.jpg', 'Is Buldak halal in Korea - halal check for Muslim travelers'),
@@ -88,9 +113,11 @@ buldak = ''.join([
     p("Buldak is the first thing many Muslim travelers want to try in Korea. But the pack on a Korean convenience store shelf is not always the same product you buy back home. Here's what we found when we read the actual Korean labels, so you can decide before you buy."),
     h2('Is Buldak halal in Korea?'),
     p('We checked 4 Buldak products sold at CU and GS25. All 4 are mashbooh (doubtful) by our standard: chicken with an unknown slaughter method, meat-named flavoring and added ethanol with no amount listed.'),
+    reelcard('9a52b332e1a31.jpg', '4 Buldak, zero halal?', 'Our quick check of the Buldak tteokbokki range at a Seoul convenience store.'),
     vl([('m', 'Buldak Tteokbokki Original'), ('m', 'Carbo Buldak Tteokbokki'), ('m', 'Carbo Buldak Napjak Dangmyeon'), ('m', 'Rose Buldak Tteokbokki')]),
     tip('amber', '💡 Bought Buldak back home?', "Many Muslims know Buldak from halal-labelled packs sold in their own countries. Those aren't always the same product as the Korean domestic pack. Always check the label of the exact pack in your hand."),
     h2('5 new Korean ramen cups: halal or haram?'),
+    gallery(['d1c986df11e52.jpg', '9ac18344bf23c.jpg'], 'The new ramen cups and our GS25 ramen check. Tap a photo to watch the reel.'),
     vl([('hi', 'Ari Vongole', 'Made in a facility that also handles pork'), ('hi', 'Ari Pepper Rapokki', 'Made in a facility that also handles pork'),
         ('m', 'Ari Truffle Bulgogi', 'Contains beef (slaughter method unknown)'), ('m', 'Tangle Garlic Shrimp Pasta', 'Contains beef / chicken and meat-named flavoring'),
         ('m', 'Tangle Tomato Pasta', 'Contains chicken and meat-named flavoring')]),
@@ -113,6 +140,7 @@ drinks = ''.join([
     tally(10, 9, 1, 0),
     UPDATED,
     p("You'll pass a CU or GS25 on almost every street in Korea. We scanned their most popular drinks and read the Korean labels for you, so you can grab one without guessing."),
+    gallery(['e1de0cd545347.jpg', '85a4ce3dc587b.jpg', '19cff6068b1c2.jpg'], 'Drinks, coffee and flavored milk we checked at CU and GS25. Tap a photo to watch the reel.'),
     h2('Soft drinks and iced tea'),
     vl([('h', 'Boseong Black Tea Iced Tea, Peach'), ('h', 'Vilac Sikhye', 'Traditional Korean rice punch'), ('h', 'Powerade'),
         ('h', 'Galamandeun Bae', 'Crushed pear juice'), ('hi', 'Jeju Green Citrus Tealog Iced Tea', 'Made in a facility that also handles pork'),
@@ -126,6 +154,7 @@ drinks = ''.join([
         ('hi', 'The Danbaek Strawberry', 'Made in a facility that also handles pork'), ('hi', 'TAKE FIT MAX Chocolate', 'Made in a facility that also handles pork'),
         ('hi', 'Selex Pro-fit Banana', 'Made in a facility that also handles pork'), ('hi', 'Dr.You Pro Protein 40', 'Made in a facility that also handles pork')]),
     h2('Yogurt and drinking yogurt'),
+    reelcard('117d6b13b95b9.jpg', 'Korean yogurt: halal or haram?', 'The probiotic yogurts and drinking yogurts from this list, checked on camera.'),
     vl([('h', 'Maeil Bio Probiotic Strawberry Yogurt'), ('h', 'Pulmuone Danone YoPro'), ('hi', 'Yoplait Probiotics Strawberry', 'Made in a facility that also handles beef / chicken'),
         ('hi', 'Denmark Drinking Yogurt Apple', 'Made in a facility that also handles pork'), ('hi', 'Biyott Choco Ring', 'Made in a facility that also handles pork')]),
     tip('amber', '💡 How to spot it yourself', f"Look for {kw('혼입가능성')} (possibility of mixing) on the back label. That's where cross-contamination warnings usually appear."),
@@ -143,16 +172,19 @@ snacks = ''.join([
     tally(6, 2, 3, 1),
     UPDATED,
     p("Korean convenience store snacks are one of the best parts of a trip to Korea. Here's what we found after reading the labels of popular snacks, protein breads and sandwiches at GS25 and CU."),
+    gallery(['b3923d44c9d0a.jpg', '99eb22b3d7bd0.jpg', '2224d6aacc9ad.jpg'], 'Snack aisles at GS25 and 7-Eleven. Tap a photo to watch the reel.'),
     h2('Snacks and chips'),
     vl([('h', 'CON-CHO'), ('h', 'CON-PEACHO Pistachio'), ('h', 'Honey Butter Chip'), ('m', 'Crown C Corn Chips', 'Contains beef (slaughter method unknown)'),
         ('m', 'Potato Chips Kyochon Ganjang Chicken Flavor', 'Contains chicken (slaughter method unknown)')]),
     tip('blue', '✈️ Souvenir idea', 'Looking for snacks to bring home? Con-Cho and Honey Butter Chip passed our check and are easy to find at CU, GS25 and supermarkets across Korea.'),
     h2('Protein bread at GS25 (Nuldam)'),
+    reelcard('5ccd937167e29.jpg', 'Korean protein bread: halal or not?', 'Same brand, same shelf, different factory notices.'),
     p('All four come from the same brand, but the results split down the middle.'),
     vl([('h', 'Chewy Dark Chocolate Bread', 'Nuldam high-protein, low-sugar'), ('h', 'Belly Button Bagel, Onion', 'Nuldam high-protein, low-sugar'),
         ('hi', 'Chocolate Castella', 'Made in a facility that also handles pork'), ('hi', 'Almond Hazelnut Donut Cake', 'Made in a facility that also handles pork')]),
     tip('red', '⚠️ Same brand, different factory', f'Two of the breads say {kw("돼지고기를 사용한 제품과 같은 제조시설에서 제조")} on the back: "made in the same facility as products that use pork." Same brand doesn\'t mean same factory, so check every pack.'),
     h2('Sandwiches and triangle kimbap at CU'),
+    reelcard('19007315f0e89.jpg', 'Sandwiches and samgak kimbap', 'The quick meals most travelers grab, and why most of them are a no.'),
     vl([('h', 'Delicious Gonyak Jelly – Lychee'), ('m', 'Jeonju-style Bibim Gochujang Triangle Kimbap', 'Contains non-halal-slaughtered meat'),
         ('x', 'Ham and Cheese Toast', 'Contains pork (ham)')]),
     tip('amber', '💡 Need a quick meal?', 'Most convenience store sandwiches contain ham or are made near pork products. For a quick meal between sightseeing, triangle kimbap with seafood or vegetable fillings is worth checking first, but read the label every time.'),
@@ -175,6 +207,7 @@ labels = ''.join([
     wt([('돼지고기', 'Pork'), ('돼지', 'Pig (as in 돼지기름, pork fat)'), ('라드', 'Lard'), ('주정 · 알코올', 'Ethanol · alcohol'), ('맛술 · 미림', 'Cooking wine · mirin'),
         ('쇠고기 · 소고기', 'Beef'), ('닭고기', 'Chicken'), ('젤라틴', 'Gelatin (source matters)')]),
     tip('amber', '💡 Shortcut', f"Korean labels also have an allergen box {kw('알레르기 유발물질')} that lists {kw('돼지고기')}, {kw('쇠고기')} and {kw('닭고기')} when they're used. It's the fastest way to spot animal ingredients."),
+    reelcard('b3eab214ad5cf.jpg', 'I scanned 6 items. Only 3 were halal.', 'What reading real labels at a Seoul convenience store looks like.'),
     h2('Step 2. Find the same-facility notice'),
     p("This is the part most people miss. It's usually in small print near the customer service phone number, not in the ingredient list. Look for lines like:"),
     wt([('돼지고기를 사용한 제품과 같은 제조시설에서 제조', 'Made in the same facility as products using pork'), ('혼입될 수 있습니다', 'May be mixed in'), ('혼입가능성', 'Possibility of mixing')]),
@@ -186,6 +219,7 @@ labels = ''.join([
         ('h', 'None of the above, in the ingredients or the facility notice')]),
     h2('Why a shared-facility warning is not haram on its own'),
     p("Scholars differ on this. Some accept shared production lines with proper cleaning; others avoid any product made near pork. A shared-facility line on the label tells you the factory is shared, not that pork is in the product. So we don't call it haram. We mark it HALAL INGREDIENTS with a warning, so you can decide by the view you follow."),
+    gallery(['96dab9db5a5ed.jpg', 'ab3b353718b1a.jpg', '5ea9404169342.jpg'], 'Or skip the reading: the Halal Seoul app scans the label and shows the verdict with the reason.', alt='Halal Seoul app scanning a Korean food label'),
     h2("What a label can't tell you"),
     p("A label can't show what happens inside the factory. We only read what's printed on the package. For full assurance, look for an official halal certification logo, and remember that the same product can have different ingredients in different countries."),
     ab('Skip the translating on your trip'),
@@ -196,7 +230,7 @@ labels = ''.join([
 POSTS = [
     dict(idx='175418850', date='2026-11-04', slug=S_BULDAK, cover='cover-buldak-v2.jpg', alt='Is Buldak halal in Korea - halal check for Muslim travelers',
          title='Is Buldak Halal in Korea? Buldak &amp; 5 New Korean Ramen Cups Checked at CU and GS25',
-         h1='Is Buldak Halal in Korea? Buldak &amp; 5 New Korean Ramen Cups Checked at CU and GS25',
+         h1='Is Buldak Halal in Korea? 4 Buldak &amp; 5 New Ramen Cups Checked',
          card='Is Buldak Halal in Korea?', kicker='Ramen · CU &amp; GS25', dek='All 4 Buldak products are mashbooh, and none of 5 new ramen cups is fully halal.',
          desc='None of the 4 Buldak products we checked at Korean convenience stores is halal: they are mashbooh (chicken, meat-named flavoring, added ethanol). Of 5 new ramen cups, none was fully halal.',
          tally=(0, 2, 7, 0), body=buldak),
