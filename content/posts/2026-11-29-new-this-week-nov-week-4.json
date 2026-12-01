@@ -9,11 +9,8 @@
   "desc": "Three new Korean convenience store snacks checked: all have halal ingredients, but two share a facility with pork, beef and chicken.",
   "cover": "cover-new-2026-11-29.jpg",
   "cover_alt": "Halal check of three new Korean convenience store snacks, November 2026",
-  "short_answer": "All three new products have <strong>halal ingredients</strong>: no pork, alcohol, ethanol (주정), beef or chicken on the label. None is fully HALAL, though. The Yonsei bread and the cheese balls are made in a facility that also handles pork, beef and chicken, and the Seoul Milk label had no factory line to check.",
+  "short_answer": "All three have <strong>halal ingredients</strong>, but none is fully HALAL. Two are made in a factory that also handles pork, beef and chicken, and the Seoul Milk label had no factory line to check.",
   "src_line": "New in Korean stores · November 2026, week 4",
-  "intro": [
-    "New snacks land on Korean convenience store shelves every week. Here are three that showed up in late November 2026: two cream breads from Korean milk brands and a baked cheese snack. We read every line of the Korean labels so you don't have to."
-  ],
   "items": [
     {
       "name": "Seoul Milk Sweet Potato Cream Bread",
@@ -21,8 +18,7 @@
       "verdict": "hi",
       "note": "Facility info not checked: no factory line on the label we read",
       "body": [
-        "A soft bread filled with sweet potato (54% of the filling) and fresh cream made with Seoul Milk. The ingredient list is long, but apart from dairy and egg there is nothing animal-based in it: no pork, no gelatin, no alcohol or 주정, and no beef or chicken extracts.",
-        "What's missing is the same-facility notice. The label we read had no factory line at all, so we can't tell you whether it shares a line with pork. That's why it stays at HALAL INGREDIENTS rather than HALAL."
+        "Sweet potato filling and Seoul Milk fresh cream. Apart from dairy and egg there is nothing animal-based: no pork, gelatin, alcohol, 주정, beef or chicken. But the label we read had no factory line at all, so we can't confirm what else is made on the same line."
       ],
       "ingredients": "고구마필링(고구마 54%, 설탕, 갈색설탕, 물엿 …), 식물성크림, 밀가루, 서울우유 생크림(유크림), 설탕, 서울우유(원유), 마가린, 물엿, 전란액, 효모, 쇼트닝, 가당연유, 정제소금, 치자황색소 (excerpt)",
       "contains": "밀, 우유, 대두, 달걀",
@@ -34,8 +30,7 @@
       "verdict": "hi",
       "note": "Made in a facility that also handles pork, beef and chicken",
       "body": [
-        "Yonsei Milk's take on ssiat hotteok, the seed-filled sweet pancake sold at Korean street stalls: a sweet syrup filling, fresh cream, sunflower seeds and pumpkin seeds. The ingredients are clean by our check, with no pork, alcohol, 주정, beef or chicken.",
-        "The back label, though, has a long same-facility line that includes 돼지고기 (pork), 닭고기 (chicken) and 쇠고기 (beef). They are not in the bread, but the bread is made in the same factory."
+        "Yonsei Milk's take on ssiat hotteok, the seed-filled street pancake: sweet syrup, fresh cream, sunflower and pumpkin seeds. Clean ingredients, but the back label lists 돼지고기 (pork), 닭고기 (chicken) and 쇠고기 (beef) in the same-facility line."
       ],
       "ingredients": "소스[기타과당, 설탕, 기타설탕, 당류가공품, 변성전분 …], 밀가루, 식물성크림, 가공유크림(유크림, 카라기난), 설탕, 전란액, 마가린, 연세우유, 효모, 해바라기씨, 호박씨, 탈지분유, 정제소금 (excerpt)",
       "contains": "알류(계란), 우유, 대두, 밀",
@@ -47,8 +42,7 @@
       "verdict": "hi",
       "note": "Made in a facility that also handles beef, pork and chicken",
       "body": [
-        "Corn puffs baked with hot air instead of fried, coated in a yellow-cheese butter seasoning. The ingredient list is short: corn, a blend of vegetable oils, the cheese seasoning, calcium carbonate and processed starch. No meat, no alcohol, no 주정.",
-        "Like many Korean snacks, it comes out of a factory that also makes products with 쇠고기 (beef), 돼지고기 (pork) and 닭고기 (chicken), and the label says so."
+        "Hot-air baked corn puffs with a yellow-cheese butter seasoning. Short, clean ingredient list with no meat, alcohol or 주정. Like many Korean snacks, it's made in a factory that also handles beef, pork and chicken."
       ],
       "ingredients": "곡류가공품[옥수수], 혼합식용유[팜올레인유, 고올레산해바라기유, 해바라기유, 토코페롤(혼합형)], 복합조미식품[황치즈버터맛시즈닝[설탕, 화이트체다씨즈닝, 가공소금, 버터리치즈파우다, 체다치즈시즈닝]], 탄산칼슘, 전분가공품",
       "contains": "우유, 대두",
@@ -60,9 +54,6 @@
     "title": "💡 Is HALAL INGREDIENTS okay to eat?",
     "text": "It depends on the view you follow. Some scholars accept products made on shared lines with proper cleaning; others avoid anything made near pork. HALAL INGREDIENTS tells you the recipe is clean and the factory is shared, so you can decide."
   },
-  "outro": [
-    "We check new convenience store products every week on Instagram and TikTok @halalseoul and add them here."
-  ],
   "checked": "Checked late November 2026 from the labels on the packs.",
   "h1": "3 New Korean Snacks This Week: Are They Halal?",
   "gallery": {

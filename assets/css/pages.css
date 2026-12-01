@@ -313,7 +313,7 @@
 .bp h2{font-size:23px;margin-top:52px}
 .bp .pc{padding:22px 20px 4px;border-radius:18px}.bp details{margin:0 -20px;padding:0 20px}
 .bp .pc .top{flex-direction:column-reverse;gap:8px}
-.bp .ab{grid-template-columns:1fr;padding:28px 24px 0}.bp .ab-t{padding-bottom:4px}.bp .ab-h{font-size:23px}.bp .ab-p{height:200px;overflow:hidden;margin-top:18px}.bp .phone{width:180px;margin:0;transform:none;align-self:flex-start}
+.bp .ab{grid-template-columns:1fr;padding:28px 24px 0}.bp .ab-t{padding-bottom:4px}.bp .ab-h{font-size:23px}.bp .ab{padding-bottom:24px}.bp .ab-p{display:none}.bp .ab ul{display:none}.bp .ab-b{gap:8px}.bp .ab-b .sb{height:48px;padding:0 12px 0 10px;gap:8px}.bp .ab-b .sb span{font-size:15px}
 .bp .gal.n3>div{grid-template-columns:1fr 1fr 1fr;gap:8px}.bp .sh{border-radius:12px}.bp .play{width:28px;height:28px;right:6px;bottom:6px}.bp .rc>img{width:80px}
 .bp .kr a img{width:104px}
 .bp .wt td:first-child{width:40%}

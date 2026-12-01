@@ -35,14 +35,12 @@ def render(d, P):
     parts = [
         P.hero(d['cover'], d.get('cover_alt', d['title'])),
         f'<div class="sa"><p><strong>The short answer</strong>{d["short_answer"]}</p></div>',
-        P.src(d.get('src_line', d['checked'])),
-        P.tally(*t),
     ]
-    parts += [P.p(x) for x in d.get('intro', [])]
     if d.get('gallery'):
         parts.append(P.gallery(d['gallery']['files'], d['gallery']['caption']))
-    parts.append(P.h2('At a glance'))
-    parts.append(P.vl([(i['verdict'], i['name'], i.get('note')) for i in items]))
+    if len(items) > 3:  # short sets: the product cards are the summary
+        parts.append(P.h2('At a glance'))
+        parts.append(P.vl([(i['verdict'], i['name'], i.get('note')) for i in items]))
     for n, i in enumerate(items, 1):
         lab = [('Ingredients 원재료명', i.get('ingredients')), ('Contains 함유', i.get('contains')),
                ('Same facility 제조시설', i.get('facility') or 'No factory line on the label we read.')]
@@ -52,12 +50,10 @@ def render(d, P):
             f'<h2>{html.escape(i["name"])}</h2><p class="ko">{html.escape(i["ko"])}</p></div>'
             f'<span class="v {i["verdict"]}">{LAB[i["verdict"]]}</span></div>'
             f'<div class="why"><i>{"✅" if i["verdict"] == "h" else "⚠️" if i["verdict"] in ("hi", "m") else "⛔"}</i><span>{html.escape(i.get("note", ""))}</span></div>'
-            + ''.join(P.p(x) for x in i.get('body', []))
+            + ''.join(P.p(x) for x in i.get('body', [])[:1])
             + f'<details><summary>See the Korean label</summary><dl>{dl}</dl></details></section>')
     if d.get('tip'):
         parts.append(P.tip(d['tip']['color'], d['tip']['title'], d['tip']['text']))
-    parts += [P.p(x) for x in d.get('outro', [])]
-    parts.append(P.p('New to Korean labels? Read ' + P.link(P.S_LABELS, P.LABELS_LINK) + '.'))
     parts.append(P.ab('Check any Korean product in 3 seconds'))
     parts.append(P.fine(d['checked'] + ' Labels change, so always check the package in your hand. Halal Seoul checks ingredients; it is not a halal certification body. Not a fatwa.'))
     parts.append(P.VERDICTS)
