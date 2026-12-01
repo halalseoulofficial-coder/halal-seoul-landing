@@ -29,13 +29,14 @@ def wt(rows):
     return '<table class="wt"><tbody>' + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in rows) + '</tbody></table>'
 
 def tally(h, hi, m, x):
-    return f'<div class="tally"><div class="h"><b>{h}</b><span>HALAL</span></div><div class="hi"><b>{hi}</b><span>HALAL INGREDIENTS</span></div><div class="m"><b>{m}</b><span>MASHBOOH</span></div><div class="x"><b>{x}</b><span>HARAM</span></div></div>'
+    z = lambda n: ' z' if not n else ''
+    return f'<div class="tally"><div class="h{z(h)}"><b>{h}</b><span>HALAL</span></div><div class="hi{z(hi)}"><b>{hi}</b><span>HALAL INGREDIENTS</span></div><div class="m{z(m)}"><b>{m}</b><span>MASHBOOH</span></div><div class="x{z(x)}"><b>{x}</b><span>HARAM</span></div></div>'
 
 def hero(f, alt):
     return f'<p class="hero"><img src="/img/{f}" alt="{alt}"></p>'
 
 def sa(html):
-    return f'<div class="sa"><p><strong>Short answer:</strong> {html}</p></div>'
+    return f'<div class="sa"><p><strong>The short answer</strong>{html}</p></div>'
 
 def src(t):
     return f'<p class="src">📍 {t}</p>'
@@ -49,12 +50,12 @@ def p(t):
 def link(slug, text):
     return f'<a class="il" href="/blog/{slug}/">{text}</a>'
 
-VERDICTS = h2('What our verdicts mean') + '<div class="vl">' + ''.join(
+VERDICTS = '<div class="legend"><details><summary>What do HALAL, HALAL INGREDIENTS, MASHBOOH and HARAM mean?</summary><div class="vl">' + ''.join(
     f'<div><p class="vt"><span class="v {c}">{t}</span></p><p class="d">{d}</p></div>' for c, t, d in [
         ('h', 'HALAL', 'Nothing haram or doubtful in the ingredients, and the facility notice was checked too. An ingredient check, not a certification.'),
         ('hi', 'HALAL INGREDIENTS', 'The ingredients are halal, but the label says it is made in a facility that also handles pork, beef or chicken, or the facility notice could not be checked.'),
         ('m', 'MASHBOOH', "Doubtful. Contains beef or chicken a label can't confirm as halal-slaughtered, meat-named flavoring, or added ethanol (주정) with no amount listed."),
-        ('x', 'HARAM', 'Pork or alcohol in the ingredients.')]) + '</div>'
+        ('x', 'HARAM', 'Pork or alcohol in the ingredients.')]) + '</div></details></div>'
 
 UPDATED = '<div class="tip blue"><p class="t">Updated December 2026</p><p>We moved to a clearer 4-level standard. A shared-facility warning alone no longer makes a product haram: it now shows as HALAL INGREDIENTS with a warning, so you can decide by the view you follow. Verdicts below follow the new standard.</p></div>'
 
@@ -73,7 +74,7 @@ TITLES = {
 }
 
 def kr(*slugs):
-    return '<div class="kr"><p class="t">KEEP READING</p>' + ''.join(f'<a href="/blog/{s}/">{TITLES[s]}</a>' for s in slugs) + '</div>'
+    return f'<div class="kr" data-s="{",".join(slugs)}"></div>'
 
 LABELS_LINK = 'How to Check if Korean Food Is Halal: Reading Korean Labels'
 
@@ -229,6 +230,6 @@ import cardposts as _cp
 for _d in _cp.load():
     _body, _t = _cp.render(_d, _sys.modules[__name__])
     POSTS.append(dict(idx=None, date=_d['date'], slug=_d['slug'], cover=_d['cover'], alt=_d.get('cover_alt', _d['title']),
-                      title=_d['title'], h1=_d['title'], card=_d['card'], kicker=_d['kicker'], dek=_d['dek'], desc=_d['desc'],
+                      title=_d['title'], h1=_d.get('h1', _d['title']), card=_d['card'], kicker=_d['kicker'], dek=_d['dek'], desc=_d['desc'],
                       tally=_t, body=_body, auto_kr=True))
 POSTS.sort(key=lambda x: x['date'], reverse=True)

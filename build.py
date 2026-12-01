@@ -338,43 +338,64 @@ def privacy():
 from posts import POSTS  # noqa: E402
 import checks  # noqa: E402
 
-def blog_index():
-    feat = POSTS[0]
-    def vc(t):
-        if not t:
-            return ''
-        h, hi, m, x = t
-        parts = [(h, 'h', 'HALAL'), (hi, 'hi', 'HALAL INGREDIENTS'), (m, 'm', 'MASHBOOH'), (x, 'x', 'HARAM')]
-        return '<div class="vc">' + ''.join(f'<span class="{c}">{n} {lab}</span>' for n, c, lab in parts if n) + '</div>'
-    cards = ''.join(f'''<a class="bc" href="/blog/{p['slug']}/"><div class="im"><img src="{img(p['cover'])}" alt="{p['alt']}" loading="lazy"></div><div class="tx"><small>{p['kicker']}</small><b>{p['card']}</b><p>{p['dek']}</p>{vc(p.get('tally'))}</div></a>''' for p in POSTS[1:])
-    redirect = 'var m={' + ','.join(f'"{p["idx"]}":"{p["slug"]}"' for p in POSTS if p.get('idx')) + '};'
-    js = f'''<script>(function(){{{redirect}var q=new URLSearchParams(location.search).get('idx');if(q&&m[q])location.replace('/blog/'+m[q]+'/');}})();</script>
-'''
-    content = f'''<div class="hsm">
-<section class="dark" style="padding:0"><div class="w bl-feat"><a class="cv" href="/blog/{feat['slug']}/"><img src="{img(feat['cover'])}" alt="{feat['alt']}"></a><div>
-<div class="eyebrow">Halal Seoul · Halal check</div>
-<h1>{feat['card']}</h1><p>{feat['dek']}</p>{vc(feat.get('tally'))}
-<a class="more" href="/blog/{feat['slug']}/">Read the check →</a>
-</div></div></section>
-<section class="bl-list"><div class="w">
-<div class="eyebrow">Blog</div><h2>More halal checks<span class="en">한국 식품 할랄 체크 가이드</span></h2>
-<div class="bgrid">{cards}</div>
-</div></section>
-{foot()}
-</div>
-'''
-    page('/blog/', 'pg-blog', 'Halal Seoul Blog', 'Visiting Korea? Halal checks for Korean ramen, snacks and convenience store food, plus Muslim-friendly travel tips for Seoul.',
-         content, active='/blog/', extra_head=js)
+def _cat(p):
+    return p['kicker'].split('·')[0].strip()
+
+def _mins(p):
+    import re as _re
+    words = len(_re.sub(r'<[^>]+>', ' ', p['body']).split())
+    return max(2, round(words / 220))
 
 def nice_date(d):
     import datetime
     return datetime.date.fromisoformat(d).strftime('%-d %b %Y')
 
-def auto_kr(p):
-    if not p.get('auto_kr'):
-        return ''
-    others = [q for q in POSTS if q['slug'] != p['slug']][:3]
-    return '<div class="kr"><p class="t">KEEP READING</p>' + ''.join(f'<a href="/blog/{q["slug"]}/">{q["card"]} →</a>' for q in others) + '</div>'
+def _dm(p):
+    return f'{nice_date(p["date"])} · {_mins(p)} min read'
+
+FILTER_JS = """<script>document.querySelectorAll('.chips button').forEach(function(b){b.onclick=function(){var c=b.dataset.c;document.querySelectorAll('.chips button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.card[data-c],.feat[data-c]').forEach(function(el){el.hidden=!!c&&el.dataset.c!==c})}});</script>"""
+PROG_JS = """<script>addEventListener('scroll',function(){var a=document.querySelector('.post'),b=document.querySelector('.prog');if(!a||!b)return;var r=a.getBoundingClientRect(),t=r.height-innerHeight;b.style.width=Math.min(100,Math.max(0,-r.top/t*100))+'%'},{passive:true});</script>"""
+
+def blog_index():
+    feat = POSTS[0]
+    cats = []
+    for p in POSTS:
+        if _cat(p) not in cats:
+            cats.append(_cat(p))
+    chips = '<button class="on" data-c="">All</button>' + ''.join(f'<button data-c="{c}">{c}</button>' for c in cats)
+    cards = ''.join(f'<a class="card" data-c="{_cat(p)}" href="/blog/{p["slug"]}/"><div class="im"><img src="{img(p["cover"])}" alt="{p["alt"]}" loading="lazy"></div><span class="cat">{_cat(p)}</span><b>{p["card"]}</b><p>{p["dek"]}</p><span class="dm">{_dm(p)}</span></a>' for p in POSTS[1:])
+    redirect = 'var m={' + ','.join(f'"{p["idx"]}":"{p["slug"]}"' for p in POSTS if p.get('idx')) + '};'
+    js = "<script>(function(){" + redirect + "var q=new URLSearchParams(location.search).get('idx');if(q&&m[q])location.replace('/blog/'+m[q]+'/');})();</script>\n"
+    content = f'''<div class="hsm">
+<section class="bl-top"><div class="w">
+<h1>Is it halal?</h1>
+<p>Honest, label-by-label checks of Korean ramen, snacks and drinks, written for Muslims visiting or living in Korea.</p>
+<div class="chips">{chips}</div>
+</div></section>
+<section class="bl-main"><div class="w">
+<a class="feat" data-c="{_cat(feat)}" href="/blog/{feat['slug']}/"><span class="im"><img src="{img(feat['cover'])}" alt="{feat['alt']}"></span><span>
+<span class="cat">{_cat(feat)} · Latest</span><h2>{feat['card']}</h2><p>{feat['dek']}</p><span class="dm">{_dm(feat)}</span>
+</span></a>
+<div class="grid">{cards}</div>
+</div></section>
+{foot()}
+</div>
+{FILTER_JS}
+'''
+    page('/blog/', 'pg-blog', 'Halal Seoul Blog: Is It Halal? Korean Food Checked', 'Visiting Korea? Halal checks for Korean ramen, snacks and convenience store food, plus Muslim-friendly travel tips for Seoul.',
+         content, active='/blog/', extra_head=js)
+
+def _kr_html(slugs):
+    by = {q['slug']: q for q in POSTS}
+    out = ''.join(f'<a href="/blog/{s}/"><img src="{img(by[s]["cover"])}" alt="" loading="lazy"><span><small>{_cat(by[s])}</small>{by[s]["card"]}</span></a>' for s in slugs if s in by)
+    return f'<div class="kr"><p class="t">Keep reading</p>{out}</div>'
+
+def _fill_kr(p):
+    import re as _re
+    body = _re.sub(r'<div class="kr" data-s="([^"]*)"></div>', lambda m: _kr_html(m.group(1).split(',')), p['body'])
+    if 'class="kr"' not in body:
+        body += _kr_html([q['slug'] for q in POSTS if q['slug'] != p['slug']][:3])
+    return body
 
 def blog_post(p):
     art = {
@@ -384,14 +405,19 @@ def blog_post(p):
         'mainEntityOfPage': SITE + f"/blog/{p['slug']}/"}
     extra = f'<script type="application/ld+json">{json.dumps(art, ensure_ascii=False)}</script>\n'
     content = f'''<div class="hsm">
+<div class="prog"></div>
 <article class="post"><div class="w">
-<p class="crumb"><a href="/blog/">Blog</a> · Halal check</p>
+<div class="phd">
+<a class="cat" href="/blog/">{_cat(p)}</a>
 <h1>{p['h1']}</h1>
-<p class="meta">Halal Seoul · {nice_date(p['date'])}</p>
-<div class="bp">{p['body']}{auto_kr(p)}</div>
+<p class="dek">{p['dek']}</p>
+<div class="meta"><img src="{img('26402b5aed187.png')}" alt=""><span><b>Halal Seoul</b> · {_dm(p)}</span></div>
+</div>
+<div class="bp">{_fill_kr(p)}</div>
 </div></article>
 {foot()}
 </div>
+{PROG_JS}
 '''
     page(f"/blog/{p['slug']}/", 'pg-post', p['title'] + ' : Halal Seoul Blog', p['desc'], content, active='/blog/', og=p['cover'], extra_head=extra)
 

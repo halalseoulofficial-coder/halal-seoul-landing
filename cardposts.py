@@ -4,7 +4,7 @@
 #   "slug": "new-korean-convenience-store-bread-nov-2026",   # URL: /blog/<slug>/
 #   "date": "2026-11-29",                                   # publish date (YYYY-MM-DD)
 #   "drive_folder": "<Drive folder id>",                    # source card set (for de-duplication)
-#   "title": "...", "card": "short card title", "kicker": "New in stores · CU & GS25",
+#   "title": "long SEO title (<title>)", "h1": "short on-page headline", "card": "short card title", "kicker": "New in stores · CU & GS25",
 #   "dek": "one line for cards", "desc": "meta description (≤160 chars)",
 #   "short_answer": "HTML allowed (<strong>)",
 #   "intro": ["paragraph", ...],
@@ -33,28 +33,29 @@ def render(d, P):
     t = [sum(1 for i in items if i['verdict'] == k) for k in ('h', 'hi', 'm', 'x')]
     parts = [
         P.hero(d['cover'], d.get('cover_alt', d['title'])),
-        f'<div class="sa"><p><strong>Short answer:</strong> {d["short_answer"]}</p></div>',
+        f'<div class="sa"><p><strong>The short answer</strong>{d["short_answer"]}</p></div>',
         P.src(d.get('src_line', d['checked'])),
         P.tally(*t),
     ]
     parts += [P.p(x) for x in d.get('intro', [])]
+    parts.append(P.h2('At a glance'))
     parts.append(P.vl([(i['verdict'], i['name'], i.get('note')) for i in items]))
-    for i in items:
-        parts.append(P.h2(html.escape(i['name'])))
-        parts.append(f'<p class="src">{html.escape(i["ko"])} · <span class="v {i["verdict"]}">{LAB[i["verdict"]]}</span></p>')
-        parts += [P.p(x) for x in i.get('body', [])]
-        rows = []
-        if i.get('ingredients'):
-            rows.append(('원재료명 · Ingredients', html.escape(i['ingredients'])))
-        if i.get('contains'):
-            rows.append(('함유 · Contains', html.escape(i['contains'])))
-        rows.append(('제조시설 · Same facility', html.escape(i['facility']) if i.get('facility') else 'No factory line on the label we read.'))
-        parts.append('<table class="wt lab"><tbody>' + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in rows) + '</tbody></table>')
+    for n, i in enumerate(items, 1):
+        lab = [('Ingredients 원재료명', i.get('ingredients')), ('Contains 함유', i.get('contains')),
+               ('Same facility 제조시설', i.get('facility') or 'No factory line on the label we read.')]
+        dl = ''.join(f'<dt>{a}</dt><dd>{html.escape(b)}</dd>' for a, b in lab if b)
+        parts.append(
+            f'<section class="pc"><div class="top"><div><div class="num">PRODUCT {n:02d}</div>'
+            f'<h2>{html.escape(i["name"])}</h2><p class="ko">{html.escape(i["ko"])}</p></div>'
+            f'<span class="v {i["verdict"]}">{LAB[i["verdict"]]}</span></div>'
+            f'<div class="why"><i>{"✅" if i["verdict"] == "h" else "⚠️" if i["verdict"] in ("hi", "m") else "⛔"}</i><span>{html.escape(i.get("note", ""))}</span></div>'
+            + ''.join(P.p(x) for x in i.get('body', []))
+            + f'<details><summary>See the Korean label</summary><dl>{dl}</dl></details></section>')
     if d.get('tip'):
         parts.append(P.tip(d['tip']['color'], d['tip']['title'], d['tip']['text']))
     parts += [P.p(x) for x in d.get('outro', [])]
-    parts.append(P.p('New to Korean labels? Read ' + P.link(P.S_LABELS, P.LABELS_LINK)))
-    parts.append(P.VERDICTS)
+    parts.append(P.p('New to Korean labels? Read ' + P.link(P.S_LABELS, P.LABELS_LINK) + '.'))
     parts.append(P.ab('Check any Korean product in 3 seconds'))
-    parts.append(P.fine(d['checked'] + ' Labels change, so always check the package in your hand. Halal Seoul is not an official halal certification body. Not a fatwa.'))
+    parts.append(P.fine(d['checked'] + ' Labels change, so always check the package in your hand. Halal Seoul checks ingredients; it is not a halal certification body. Not a fatwa.'))
+    parts.append(P.VERDICTS)
     return ''.join(parts), tuple(t)
