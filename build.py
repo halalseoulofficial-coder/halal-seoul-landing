@@ -1,0 +1,441 @@
+# Builds the static Halal Seoul site (migrated from Imweb) into ./dist
+import os, shutil, json, urllib.parse
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DIST = os.path.join(ROOT, 'dist')
+SITE = 'https://halalseoul.co.kr'
+
+AS = 'https://apps.apple.com/kr/app/halal-seoul/id6782542645?ct=website'
+GP = 'https://play.google.com/store/apps/details?id=com.halalseoul.app'
+AS_BADGE = 'https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg'
+GP_BADGE = 'https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png'
+IG = 'https://www.instagram.com/halalseoul/'
+TT = 'https://www.tiktok.com/@halalseoul'
+MAIL = 'contact@halalseoul.kr'
+SBS = 'https://news.sbs.co.kr/news/endPage.do?news_id=N1008814181'
+
+def mailto(subject=None):
+    if not subject:
+        return f'mailto:{MAIL}'
+    return f'mailto:{MAIL}?subject=' + urllib.parse.quote(subject)
+
+KIT = mailto('[광고 소개서 요청] 가게/브랜드 이름')
+ASK = mailto('[광고 문의] 가게/브랜드 이름')
+
+def img(name):
+    return f'/img/{name}'
+
+# ---------------------------------------------------------------- shell
+def head(title, desc, path, og='1a3d6bcf9c686.png', lang='en', extra=''):
+    url = SITE + path
+    return f'''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WNXDSNVG"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';var s=h.indexOf('apps.apple.com')>-1?'ios':h.indexOf('play.google.com')>-1?'android':h.indexOf('mailto:')===0?'email':null;if(s)gtag('event',s==='email'?'contact_email_click':'app_store_click',{{store:s,page:location.pathname}});}});</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Halal Seoul">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}{img(og)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/img/26402b5aed187.png">
+<link rel="apple-touch-icon" href="/img/26402b5aed187.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/pages.css">
+{extra}</head>
+'''
+
+NAV = [('/about', 'ABOUT'), ('/#app', 'GET THE APP'), ('/check/', 'HALAL CHECKS'), ('/blog/', 'BLOG')]
+
+def header(active=None, overlay=False):
+    links = ''.join(
+        f'<a href="{h}"{" class=\"on\"" if active == h else ""}>{t}</a>' for h, t in NAV)
+    cls = 'hs-hd ov' if overlay else 'hs-hd'
+    return f'''<header class="{cls}" id="hd"><div class="in">
+<a class="lg" href="/" aria-label="Halal Seoul home"><img class="d l-g" src="/img/85eeb83c3976b.png" alt="HALAL SEOUL"><img class="d l-w" src="/img/9a0db31b631a1.png" alt="HALAL SEOUL"><img class="m l-g" src="/img/5757c2a1d29ca.png" alt="HALAL SEOUL"><img class="m l-w" src="/img/ab24146ab9fc9.png" alt="HALAL SEOUL"></a>
+<nav>{links}</nav>
+</div></header>
+'''
+
+OV_JS = '''<script>(function(){var h=document.getElementById('hd');function f(){h.classList.toggle('sc',window.scrollY>40)}f();window.addEventListener('scroll',f,{passive:true})})();</script>
+'''
+
+BIZ = '''<div class="biz">
+<p><span>상호명: 할랄 서울(Halal Seoul)</span><span>대표자: 손승민</span><span>사업장주소: 서울 동대문구 이문로9가길 14 (이문동) 506호</span><span>연락처: 07080955734</span><span>사업자등록번호: 421-25-02149</span></p>
+<p><span>통신판매업신고번호: 2026-서울동대문-0039</span><span>대표자 이메일: contact@halalseoul.kr</span></p>
+<p class="copy">Copyright ⓒ 2026 Halal Seoul All rights reserved.</p>
+</div>'''
+
+def foot(privacy_label='Privacy Policy · 개인정보처리방침'):
+    return f'''<div class="foot"><div class="w">
+<div class="bot"><ul><li><a href="mailto:{MAIL}">{MAIL}</a></li></ul><ul><li><a href="/privacy">{privacy_label}</a></li></ul></div>
+{BIZ}
+</div></div>'''
+
+def page(path, body_cls, title, desc, content, active=None, overlay=False, lang='en', og='1a3d6bcf9c686.png', extra_head='', after=''):
+    html = head(title, desc, path, og=og, lang=lang, extra=extra_head)
+    html += f'<body class="{body_cls}{" has-ov" if overlay else ""}">\n'
+    html += header(active, overlay)
+    html += content
+    if overlay:
+        html += OV_JS
+    html += after
+    html += '</body>\n</html>\n'
+    out = os.path.join(DIST, path.strip('/'), 'index.html') if path != '/' else os.path.join(DIST, 'index.html')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(html)
+
+# ---------------------------------------------------------------- pieces
+def stores():
+    return f'''<div class="stores"><a class="store as" href="{AS}" target="_blank" rel="noopener"><img src="{AS_BADGE}" alt="Download on the App Store"></a><a class="store gp" href="{GP}" target="_blank" rel="noopener"><img src="{GP_BADGE}" alt="Get it on Google Play"></a></div>'''
+
+ICONS = [
+    '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>',
+    '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>',
+    '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+    '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+]
+
+def reels(items, label='▶ Watch'):
+    return '<div class="reels">' + ''.join(
+        f'<a class="reel" href="https://www.instagram.com/reel/{rid}/" target="_blank" rel="noopener"><img src="{img(f)}" alt="Halal Seoul reel" loading="lazy"><span class="cap">{label}</span></a>'
+        for rid, f in items) + '</div>'
+
+def social_btns():
+    return f'<div class="btns" style="margin-top:0"><a class="hbtn ghost" href="{IG}" target="_blank" rel="noopener">Instagram</a><a class="hbtn ghost" href="{TT}" target="_blank" rel="noopener">TikTok</a></div>'
+
+def maparea(card_b, card_s):
+    return f'''<div class="maparea"><span class="road r1"></span><span class="road r2"></span><span class="road r3"></span><span class="pin" style="left:22%;top:26%"></span><span class="pin" style="left:62%;top:18%"></span><span class="pin" style="left:72%;top:52%"></span><span class="pin" style="left:34%;top:60%"></span><span class="me" style="left:50%;top:44%"></span><div class="mapcard"><b>{card_b}</b><span>{card_s}</span></div></div>'''
+
+# ---------------------------------------------------------------- home (en + id share a template)
+def home(t):
+    feats = ''.join(
+        f'<div class="fc"><span class="fi">{ICONS[i]}</span><b>{b}</b><p>{p}</p>{f"<small>{s}</small>" if s else ""}</div>'
+        for i, (b, p, s) in enumerate(t['feats']))
+    shots = ''.join(f'<figure><img src="{img(f)}" alt="{a}" loading="lazy"><figcaption>{c}</figcaption></figure>'
+                    for f, a, c in zip(['96dab9db5a5ed.jpg', 'ab3b353718b1a.jpg', '5ea9404169342.jpg'],
+                                       ['Scan a Korean ingredient label with Halal Seoul', 'Halal Seoul result showing Haram', 'Ingredient-by-ingredient breakdown'],
+                                       t['shots']))
+    chips = ''.join(f'<li>{c}</li>' for c in t['mapchips'])
+    bstrip = ''
+    if t.get('bstrip'):
+        bstrip = f'''<section class="bstrip"><div class="w"><div class="bs-t"><b>Own a shop or brand in Korea?</b><span>한국 가게·브랜드 사장님이라면, 무슬림 고객을 할랄 서울로 만나세요.</span></div><a class="bs-a" href="{ASK}">광고 문의 · contact@halalseoul.kr →</a></div></section>'''
+    return f'''<div class="hsm">
+<section class="dark hero hero2"><div class="w hgrid"><div class="htxt">
+<nav class="lang">{t['lang']}</nav>
+<span class="pill">{t['pill']}</span>
+<h1>{t['h1a']}<br><em>{t['h1b']}</em></h1>
+<p class="hsub">{t['hsub']}</p>
+{f'<p class="idl">{t["idl"]}</p>' if t.get('idl') else ''}
+<p class="lead">{t['lead']}</p>
+{stores()}
+<p class="proof">{t['proof']}</p>
+</div>
+<div class="hvis v3"><div class="bgc"><img src="{img('e1de0cd545347.jpg')}" alt=""></div><img class="phone" src="{img('29400481eb1a6.png')}" alt="Halal Seoul app screen"><span class="chip h">✓ Halal</span><span class="chip m">! Mashbooh</span><span class="chip x">✕ Haram</span></div>
+</div></section>
+<section id="app"><div class="w">
+<div class="apphead"><div><div class="eyebrow">{t['app_eb']}</div><h2>{t['app_h2a']}<br>{t['app_h2b']}<span class="en">{t['app_en']}</span></h2><p class="lead">{t['app_lead']}</p></div><div>{stores()}</div></div>
+<div class="fgrid">{feats}</div>
+<p class="fnote">{t['fnote']}</p>
+</div>
+<div class="w shots">{shots}</div>
+</section>
+<section class="dark mapsec" id="map"><div class="w split"><div>
+<div class="eyebrow">{t['map_eb']}</div><h2>{t['map_h2a']}<br>{t['map_h2b']}<span class="en">{t['map_en']}</span></h2>
+<p class="lead">{t['map_lead']}</p>
+<ul class="mapchips">{chips}</ul>
+{stores()}
+</div>{maparea(t['map_card_b'], t['map_card_s'])}</div></section>
+<section class="soft"><div class="w">
+<div class="head"><div><div class="eyebrow">{t['w_eb']}</div><h2>{t['w_h2a']}<br>{t['w_h2b']}<span class="en">{t['w_en']}</span></h2></div>{social_btns()}</div>
+{reels(t['reels'], t['watch'])}
+<p class="note">{t['w_note']}</p>
+</div></section>
+<section class="dark appcta"><div class="w"><div>
+<h2>{t['cta_a']}<br><em>{t['cta_b']}</em></h2>
+{stores()}
+<p class="note">{t['cta_note']}</p>
+</div><div class="cicon"><img src="{img('c3f76491e520e.png')}" alt="Halal Seoul app icon"><span>Halal Seoul</span></div></div></section>
+{bstrip}
+{foot(t.get('privacy_label', 'Privacy Policy · 개인정보처리방침'))}
+</div>
+'''
+
+EN = dict(
+    lang='<b>English</b><a href="/id">Bahasa Indonesia</a>',
+    pill='Free app · Halal scanner for Korea', h1a='Halal or not?', h1b='Know before you eat',
+    hsub='한국에서 먹기 전에, 할랄 서울로 확인하세요', idl='Cek halal makanan Korea dalam hitungan detik.',
+    lead='A free app and weekly reels for Muslims in Korea — Korean food labels, Muslim-friendly snacks, shopping, beauty and places to go.',
+    proof='Followed by 20K+ Muslims on Instagram &amp; TikTok',
+    app_eb='The app', app_h2a='Is it halal?', app_h2b='Scan it', app_en='바코드나 원재료 사진으로 성분을 확인하는 할랄 서울 앱',
+    app_lead='Scan the barcode or snap the ingredient label of any Korean food. Halal Seoul reads the Korean and shows you what is inside — free.',
+    feats=[('Read any Korean label', 'Scan the barcode or snap the ingredient list. No Korean needed.', '한국어 몰라도 성분 확인'),
+           ('Know in seconds', 'Halal, Mashbooh or Haram, with every ingredient explained.', '몇 초 만에 할랄 여부 확인'),
+           ('Eat halal nearby', 'Find halal and Muslim-friendly restaurants around you on the map.', '근처 할랄 식당 찾기'),
+           ('Free for you', 'Made for the Muslim community, free to use.', '무슬림 이용자 무료')],
+    fnote='Ingredient-based information, not a halal certification · 제3자 할랄 인증이 아닌 원재료 기반 정보입니다',
+    shots=['Scan the label', 'Get a clear answer', 'See every ingredient'],
+    map_eb='Halal map', map_h2a='Hungry?', map_h2b='Find halal food nearby', map_en='근처 할랄 식당을 지도에서 찾아보세요',
+    map_lead='Open the map in the Halal Seoul app to see halal and Muslim-friendly restaurants around you. No more searching in Korean.',
+    mapchips=['Near you', 'Halal &amp; Muslim-friendly', 'Free'],
+    map_card_b='Halal restaurants near you', map_card_s='Open the map in the Halal Seoul app',
+    w_eb='Watch', w_h2a='Halal or Haram?', w_h2b='Quick checks every week', w_en='매주 올라오는 한국 식품 할랄 체크 릴스',
+    reels=[('DfKAWQKEsor', 'b78a57117ed7b.jpg'), ('DfEnWOYzSI6', '9eb2c18b1a702.jpg'), ('De_leMIAWev', 'c49161c140528.jpg'), ('DeY8W8YIMO_', '2224d6aacc9ad.jpg'),
+           ('DeRda5vpZdZ', '99eb22b3d7bd0.jpg'), ('DeMTwU7k7cB', 'dfe0dff6d6184.jpg'), ('DeB50WFE9qT', '3a2b52c333ec4.jpg'), ('Dd30XAxkdoi', '924393516386d.jpg')],
+    watch='▶ Watch', w_note='10K+ followers each on Instagram and TikTok',
+    cta_a='Shopping in Korea?', cta_b='Scan before you buy', cta_note='Free · iOS &amp; Android', bstrip=True,
+)
+
+ID = dict(
+    lang='<a href="/">English</a><b>Bahasa Indonesia</b>',
+    pill='Aplikasi gratis · Scanner halal untuk Korea', h1a='Halal atau tidak?', h1b='Cek sebelum makan',
+    hsub='Panduan halal untuk traveler Muslim di Korea', idl=None,
+    lead='Aplikasi gratis dan reels mingguan untuk traveler Muslim di Korea — label makanan Korea, camilan ramah Muslim, belanja, kecantikan, dan tempat wisata.',
+    proof='Diikuti 20K+ traveler Muslim di Instagram &amp; TikTok',
+    app_eb='Aplikasi', app_h2a='Halal atau bukan?', app_h2b='Scan saja', app_en='Cek komposisi lewat barcode atau foto label',
+    app_lead='Scan barcode atau foto label komposisi makanan Korea. Halal Seoul membaca tulisan Korea dan menunjukkan isinya — gratis.',
+    feats=[('Baca label Korea', 'Scan barcode atau foto daftar komposisi. Tidak perlu bisa bahasa Korea.', None),
+           ('Tahu dalam hitungan detik', 'Halal, Mashbooh atau Haram, lengkap dengan penjelasan tiap bahan.', None),
+           ('Makan halal di dekatmu', 'Temukan restoran halal dan ramah Muslim di sekitarmu lewat peta.', None),
+           ('Gratis untukmu', 'Dibuat untuk komunitas Muslim, gratis digunakan.', None)],
+    fnote='Informasi berbasis komposisi, bukan sertifikasi halal',
+    shots=['Scan label', 'Hasil yang jelas', 'Lihat setiap bahan'],
+    map_eb='Peta halal', map_h2a='Lapar?', map_h2b='Cari makanan halal terdekat', map_en='Restoran halal dan ramah Muslim di sekitarmu',
+    map_lead='Buka peta di aplikasi Halal Seoul untuk melihat restoran halal dan ramah Muslim di sekitarmu. Tidak perlu lagi mencari dalam bahasa Korea.',
+    mapchips=['Di dekatmu', 'Halal &amp; ramah Muslim', 'Gratis'],
+    map_card_b='Restoran halal di dekatmu', map_card_s='Buka peta di aplikasi Halal Seoul',
+    w_eb='Tonton', w_h2a='Halal atau Haram?', w_h2b='Cek cepat setiap minggu', w_en='Reels mingguan tentang makanan Korea',
+    reels=[('Db8LIcWIP2e', 'd1c986df11e52.jpg'), ('DdWIPghkY6j', 'b3923d44c9d0a.jpg'), ('Dc8jYxsTvOd', '2227a4355437f.jpg'), ('DcI_QQTEV01', 'e135de5904de4.jpg'),
+           ('DcVphVhkQ_p', 'e1de0cd545347.jpg'), ('DcQf4f8Dry7', '9a52b332e1a31.jpg'), ('DcyL_dHkUM4', '117d6b13b95b9.jpg'), ('Ddyqx4jkcwc', '85a4ce3dc587b.jpg')],
+    watch='▶ Tonton', w_note='10K+ pengikut di Instagram dan TikTok',
+    cta_a='Belanja di Korea?', cta_b='Scan sebelum beli', cta_note='Gratis · iOS &amp; Android', bstrip=False,
+    privacy_label='Kebijakan Privasi',
+)
+
+DESC_EN = 'Visiting Korea? Halal Seoul checks Korean snacks, ramen and convenience store food for Muslim travelers. Free halal scanner app, daily checks and Muslim-friendly Seoul guides.'
+
+JSONLD = '''<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://halalseoul.co.kr/#org","name":"Halal Seoul","url":"https://halalseoul.co.kr","logo":"https://halalseoul.co.kr/img/c3f76491e520e.png","email":"contact@halalseoul.kr","sameAs":["https://www.instagram.com/halalseoul/","https://www.tiktok.com/@halalseoul","https://apps.apple.com/kr/app/halal-seoul/id6782542645","https://play.google.com/store/apps/details?id=com.halalseoul.app"]},{"@type":"MobileApplication","name":"Halal Seoul","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://halalseoul.co.kr/#org"}}]}</script>
+<link rel="alternate" hreflang="en" href="https://halalseoul.co.kr/">
+<link rel="alternate" hreflang="id" href="https://halalseoul.co.kr/id">
+<link rel="alternate" hreflang="x-default" href="https://halalseoul.co.kr/">
+'''
+
+# ---------------------------------------------------------------- about
+def about():
+    mosaic = ''.join(f'<div class="mt t{i+1}"><img src="{img(f)}" alt="" loading="lazy"><span>▶</span></div>'
+                     for i, f in enumerate(['5ccd937167e29.jpg', '19007315f0e89.jpg', '117d6b13b95b9.jpg', 'c2c2f657170c9.jpg', 'b3eab214ad5cf.jpg', '9a52b332e1a31.jpg']))
+    return f'''<div class="hsm">
+<section class="dark phero abhero"><div class="w abgrid"><div>
+<div class="eyebrow">About</div>
+<h1>Korea, made easier<br><em>for Muslims</em></h1>
+<p class="hsub">무슬림을 위한 한국 가이드 미디어</p>
+<p class="lead">Halal Seoul shares what to eat, buy and see in Korea — and a free app that checks Korean food labels for you.</p>
+<div class="abchips"><span>Based in Seoul</span><span>Weekly reels</span><span>Free scanner app</span></div>
+</div><div class="mosaic">{mosaic}</div></div></section>
+<section class="abnums"><div class="w"><div class="angrid">
+<div><b>20K+</b><span>followers on Instagram &amp; TikTok</span></div>
+<div><b>Weekly</b><span>new reels from Korean stores</span></div>
+<div><b>40+</b><span>countries in our community</span></div>
+<div><b>Free</b><span>halal scanner app</span></div>
+</div></div></section>
+<section class="soft"><div class="w">
+<div class="eyebrow">Our work</div><h2>What we do<span class="en">할랄 서울이 하는 일</span></h2>
+<div class="wgrid">
+<a class="wc" href="{IG}" target="_blank" rel="noopener"><div class="wimg"><img src="{img('e1de0cd545347.jpg')}" alt="" loading="lazy"></div><b>Content</b><p>Weekly reels on Instagram and TikTok about Korean food, shops and places.</p><small>인스타그램·틱톡 릴스로 한국의 가게·상품·장소를 소개해요</small><em>Watch on Instagram →</em></a>
+<a class="wc" href="/#app"><div class="wimg app"><img src="{img('29400481eb1a6.png')}" alt="" loading="lazy"></div><b>App</b><p>Scan a barcode or a Korean ingredient label. Ingredient-based info, not a halal certification.</p><small>바코드·원재료 사진으로 성분을 확인하는 무료 앱</small><em>Get the app →</em></a>
+<a class="wc" href="{ASK}"><div class="wimg"><img src="{img('08567c9f20417.jpg')}" alt="Halal Seoul x Bricksand" loading="lazy"></div><b>Brands</b><p>We team up with Korean shops and brands like Bricksand. Sponsored content is always labeled.</p><small>브릭샌드 같은 한국 가게·브랜드와 함께 콘텐츠를 만들어요</small><em>Work with us →</em></a>
+</div></div></section>
+<section><div class="w">
+<div class="head"><div><div class="eyebrow">Latest</div><h2>Watch our reels<span class="en">최근 릴스</span></h2></div>{social_btns()}</div>
+{reels([('DdoNMdJEdKG', '0d67820c05234.jpg'), ('DdllBhnkVOr', '9ac18344bf23c.jpg'), ('DdgIcTCokZ-', '5d87f1535b7ce.jpg'), ('DdthMHokztl', '19cff6068b1c2.jpg')])}
+</div></section>
+{foot()}
+</div>
+'''
+
+# ---------------------------------------------------------------- advertise
+def advertise():
+    return f'''<div class="hsm">
+<section class="phero"><div class="w adhero"><div class="adtxt">
+<div class="eyebrow">For brands</div>
+<h1>무슬림 고객,<br>할랄 서울로 만나세요<span class="en">Reach Muslims in Korea</span></h1>
+<p class="lead">인스타그램·틱톡·할랄 스캐너 앱으로, 무슬림이 먹을 곳과 살 것을 고르는 순간에 닿습니다.</p>
+<div class="btns"><a class="hbtn" href="{KIT}">광고 소개서 받기</a><a class="hbtn ghost" href="/contact">광고 문의</a></div>
+</div><div class="collage"><img class="c1" src="{img('2224d6aacc9ad.jpg')}" alt=""><img class="c2" src="{img('85a4ce3dc587b.jpg')}" alt=""><img class="c3" src="{img('96dab9db5a5ed.jpg')}" alt=""></div></div></section>
+<section class="nums2"><div class="w"><div class="ngrid">
+<div class="sc"><span class="sl">인스타·틱톡 팔로워</span><b>2만+</b><span class="ss">한국에 관심 있는 무슬림 중심</span></div>
+<div class="sc"><span class="sl">월 조회수</span><b>40만+</b><span class="ss">매주 올라가는 릴스 기준</span></div>
+<div class="sc"><span class="sl">주간 앱 사용자</span><b>3,000명+</b><span class="ss">편의점·마트에서 직접 스캔</span></div>
+<div class="sc"><span class="sl">개국</span><b>40+</b><span class="ss">인도네시아·말레이시아 등</span></div>
+</div><p class="nnote2">2026년 기준 · 자세한 수치는 소개서에 담아 보내드려요</p></div></section>
+<section class="prods"><div class="w">
+<div class="eyebrow">Ad products</div><h2>광고는 세 가지<span class="en">Three ways to reach them</span></h2>
+<div class="pgrid">
+<div class="pc"><div class="cimg"><img src="{img('08567c9f20417.jpg')}" alt="Halal Seoul x Bricksand reel" loading="lazy"></div><b>릴스 광고</b><span>기획·촬영·편집·게시까지 할랄 서울이 맡습니다.</span></div>
+<div class="pc"><div class="cimg"><div class="maparea mini"><span class="road r1"></span><span class="road r2"></span><span class="pin" style="left:28%;top:34%"></span><span class="pin" style="left:72%;top:30%"></span><span class="pin" style="left:18%;top:72%"></span><span class="pin" style="left:84%;top:70%"></span><span class="pin pp" style="left:50%;top:66%"></span><span class="ptag" style="left:50%;top:66%">Partner</span></div></div><b>할랄 지도 Partner</b><span>할랄 식당을 찾는 사람만 여는 영어 지도에 매장을 올립니다.</span></div>
+<div class="pc"><div class="cimg"><div class="appmock"><div class="scr"><div class="ph-h"><div class="bk"></div>Products</div><div class="ph-s">Try banana milk, buldak, pepero</div><div class="ph-ad"><div class="t-ad">Ad</div><div class="t1">Your brand here</div><div class="t-pg">2 / 3</div></div><div class="ph-dots"><div></div><div class="on"></div><div></div></div><div class="ph-chips"><div class="on">All</div><div>Halal</div><div>Mashbooh</div><div>Haram</div></div><div class="ph-row"><div class="th"></div><div class="tx"><div class="n">Ediya Special Gold Blend</div><div class="c">8809388466086</div></div><div class="hl">HALAL</div></div><div class="ph-row"><div class="th"></div><div class="tx"><div class="n">Jongga Stir-Fried Kimchi</div><div class="c">8801024053667</div></div><div class="hl">HALAL</div></div></div></div></div><b>앱 내 노출</b><span>스캐너 앱 배너·추천 영역에 브랜드를 보여줍니다.</span></div>
+</div>
+<p class="disc">모든 광고에는 Partner·Sponsored 표시를 붙이며, 앱의 성분 분석 결과에는 영향을 주지 않습니다. 돼지고기·술 중심 업소 광고는 받지 않습니다.</p>
+</div></section>
+<section class="soft reelrow"><div class="w">
+<div class="head"><div><div class="eyebrow">Our content</div><h2>이런 톤으로 소개합니다<span class="en">Reels they watch every week</span></h2></div>{social_btns()}</div>
+{reels([('Db8LIcWIP2e', 'd1c986df11e52.jpg'), ('DdWIPghkY6j', 'b3923d44c9d0a.jpg'), ('Dc8jYxsTvOd', '2227a4355437f.jpg'), ('DcI_QQTEV01', 'e135de5904de4.jpg')])}
+<div class="press"><b>SBS 뉴스</b>편의점에서 할랄 서울 앱으로 제품을 스캔하는 영상이 화제가 되며 보도됐습니다. <a href="{SBS}" target="_blank" rel="noopener">기사 보기 →</a></div>
+</div></section>
+<section class="dark cta" id="kit"><div class="w">
+<div class="eyebrow">Let's talk</div>
+<h2>우리 가게에 맞는 광고,<br>같이 찾아볼까요?<span class="en">Let's find the right fit for your shop</span></h2>
+<p class="lead">가게 이름과 알리고 싶은 내용만 보내주세요. 광고 소개서와 진행 방법을 안내해 드리고, 영업일 3일 안에 연락드릴게요.</p>
+<div class="btns"><a class="hbtn" href="{KIT}">광고 소개서 받기</a><a class="hbtn ghost" href="/contact">편하게 문의하기</a></div>
+<p style="margin-top:28px"><a class="mail" href="mailto:{MAIL}">{MAIL}</a></p>
+</div></section>
+{foot()}
+</div>
+'''
+
+# ---------------------------------------------------------------- contact
+def contact():
+    rows = [('성함', '어떻게 불러드리면 될까요?'), ('가게·브랜드 이름', '어떤 곳인지 궁금해요.'), ('연락처', '전화든 이메일이든 편한 방법으로 남겨주세요.'),
+            ('알리고 싶은 것', '매장 방문, 신메뉴·신제품, 브랜드 소개 등 무엇이든요.'), ('생각 중인 일정·예산', '아직 정하지 않으셨다면 비워두셔도 괜찮아요.')]
+    dl = ''.join(f'<div class="hrow"><dt>{a}</dt><dd>{b}</dd></div>' for a, b in rows)
+    return f'''<div class="hsm">
+<section class="dark phero"><div class="w cgrid"><div>
+<div class="eyebrow">Contact</div>
+<h1>편하게 연락 주세요<span class="en">We'd love to hear from you</span></h1>
+<p class="lead">광고가 처음이셔도 괜찮아요. 어떤 가게인지 간단히 알려주시면 맞는 방법을 함께 고민해 드릴게요. 보통 영업일 3일 안에 답장드려요.</p>
+<a class="mail" href="mailto:{MAIL}" style="margin-top:40px">{MAIL}</a>
+<div class="btns"><a class="hbtn" href="{ASK}">메일로 문의하기</a><a class="hbtn ghost" href="{IG}" target="_blank" rel="noopener">Instagram DM</a><a class="hbtn ghost" href="{KIT}">광고 소개서 받기</a></div>
+</div><div class="cvis"><img class="r1" src="{img('85a4ce3dc587b.jpg')}" alt=""><img class="r2" src="{img('117d6b13b95b9.jpg')}" alt=""><div class="ctag"><b>다음 릴스의 주인공,</b><span>사장님 가게일 수도 있어요</span></div></div></div></section>
+<section><div class="w split"><div>
+<div class="eyebrow">Tips</div>
+<h2>이런 내용이 있으면<br>더 빨리 도와드릴 수 있어요<span class="en">Helpful to include — all optional</span></h2>
+<p class="lead" style="margin-top:20px">다 적지 않으셔도 괜찮아요. 한 줄만 보내주셔도 저희가 먼저 연락드릴게요.</p>
+</div><dl class="rows">{dl}</dl></div></section>
+{foot()}
+</div>
+'''
+
+# ---------------------------------------------------------------- privacy (content reused from the original landing repo, identical text)
+def privacy():
+    src = open(os.path.join(ROOT, 'privacy_body.html'), encoding='utf-8').read()
+    return f'''<div class="hsp">
+<section class="hsp-header"><div class="section-label">Legal</div><h1>개인정보처리방침</h1><div class="legal-meta"><span>📅 시행일: 2026년 6월 20일</span><span>📄 버전: 1.0</span></div></section>
+<section class="hsp-content">{src}</section>
+</div>
+<div class="hsm">{foot()}</div>
+'''
+
+# ---------------------------------------------------------------- blog
+from posts import POSTS  # noqa: E402
+import checks  # noqa: E402
+
+def blog_index():
+    feat = POSTS[0]
+    def vc(t):
+        if not t:
+            return ''
+        h, hi, m, x = t
+        parts = [(h, 'h', 'HALAL'), (hi, 'hi', 'HALAL INGREDIENTS'), (m, 'm', 'MASHBOOH'), (x, 'x', 'HARAM')]
+        return '<div class="vc">' + ''.join(f'<span class="{c}">{n} {lab}</span>' for n, c, lab in parts if n) + '</div>'
+    cards = ''.join(f'''<a class="bc" href="/blog/{p['slug']}/"><div class="im"><img src="{img(p['cover'])}" alt="{p['alt']}" loading="lazy"></div><div class="tx"><small>{p['kicker']}</small><b>{p['card']}</b><p>{p['dek']}</p>{vc(p.get('tally'))}</div></a>''' for p in POSTS[1:])
+    redirect = 'var m={' + ','.join(f'"{p["idx"]}":"{p["slug"]}"' for p in POSTS if p.get('idx')) + '};'
+    js = f'''<script>(function(){{{redirect}var q=new URLSearchParams(location.search).get('idx');if(q&&m[q])location.replace('/blog/'+m[q]+'/');}})();</script>
+'''
+    content = f'''<div class="hsm">
+<section class="dark" style="padding:0"><div class="w bl-feat"><a class="cv" href="/blog/{feat['slug']}/"><img src="{img(feat['cover'])}" alt="{feat['alt']}"></a><div>
+<div class="eyebrow">Halal Seoul · Halal check</div>
+<h1>{feat['card']}</h1><p>{feat['dek']}</p>{vc(feat.get('tally'))}
+<a class="more" href="/blog/{feat['slug']}/">Read the check →</a>
+</div></div></section>
+<section class="bl-list"><div class="w">
+<div class="eyebrow">Blog</div><h2>More halal checks<span class="en">한국 식품 할랄 체크 가이드</span></h2>
+<div class="bgrid">{cards}</div>
+</div></section>
+{foot()}
+</div>
+'''
+    page('/blog/', 'pg-blog', 'Halal Seoul Blog', 'Visiting Korea? Halal checks for Korean ramen, snacks and convenience store food, plus Muslim-friendly travel tips for Seoul.',
+         content, active='/blog/', extra_head=js)
+
+def nice_date(d):
+    import datetime
+    return datetime.date.fromisoformat(d).strftime('%-d %b %Y')
+
+def auto_kr(p):
+    if not p.get('auto_kr'):
+        return ''
+    others = [q for q in POSTS if q['slug'] != p['slug']][:3]
+    return '<div class="kr"><p class="t">KEEP READING</p>' + ''.join(f'<a href="/blog/{q["slug"]}/">{q["card"]} →</a>' for q in others) + '</div>'
+
+def blog_post(p):
+    art = {
+        '@context': 'https://schema.org', '@type': 'Article', 'headline': p['h1'], 'datePublished': p['date'],
+        'dateModified': p['date'], 'image': SITE + img(p['cover']), 'author': {'@type': 'Organization', 'name': 'Halal Seoul'},
+        'publisher': {'@type': 'Organization', 'name': 'Halal Seoul', 'logo': {'@type': 'ImageObject', 'url': SITE + img('c3f76491e520e.png')}},
+        'mainEntityOfPage': SITE + f"/blog/{p['slug']}/"}
+    extra = f'<script type="application/ld+json">{json.dumps(art, ensure_ascii=False)}</script>\n'
+    content = f'''<div class="hsm">
+<article class="post"><div class="w">
+<p class="crumb"><a href="/blog/">Blog</a> · Halal check</p>
+<h1>{p['h1']}</h1>
+<p class="meta">Halal Seoul · {nice_date(p['date'])}</p>
+<div class="bp">{p['body']}{auto_kr(p)}</div>
+</div></article>
+{foot()}
+</div>
+'''
+    page(f"/blog/{p['slug']}/", 'pg-post', p['title'] + ' : Halal Seoul Blog', p['desc'], content, active='/blog/', og=p['cover'], extra_head=extra)
+
+# ---------------------------------------------------------------- build
+def main():
+    if os.path.exists(DIST):
+        shutil.rmtree(DIST)
+    os.makedirs(DIST)
+    shutil.copytree(os.path.join(ROOT, 'img'), os.path.join(DIST, 'img'))
+    shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(DIST, 'assets'))
+
+    page('/', 'pg-home', 'Halal Seoul', DESC_EN, home(EN), active=None, overlay=True, extra_head=JSONLD)
+    page('/id', 'pg-home', 'Halal Seoul — Cek halal makanan Korea',
+         'Aplikasi gratis untuk traveler Muslim di Korea: scan label makanan Korea dan temukan restoran halal terdekat.',
+         home(ID), overlay=True, lang='id', extra_head=JSONLD)
+    page('/about', 'pg-about', 'About | Halal Seoul', DESC_EN, about(), active='/about')
+    if False: page('/advertise', 'pg-adv', 'Advertise | Halal Seoul',
+         '무슬림 고객, 할랄 서울로 만나세요. 인스타그램·틱톡·할랄 스캐너 앱으로 한국을 찾는 무슬림에게 닿는 광고 — 릴스 광고, 할랄 지도 Partner, 앱 내 노출.',
+         advertise(), active='/advertise', lang='ko')
+    if False: page('/contact', 'pg-contact', 'Contact | Halal Seoul', '할랄 서울 광고·제휴 문의 — contact@halalseoul.kr', contact(), active='/contact', lang='ko')
+    page('/privacy', 'pg-privacy', '개인정보처리방침 — 할랄 서울 (Halal Seoul)', '할랄 서울 개인정보처리방침입니다.', privacy(), lang='ko')
+    blog_index()
+    for p in POSTS:
+        blog_post(p)
+    page('/check/', 'pg-check', 'Is It Halal? Korean Ramen, Snacks &amp; Drinks Checked | Halal Seoul',
+         'Halal checks for the Korean ramen, snacks, bread and milk Muslims scan most: verdict and Korean ingredient list for each. Ingredient-based check, not a halal certificate.',
+         checks.index_body() + foot() + '</div>\n', active='/check/')
+    for cp in checks.P:
+        ld = f'<script type="application/ld+json">{checks.breadcrumb(cp, SITE)}</script>\n'
+        page(f"/check/{cp['slug']}/", 'pg-check', checks.title(cp), checks.desc(cp).replace('"', '&quot;'),
+             checks.page_body(cp, stores()) + foot() + '</div>\n', active='/check/', extra_head=ld)
+
+    # GitHub Pages extras
+    open(os.path.join(DIST, 'CNAME'), 'w').write('halalseoul.co.kr\n')
+    open(os.path.join(DIST, '.nojekyll'), 'w').write('')
+    urls = ['/', '/id', '/about', '/privacy', '/blog/'] + [f"/blog/{p['slug']}/" for p in POSTS] + ['/check/'] + [f"/check/{cp['slug']}/" for cp in checks.P]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
+        f'  <url><loc>{SITE}{u}</loc><lastmod>2026-12-01</lastmod></url>\n' for u in urls) + '</urlset>\n'
+    open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm)
+    open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+    # 404 page: send old Imweb-style paths home
+    nf = head('Page not found | Halal Seoul', DESC_EN, '/404') + '<body class="pg-404">' + header() + f'''<div class="hsm"><section><div class="w"><div class="eyebrow">404</div><h2>Page not found<span class="en">찾으시는 페이지가 없어요</span></h2><div class="btns"><a class="hbtn" href="/">Go home</a><a class="hbtn ghost" href="/blog/">Blog</a></div></div></section>{foot()}</div></body></html>'''
+    open(os.path.join(DIST, '404.html'), 'w', encoding='utf-8').write(nf)
+    print('built', len(urls), 'pages')
+
+if __name__ == '__main__':
+    main()
