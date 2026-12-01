@@ -282,3 +282,5 @@
 .pg-check .hsm .ans{font-size:17px}
 .pg-check .hsm .lv,.pg-check .hsm .rel,.pg-check .hsm .rel.big{grid-template-columns:1fr}
 }
+.bp .wt.lab td:first-child{width:26%;font-size:14px}
+.bp .wt.lab td{font-size:15px;line-height:1.7}
