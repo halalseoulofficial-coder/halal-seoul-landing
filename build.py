@@ -175,7 +175,7 @@ EN = dict(
     pill='Free app · Halal scanner for Korea', h1a='Halal or not?', h1b='Know before you eat',
     hsub='한국에서 먹기 전에, 할랄 서울로 확인하세요', idl='Cek halal makanan Korea dalam hitungan detik.',
     lead='A free app and weekly reels for Muslims in Korea — Korean food labels, Muslim-friendly snacks, shopping, beauty and places to go.',
-    proof='Followed by 20K+ Muslims on Instagram &amp; TikTok',
+    proof='Nearly 30K Muslims follow us on Instagram &amp; TikTok',
     app_eb='The app', app_h2a='Is it halal?', app_h2b='Scan it', app_en='바코드나 원재료 사진으로 성분을 확인하는 할랄 서울 앱',
     app_lead='Scan the barcode or snap the ingredient label of any Korean food. Halal Seoul reads the Korean and shows you what is inside — free.',
     feats=[('Read any Korean label', 'Scan the barcode or snap the ingredient list. No Korean needed.', '한국어 몰라도 성분 확인'),
@@ -191,7 +191,7 @@ EN = dict(
     w_eb='Watch', w_h2a='Halal or Haram?', w_h2b='Quick checks every week', w_en='매주 올라오는 한국 식품 할랄 체크 릴스',
     reels=[('DfKAWQKEsor', 'b78a57117ed7b.jpg'), ('DfEnWOYzSI6', '9eb2c18b1a702.jpg'), ('De_leMIAWev', 'c49161c140528.jpg'), ('DeY8W8YIMO_', '2224d6aacc9ad.jpg'),
            ('DeRda5vpZdZ', '99eb22b3d7bd0.jpg'), ('DeMTwU7k7cB', 'dfe0dff6d6184.jpg'), ('DeB50WFE9qT', '3a2b52c333ec4.jpg'), ('Dd30XAxkdoi', '924393516386d.jpg')],
-    watch='▶ Watch', w_note='10K+ followers each on Instagram and TikTok',
+    watch='▶ Watch', w_note='Nearly 30K followers across Instagram and TikTok',
     cta_a='Shopping in Korea?', cta_b='Scan before you buy', cta_note='Free · iOS &amp; Android', bstrip=True,
 )
 
@@ -200,7 +200,7 @@ ID = dict(
     pill='Aplikasi gratis · Scanner halal untuk Korea', h1a='Halal atau tidak?', h1b='Cek sebelum makan',
     hsub='Panduan halal untuk traveler Muslim di Korea', idl=None,
     lead='Aplikasi gratis dan reels mingguan untuk traveler Muslim di Korea — label makanan Korea, camilan ramah Muslim, belanja, kecantikan, dan tempat wisata.',
-    proof='Diikuti 20K+ traveler Muslim di Instagram &amp; TikTok',
+    proof='Diikuti hampir 30K Muslim di Instagram &amp; TikTok',
     app_eb='Aplikasi', app_h2a='Halal atau bukan?', app_h2b='Scan saja', app_en='Cek komposisi lewat barcode atau foto label',
     app_lead='Scan barcode atau foto label komposisi makanan Korea. Halal Seoul membaca tulisan Korea dan menunjukkan isinya — gratis.',
     feats=[('Baca label Korea', 'Scan barcode atau foto daftar komposisi. Tidak perlu bisa bahasa Korea.', None),
@@ -216,7 +216,7 @@ ID = dict(
     w_eb='Tonton', w_h2a='Halal atau Haram?', w_h2b='Cek cepat setiap minggu', w_en='Reels mingguan tentang makanan Korea',
     reels=[('Db8LIcWIP2e', 'd1c986df11e52.jpg'), ('DdWIPghkY6j', 'b3923d44c9d0a.jpg'), ('Dc8jYxsTvOd', '2227a4355437f.jpg'), ('DcI_QQTEV01', 'e135de5904de4.jpg'),
            ('DcVphVhkQ_p', 'e1de0cd545347.jpg'), ('DcQf4f8Dry7', '9a52b332e1a31.jpg'), ('DcyL_dHkUM4', '117d6b13b95b9.jpg'), ('Ddyqx4jkcwc', '85a4ce3dc587b.jpg')],
-    watch='▶ Tonton', w_note='10K+ pengikut di Instagram dan TikTok',
+    watch='▶ Tonton', w_note='Hampir 30K pengikut di Instagram dan TikTok',
     cta_a='Belanja di Korea?', cta_b='Scan sebelum beli', cta_note='Gratis · iOS &amp; Android', bstrip=False,
     privacy_label='Kebijakan Privasi',
 )
@@ -242,8 +242,8 @@ def about():
 <div class="abchips"><span>Based in Seoul</span><span>Weekly reels</span><span>Free scanner app</span></div>
 </div><div class="mosaic">{mosaic}</div></div></section>
 <section class="abnums"><div class="w"><div class="angrid">
-<div><b>20K+</b><span>followers on Instagram &amp; TikTok</span></div>
-<div><b>Weekly</b><span>new reels from Korean stores</span></div>
+<div><b>30K</b><span>followers on Instagram &amp; TikTok</span></div>
+<div><b>150K+</b><span>Korean food labels scanned in the app</span></div>
 <div><b>40+</b><span>countries in our community</span></div>
 <div><b>Free</b><span>halal scanner app</span></div>
 </div></div></section>
