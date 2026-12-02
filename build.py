@@ -122,8 +122,8 @@ def home(t):
         f'<div class="fc"><span class="fi">{ICONS[i]}</span><b>{b}</b><p>{p}</p>{f"<small>{s}</small>" if s else ""}</div>'
         for i, (b, p, s) in enumerate(t['feats']))
     shots = ''.join(f'<figure><img src="{img(f)}" alt="{a}" loading="lazy"><figcaption>{c}</figcaption></figure>'
-                    for f, a, c in zip(['mock-scan.webp', 'mock-result.webp', 'mock-restaurant.webp'],
-                                       ['Scanning a Korean barcode with the Halal Seoul app', 'Halal Seoul result showing HALAL with the reason', 'Halal restaurant details in the Halal Seoul map'],
+                    for f, a, c in zip(['mock-scan.webp', 'mock-result.webp', 'mock-ingredients.webp', 'mock-mashbooh.webp'],
+                                       ['Scanning a Korean barcode with the Halal Seoul app', 'Halal Seoul result showing HALAL with the reason', 'Scanning a Korean ingredient label', 'Halal Seoul result showing MASHBOOH with the doubtful ingredient'],
                                        t['shots']))
     chips = ''.join(f'<li>{c}</li>' for c in t['mapchips'])
     bstrip = ''
@@ -154,7 +154,7 @@ def home(t):
 <p class="lead">{t['map_lead']}</p>
 <ul class="mapchips">{chips}</ul>
 {stores()}
-</div><div class="mapvis"><img src="{img('mock-map.webp')}" alt="Halal Seoul halal restaurant map" loading="lazy"></div></div></section>
+</div><div class="mapvis"><img class="a" src="{img('mock-map.webp')}" alt="Halal Seoul halal restaurant map" loading="lazy"><img class="b" src="{img('mock-restaurant.webp')}" alt="Restaurant details in the Halal Seoul map" loading="lazy"></div></div></section>
 <section class="soft"><div class="w">
 <div class="head"><div><div class="eyebrow">{t['w_eb']}</div><h2>{t['w_h2a']}<br>{t['w_h2b']}<span class="en">{t['w_en']}</span></h2></div>{social_btns()}</div>
 {reels(t['reels'], t['watch'])}
@@ -164,7 +164,7 @@ def home(t):
 <h2>{t['cta_a']}<br><em>{t['cta_b']}</em></h2>
 {stores()}
 <p class="note">{t['cta_note']}</p>
-</div><div class="cicon"><img src="{img('c3f76491e520e.png')}" alt="Halal Seoul app icon"><span>Halal Seoul</span></div></div></section>
+</div><div class="fan"><img class="l" src="{img('mock-products.webp')}" alt="Halal Seoul product list with verdicts" loading="lazy"><img class="c" src="{img('mock-result.webp')}" alt="Halal Seoul HALAL result" loading="lazy"><img class="r" src="{img('mock-route.webp')}" alt="Halal Seoul map" loading="lazy"></div></div></section>
 {bstrip}
 {foot(t.get('privacy_label', 'Privacy Policy · 개인정보처리방침'))}
 </div>
@@ -183,7 +183,7 @@ EN = dict(
            ('Eat halal nearby', 'Find halal and Muslim-friendly restaurants around you on the map.', '근처 할랄 식당 찾기'),
            ('Free for you', 'Made for the Muslim community, free to use.', '무슬림 이용자 무료')],
     fnote='Ingredient-based information, not a halal certification · 제3자 할랄 인증이 아닌 원재료 기반 정보입니다',
-    shots=['Scan the barcode', 'Get a clear answer, with the reason', 'Find halal food nearby'],
+    shots=['Scan the barcode', 'Get a clear answer, with the reason', 'No barcode? Scan the label', 'See exactly what is doubtful'],
     map_eb='Halal map', map_h2a='Hungry?', map_h2b='Find halal food nearby', map_en='근처 할랄 식당을 지도에서 찾아보세요',
     map_lead='Open the map in the Halal Seoul app to see halal and Muslim-friendly restaurants around you. No more searching in Korean.',
     mapchips=['Near you', 'Halal &amp; Muslim-friendly', 'Free'],
@@ -208,7 +208,7 @@ ID = dict(
            ('Makan halal di dekatmu', 'Temukan restoran halal dan ramah Muslim di sekitarmu lewat peta.', None),
            ('Gratis untukmu', 'Dibuat untuk komunitas Muslim, gratis digunakan.', None)],
     fnote='Informasi berbasis komposisi, bukan sertifikasi halal',
-    shots=['Scan barcode', 'Hasil jelas, lengkap dengan alasannya', 'Cari makanan halal terdekat'],
+    shots=['Scan barcode', 'Hasil jelas, lengkap dengan alasannya', 'Tanpa barcode? Scan labelnya', 'Lihat bahan yang meragukan'],
     map_eb='Peta halal', map_h2a='Lapar?', map_h2b='Cari makanan halal terdekat', map_en='Restoran halal dan ramah Muslim di sekitarmu',
     map_lead='Buka peta di aplikasi Halal Seoul untuk melihat restoran halal dan ramah Muslim di sekitarmu. Tidak perlu lagi mencari dalam bahasa Korea.',
     mapchips=['Di dekatmu', 'Halal &amp; ramah Muslim', 'Gratis'],
