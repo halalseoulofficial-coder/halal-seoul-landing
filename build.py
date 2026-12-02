@@ -1,5 +1,7 @@
 # Builds the static Halal Seoul site (migrated from Imweb) into ./dist
 import os, shutil, json, urllib.parse
+import hashlib as _h, os as _os
+CSSV = _h.md5(b''.join(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'assets/css', f), 'rb').read() for f in ('base.css', 'pages.css'))).hexdigest()[:8]
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, 'dist')
@@ -49,8 +51,8 @@ def head(title, desc, path, og='1a3d6bcf9c686.png', lang='en', extra=''):
 <link rel="apple-touch-icon" href="/img/26402b5aed187.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/pages.css">
+<link rel="stylesheet" href="/assets/css/base.css?v={CSSV}">
+<link rel="stylesheet" href="/assets/css/pages.css?v={CSSV}">
 {extra}</head>
 '''
 
