@@ -294,8 +294,7 @@
 .bp .ab-ig{display:inline-block;margin-top:16px;font-size:14px;font-weight:600;color:rgba(255,255,255,.7)}
 .bp .ab-ig:hover{color:#fff}
 .bp .ab-p{align-self:end;height:100%;display:flex;align-items:flex-end;justify-content:center}
-.bp .phone{width:190px;margin-bottom:-120px;border:7px solid #0b0f0e;border-bottom:0;border-radius:34px 34px 0 0;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(4deg) translate(6px,-90px);background:#000}
-.bp .phone img{display:block;width:100%;height:auto}
+.bp .ab-p img{display:block;width:200px;height:auto;margin-bottom:-150px;transform:rotate(5deg) translate(4px,-40px);filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
 .bp .fine{margin:0 0 10px;font-size:14px;line-height:1.7;color:#8b95a1}
 /* keep reading */
 .bp .kr{margin:64px 0 0;padding-top:40px;border-top:1px solid #eef0f3}
@@ -367,3 +366,12 @@
 .pg-check .hsm .ans{font-size:17px}
 .pg-check .hsm .lv,.pg-check .hsm .rel,.pg-check .hsm .rel.big{grid-template-columns:1fr}
 }
+
+/* home: new app mockups */
+.hsm .shots img{padding:28px 16% 0;aspect-ratio:auto;object-fit:contain}
+.hsm .shots figure{background:var(--soft);border-radius:16px;overflow:hidden;padding-bottom:4px}
+.hsm .shots figure img{background:none;border-radius:0}
+.hsm .shots figcaption{margin:14px 0 14px}
+.hsm .mapvis{display:flex;justify-content:center;align-items:center}
+.hsm .mapvis img{width:min(100%,420px);height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45))}
+@media(max-width:900px){.hsm .mapvis img{width:78%}}
