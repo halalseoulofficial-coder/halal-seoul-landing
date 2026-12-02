@@ -418,18 +418,10 @@
 .hsm .story figcaption svg{position:absolute;right:-6px;bottom:-30px;width:84px;height:40px;fill:none;stroke:#191f28;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .hsm .story .s2 figcaption{transform:rotate(1.5deg)}.hsm .story .s3 figcaption{transform:rotate(-1.5deg)}
 .hsm .appst .fnote{margin-top:34px}
-/* reels: scrapbook */
-.hsm .soft .reels{gap:26px 22px;padding:10px 4px 0}
-.hsm .soft .reel{position:relative;overflow:visible;border-radius:6px;padding:8px 8px 34px;background:#fff;box-shadow:0 10px 24px rgba(25,31,40,.12);transition:transform .25s}
-.hsm .soft .reel img{border-radius:3px;inset:8px 8px 34px 8px;width:calc(100% - 16px);height:calc(100% - 42px)}
-.hsm .soft .reel:nth-child(4n+1){transform:rotate(-2.2deg)}
-.hsm .soft .reel:nth-child(4n+2){transform:rotate(1.6deg) translateY(14px)}
-.hsm .soft .reel:nth-child(4n+3){transform:rotate(-.8deg) translateY(-6px)}
-.hsm .soft .reel:nth-child(4n){transform:rotate(2.4deg) translateY(10px)}
-.hsm .soft .reel:hover{transform:rotate(0) translateY(-4px) scale(1.02);z-index:2}
-.hsm .soft .reel:before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:22px;margin-left:-37px;background:rgba(244,233,201,.92);box-shadow:0 1px 3px rgba(0,0,0,.08);transform:rotate(-3deg);z-index:2}
-.hsm .soft .reel:nth-child(even):before{transform:rotate(4deg);background:rgba(220,236,226,.92)}
-.hsm .soft .reel .cap{left:auto;right:12px;bottom:6px;top:auto;background:none;color:#191f28;font-family:'Caveat','Pretendard Variable',cursive;font-size:20px;padding:0}
+/* reels: clean */
+.hsm .soft .reels{gap:14px}
+.hsm .soft .reel{border-radius:14px}
+.hsm .soft .reel .cap{left:10px;bottom:10px;border-radius:999px;padding:5px 10px;font-size:12px;background:rgba(255,255,255,.92)}
 @media(max-width:900px){
 .hsm .ticker span{font-size:15px;padding:11px 16px}
 .hsm .appst{padding-top:56px}
@@ -437,5 +429,27 @@
 .hsm .story figure{flex:0 0 64%;scroll-snap-align:start}
 .hsm .story .s2,.hsm .story .s3,.hsm .story .s4{margin-top:0}
 .hsm .hand{font-size:24px}
-.hsm .soft .reels{gap:22px 14px}
 }
+
+/* halal checks index: compact list */
+.pg-check .hsm .cfilt{position:sticky;top:64px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;padding:14px 0;margin:8px 0 4px;border-bottom:1px solid #eef0f3}
+.pg-check .hsm .cfilt input{flex:1 1 220px;font:inherit;font-size:15px;padding:10px 14px;border:1px solid #e5e8eb;border-radius:10px;outline:none}
+.pg-check .hsm .cfilt input:focus{border-color:var(--g)}
+.pg-check .hsm .cfilt button{font:inherit;font-size:13px;font-weight:700;border:1px solid #e5e8eb;background:#fff;color:#4e5968;border-radius:999px;padding:8px 13px;cursor:pointer}
+.pg-check .hsm .cfilt button.on{background:#191f28;border-color:#191f28;color:#fff}
+.pg-check .hsm .clist h2{margin:34px 0 6px;font-size:20px}
+.pg-check .hsm .clist h2 small{font-size:14px;font-weight:600;color:#8b95a1;margin-left:6px}
+.pg-check .hsm .row{display:grid;grid-template-columns:160px 1fr auto;gap:14px;align-items:center;padding:13px 4px;border-bottom:1px solid #f2f4f6;color:inherit}
+.pg-check .hsm .row:hover{background:#f9fafb}
+.pg-check .hsm .row b{font-size:16px;font-weight:700;color:#191f28;line-height:1.4}
+.pg-check .hsm .row small{display:block;font-size:13px;color:#8b95a1;font-weight:500;margin-top:2px}
+.pg-check .hsm .row:after{content:"→";color:#b0b8c1}
+.pg-check .hsm .row .vb{justify-self:start;white-space:nowrap}
+.pg-check .hsm .cnone{display:none;padding:30px 0;color:#8b95a1}
+@media(max-width:700px){.pg-check .hsm .row{grid-template-columns:1fr auto}.pg-check .hsm .row .vb{grid-column:1/-1;margin-bottom:-6px}.pg-check .hsm .cfilt{top:56px}}
+.pg-check .hsm .lvd{margin:20px 0 6px;border:1px solid #eef0f3;border-radius:14px;padding:0 18px}
+.pg-check .hsm .lvd summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:700;font-size:15px;color:#4e5968;display:flex;justify-content:space-between}
+.pg-check .hsm .lvd summary::-webkit-details-marker{display:none}
+.pg-check .hsm .lvd summary:after{content:"+";font-size:20px;line-height:1}
+.pg-check .hsm .lvd[open] summary:after{content:"–"}
+.pg-check .hsm .lvd .lv{margin:0 0 16px}
