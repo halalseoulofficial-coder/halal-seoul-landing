@@ -65,7 +65,7 @@ def ab(title):
 <ul><li>Scan any Korean barcode or label</li><li>See the verdict and the exact ingredient behind it</li><li>Find halal restaurants and prayer rooms nearby</li></ul>
 <div class="ab-b"><a class="sb" href="{AS}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.4-3.67zM14.1 5.85c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.68-1.1 1.77-.96 2.81 1.02.08 2.06-.52 2.69-1.28z"/></svg><span><small>Download on the</small>App Store</span></a><a class="sb" href="{GP}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#00D7FE" d="M3.6 2.2c-.3.3-.4.7-.4 1.3v17c0 .6.1 1 .4 1.3l9.4-9.8z"/><path fill="#FFCE00" d="M16.2 15.2 13 12l3.2-3.2 3.9 2.2c1.1.6 1.1 1.7 0 2.3z"/><path fill="#FF3A44" d="M16.2 15.2 13 12l-9.4 9.8c.4.4 1 .4 1.6.1z"/><path fill="#00F076" d="M16.2 8.8 5.2 2.1c-.6-.4-1.2-.3-1.6.1L13 12z"/></svg><span><small>Get it on</small>Google Play</span></a></div>
 <a class="ab-ig" href="{IG}" target="_blank" rel="noopener">Daily halal checks on Instagram @halalseoul →</a></div>
-<div class="ab-p"><div class="phone"><img src="/img/app-screen-scan.jpg" alt="Halal Seoul app showing a HARAM verdict for a triangle kimbap" loading="lazy"></div></div></aside>'''
+<div class="ab-p"><img src="/img/mock-result.webp" alt="Halal Seoul app showing a HALAL verdict with the reason" loading="lazy"></div></aside>'''
 
 def fine(t):
     return f'<p class="fine">{t}</p>'
@@ -202,7 +202,7 @@ labels = ''.join([
         ('h', 'None of the above, in the ingredients or the facility notice')]),
     h2('Why a shared-facility warning is not haram on its own'),
     p("Scholars differ on this. Some accept shared production lines with proper cleaning; others avoid any product made near pork. A shared-facility line on the label tells you the factory is shared, not that pork is in the product. So we don't call it haram. We mark it HALAL INGREDIENTS with a warning, so you can decide by the view you follow."),
-    gallery(['96dab9db5a5ed.jpg', 'ab3b353718b1a.jpg', '5ea9404169342.jpg'], 'Or skip the reading: the Halal Seoul app scans the label and shows the verdict with the reason.', alt='Halal Seoul app scanning a Korean food label'),
+    gallery(['cap-ingredients.webp', 'cap-mashbooh.webp', 'cap-halal.webp'], 'Or skip the reading: point the Halal Seoul app at the label, and it shows the verdict with the reason.', alt='Halal Seoul app scanning a Korean food label'),
     h2("What a label can't tell you"),
     p("A label can't show what happens inside the factory. We only read what's printed on the package. For full assurance, look for an official halal certification logo, and remember that the same product can have different ingredients in different countries."),
     ab('Skip the translating on your trip'),

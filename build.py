@@ -122,8 +122,8 @@ def home(t):
         f'<div class="fc"><span class="fi">{ICONS[i]}</span><b>{b}</b><p>{p}</p>{f"<small>{s}</small>" if s else ""}</div>'
         for i, (b, p, s) in enumerate(t['feats']))
     shots = ''.join(f'<figure><img src="{img(f)}" alt="{a}" loading="lazy"><figcaption>{c}</figcaption></figure>'
-                    for f, a, c in zip(['96dab9db5a5ed.jpg', 'ab3b353718b1a.jpg', '5ea9404169342.jpg'],
-                                       ['Scan a Korean ingredient label with Halal Seoul', 'Halal Seoul result showing Haram', 'Ingredient-by-ingredient breakdown'],
+                    for f, a, c in zip(['mock-scan.webp', 'mock-result.webp', 'mock-restaurant.webp'],
+                                       ['Scanning a Korean barcode with the Halal Seoul app', 'Halal Seoul result showing HALAL with the reason', 'Halal restaurant details in the Halal Seoul map'],
                                        t['shots']))
     chips = ''.join(f'<li>{c}</li>' for c in t['mapchips'])
     bstrip = ''
@@ -140,7 +140,7 @@ def home(t):
 {stores()}
 <p class="proof">{t['proof']}</p>
 </div>
-<div class="hvis v3"><div class="bgc"><img src="{img('e1de0cd545347.jpg')}" alt=""></div><img class="phone" src="{img('29400481eb1a6.png')}" alt="Halal Seoul app screen"><span class="chip h">✓ Halal</span><span class="chip m">! Mashbooh</span><span class="chip x">✕ Haram</span></div>
+<div class="hvis v3"><div class="bgc"><img src="{img('e1de0cd545347.jpg')}" alt=""></div><img class="phone" src="{img('mock-result.webp')}" alt="Halal Seoul app showing a HALAL result for banana milk"><span class="chip h">✓ Halal</span><span class="chip m">! Mashbooh</span><span class="chip x">✕ Haram</span></div>
 </div></section>
 <section id="app"><div class="w">
 <div class="apphead"><div><div class="eyebrow">{t['app_eb']}</div><h2>{t['app_h2a']}<br>{t['app_h2b']}<span class="en">{t['app_en']}</span></h2><p class="lead">{t['app_lead']}</p></div><div>{stores()}</div></div>
@@ -154,7 +154,7 @@ def home(t):
 <p class="lead">{t['map_lead']}</p>
 <ul class="mapchips">{chips}</ul>
 {stores()}
-</div>{maparea(t['map_card_b'], t['map_card_s'])}</div></section>
+</div><div class="mapvis"><img src="{img('mock-map.webp')}" alt="Halal Seoul halal restaurant map" loading="lazy"></div></div></section>
 <section class="soft"><div class="w">
 <div class="head"><div><div class="eyebrow">{t['w_eb']}</div><h2>{t['w_h2a']}<br>{t['w_h2b']}<span class="en">{t['w_en']}</span></h2></div>{social_btns()}</div>
 {reels(t['reels'], t['watch'])}
@@ -183,7 +183,7 @@ EN = dict(
            ('Eat halal nearby', 'Find halal and Muslim-friendly restaurants around you on the map.', '근처 할랄 식당 찾기'),
            ('Free for you', 'Made for the Muslim community, free to use.', '무슬림 이용자 무료')],
     fnote='Ingredient-based information, not a halal certification · 제3자 할랄 인증이 아닌 원재료 기반 정보입니다',
-    shots=['Scan the label', 'Get a clear answer', 'See every ingredient'],
+    shots=['Scan the barcode', 'Get a clear answer, with the reason', 'Find halal food nearby'],
     map_eb='Halal map', map_h2a='Hungry?', map_h2b='Find halal food nearby', map_en='근처 할랄 식당을 지도에서 찾아보세요',
     map_lead='Open the map in the Halal Seoul app to see halal and Muslim-friendly restaurants around you. No more searching in Korean.',
     mapchips=['Near you', 'Halal &amp; Muslim-friendly', 'Free'],
@@ -208,7 +208,7 @@ ID = dict(
            ('Makan halal di dekatmu', 'Temukan restoran halal dan ramah Muslim di sekitarmu lewat peta.', None),
            ('Gratis untukmu', 'Dibuat untuk komunitas Muslim, gratis digunakan.', None)],
     fnote='Informasi berbasis komposisi, bukan sertifikasi halal',
-    shots=['Scan label', 'Hasil yang jelas', 'Lihat setiap bahan'],
+    shots=['Scan barcode', 'Hasil jelas, lengkap dengan alasannya', 'Cari makanan halal terdekat'],
     map_eb='Peta halal', map_h2a='Lapar?', map_h2b='Cari makanan halal terdekat', map_en='Restoran halal dan ramah Muslim di sekitarmu',
     map_lead='Buka peta di aplikasi Halal Seoul untuk melihat restoran halal dan ramah Muslim di sekitarmu. Tidak perlu lagi mencari dalam bahasa Korea.',
     mapchips=['Di dekatmu', 'Halal &amp; ramah Muslim', 'Gratis'],
@@ -251,7 +251,7 @@ def about():
 <div class="eyebrow">Our work</div><h2>What we do<span class="en">할랄 서울이 하는 일</span></h2>
 <div class="wgrid">
 <a class="wc" href="{IG}" target="_blank" rel="noopener"><div class="wimg"><img src="{img('e1de0cd545347.jpg')}" alt="" loading="lazy"></div><b>Content</b><p>Weekly reels on Instagram and TikTok about Korean food, shops and places.</p><small>인스타그램·틱톡 릴스로 한국의 가게·상품·장소를 소개해요</small><em>Watch on Instagram →</em></a>
-<a class="wc" href="/#app"><div class="wimg app"><img src="{img('29400481eb1a6.png')}" alt="" loading="lazy"></div><b>App</b><p>Scan a barcode or a Korean ingredient label. Ingredient-based info, not a halal certification.</p><small>바코드·원재료 사진으로 성분을 확인하는 무료 앱</small><em>Get the app →</em></a>
+<a class="wc" href="/#app"><div class="wimg app"><img src="{img('mock-result.webp')}" alt="" loading="lazy"></div><b>App</b><p>Scan a barcode or a Korean ingredient label. Ingredient-based info, not a halal certification.</p><small>바코드·원재료 사진으로 성분을 확인하는 무료 앱</small><em>Get the app →</em></a>
 <a class="wc" href="{ASK}"><div class="wimg"><img src="{img('08567c9f20417.jpg')}" alt="Halal Seoul x Bricksand" loading="lazy"></div><b>Brands</b><p>We team up with Korean shops and brands like Bricksand. Sponsored content is always labeled.</p><small>브릭샌드 같은 한국 가게·브랜드와 함께 콘텐츠를 만들어요</small><em>Work with us →</em></a>
 </div></div></section>
 <section><div class="w">
