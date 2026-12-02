@@ -97,17 +97,25 @@ def index_body():
         items = [q for q in P if q['cat'] == cat]
         if not items:
             continue
-        rows = ''.join(f'<a href="/check/{q["slug"]}/">{badge(q["s"])}<b>{q["name"]}</b><small>{html.escape(q["ko"])}</small></a>' for q in items)
-        groups.append(f'<h2>{CAT[cat]}</h2><div class="rel big">{rows}</div>')
+        rows = ''.join(f'<a class="row" data-s="{q["s"]}" data-q="{html.escape((q["name"] + " " + q["ko"]).lower())}" href="/check/{q["slug"]}/">{badge(q["s"])}<span><b>{q["name"]}</b><small>{html.escape(q["ko"])}</small></span></a>' for q in items)
+        groups.append(f'<div class="grp"><h2>{CAT[cat]}<small>{len(items)}</small></h2>{rows}</div>')
+    filt = '<div class="cfilt"><input type="search" placeholder="Search a product, e.g. buldak" aria-label="Search products">' + ''.join(
+        f'<button data-f="{k}"{" class=on" if not k else ""}>{t}</button>' for k, t in [('', 'All'), ('halal', 'Halal'), ('halal_ingredients', 'Halal ingredients'), ('mashbooh', 'Mashbooh'), ('haram', 'Haram')]) + '</div>'
+    js = """<script>(function(){var f='',q='',bs=document.querySelectorAll('.cfilt button'),inp=document.querySelector('.cfilt input');
+function go(){var n=0;document.querySelectorAll('.clist .row').forEach(function(r){var ok=(!f||r.dataset.s===f)&&(!q||r.dataset.q.indexOf(q)>-1);r.hidden=!ok;if(ok)n++});
+document.querySelectorAll('.clist .grp').forEach(function(g){g.hidden=!g.querySelector('.row:not([hidden])')});document.querySelector('.cnone').style.display=n?'none':'block'}
+bs.forEach(function(b){b.onclick=function(){f=b.dataset.f;bs.forEach(function(x){x.classList.toggle('on',x===b)});go()}});inp.oninput=function(){q=inp.value.trim().toLowerCase();go()}})();</script>"""
     return f'''<div class="hsm">
 <article class="chk"><div class="w">
 <div class="eyebrow">Halal checks</div>
 <h1>Is it halal? Popular Korean food, checked</h1>
-<p class="lead2">The {len(P)} products Muslims in Korea scan most in the Halal Seoul app — ramen, snacks, bread and milk from Korean convenience stores — with the verdict and the Korean ingredient list for each.</p>
-{LEVELS}
+<p class="lead2">The {len(P)} products Muslims in Korea scan most in the Halal Seoul app: ramen, snacks, bread and milk from Korean convenience stores, each with the verdict and the reason.</p>
+<details class="lvd"><summary>What do the 4 verdicts mean?</summary>{LEVELS}</details>
 <p class="fixed">Ingredient-based check · Not a halal certificate.</p>
-{''.join(groups)}
+{filt}
+<div class="clist">{''.join(groups)}<p class="cnone">No product matches. Try another word, or scan it in the app.</p></div>
 </div></article>
+{js}
 '''
 
 def breadcrumb(p, site):

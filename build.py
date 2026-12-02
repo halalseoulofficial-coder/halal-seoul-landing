@@ -202,7 +202,7 @@ EN = dict(
     reels=[('DfKAWQKEsor', 'b78a57117ed7b.jpg'), ('DfEnWOYzSI6', '9eb2c18b1a702.jpg'), ('De_leMIAWev', 'c49161c140528.jpg'), ('DeY8W8YIMO_', '2224d6aacc9ad.jpg'),
            ('DeRda5vpZdZ', '99eb22b3d7bd0.jpg'), ('DeMTwU7k7cB', 'dfe0dff6d6184.jpg'), ('DeB50WFE9qT', '3a2b52c333ec4.jpg'), ('Dd30XAxkdoi', '924393516386d.jpg')],
     watch='▶ Watch', w_note='Nearly 30K followers across Instagram and TikTok',
-    cta_a='Shopping in Korea?', cta_b='Scan before you buy', cta_note='Free · iOS &amp; Android', bstrip=True,
+    cta_a='Shopping in Korea?', cta_b='Scan before you buy', cta_note='Free · iOS &amp; Android', bstrip=False,
 )
 
 ID = dict(
