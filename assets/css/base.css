@@ -199,3 +199,9 @@ body.has-ov .hsm>section:first-child{padding-top:130px}
 .hs-hd nav a{padding:0 6px;font-size:12.5px;letter-spacing:0;white-space:nowrap}
 body.has-ov .hsm>section:first-child{padding-top:112px}
 }
+/* line breaks: no orphans, Korean words never split */
+.hsm,.hsp,.bp{word-break:keep-all;overflow-wrap:break-word}
+.hsm h1,.hsm h2,.hsm h3,.bp h2,.bp h3,.hsm .card b,.hsm .feat h2{text-wrap:balance}
+.hsm p,.hsm li,.hsm figcaption,.bp p,.bp dd{text-wrap:pretty}
+.hsm .en:empty{display:none}
+.nw{white-space:nowrap}

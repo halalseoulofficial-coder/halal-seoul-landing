@@ -107,6 +107,7 @@ def reelcard(f, title, text, alt='Halal Seoul check at a Korean convenience stor
 buldak = ''.join([
     hero('cover-buldak-v2.jpg', 'Is Buldak halal in Korea - halal check for Muslim travelers'),
     sa('Visiting Korea and craving Buldak? None of the <strong>4 Buldak products</strong> we checked at Korean convenience stores is halal by our check: they list chicken, meat-named flavoring and added ethanol (주정), so they are <strong>mashbooh (doubtful)</strong>. Of 5 new ramen cups, none was fully halal; <strong>2 Ari cups</strong> have halal ingredients but share a facility with pork.'),
+    tip('blue', 'But my Buldak back home has a halal logo?', 'Samyang makes separate halal-certified versions, mostly for export, with the green KMF (Korea Muslim Federation) halal logo on the pack. Most Buldak sold in Korean convenience stores is the domestic version without that logo, and that is what we checked here. Look for the logo: if it is there, that pack is certified; if not, go by the label.'),
     p("Buldak is the first thing many Muslim travelers want to try in Korea. But the pack on a Korean convenience store shelf is not always the same product you buy back home. Here's what we found when we read the actual Korean labels, so you can decide before you buy."),
     h2('Is Buldak halal in Korea?'),
     p('We checked 4 Buldak products sold at CU and GS25. All 4 are mashbooh (doubtful) by our standard: chicken with an unknown slaughter method, meat-named flavoring and added ethanol with no amount listed.'),

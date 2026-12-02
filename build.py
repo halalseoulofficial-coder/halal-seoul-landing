@@ -133,7 +133,7 @@ def home(t):
         for i, (f, a, c) in enumerate(zip(['mock-scan.webp', 'mock-result.webp', 'mock-ingredients.webp', 'mock-mashbooh.webp'],
                                        ['Scanning a Korean barcode with the Halal Seoul app', 'Halal Seoul result showing HALAL with the reason', 'Scanning a Korean ingredient label', 'Halal Seoul result showing MASHBOOH with the doubtful ingredient'],
                                        t['shots'])))
-    feats = ' · '.join(f'<b>{b}</b>' for b, p, s_ in t['feats'])
+    feats = ' · '.join(f'<b class="nw">{b}</b>' for b, p, s_ in t['feats'])
     chips = ''.join(f'<li>{c}</li>' for c in t['mapchips'])
     bstrip = ''
     if t.get('bstrip'):
@@ -181,24 +181,24 @@ def home(t):
 
 EN = dict(
     lang='<b>English</b><a href="/id">Bahasa Indonesia</a>',
-    pill='Free app · Halal scanner for Korea', h1a='Halal or not?', h1b='Know before you eat',
-    hsub='한국에서 먹기 전에, 할랄 서울로 확인하세요', idl='Cek halal makanan Korea dalam hitungan detik.',
+    pill='Free app · Halal scanner for Korea', h1a='Halal or not?', h1b='Know before <span class="nw">you eat</span>',
+    hsub='For Muslims visiting or living in Korea', idl=None,
     lead='A free app and weekly reels for Muslims in Korea — Korean food labels, Muslim-friendly snacks, shopping, beauty and places to go.',
     proof='Nearly 30K Muslims follow us on Instagram &amp; TikTok',
-    app_eb='The app', app_h2a='Is it halal?', app_h2b='Scan it', app_en='바코드나 원재료 사진으로 성분을 확인하는 할랄 서울 앱',
+    app_eb='The app', app_h2a='Is it halal?', app_h2b='Scan it', app_en='',
     app_lead='Scan the barcode or snap the ingredient label of any Korean food. Halal Seoul reads the Korean and shows you what is inside — free.',
-    feats=[('Read any Korean label', 'Scan the barcode or snap the ingredient list. No Korean needed.', '한국어 몰라도 성분 확인'),
-           ('Know in seconds', 'Halal, Mashbooh or Haram, with every ingredient explained.', '몇 초 만에 할랄 여부 확인'),
-           ('Eat halal nearby', 'Find halal and Muslim-friendly restaurants around you on the map.', '근처 할랄 식당 찾기'),
-           ('Free for you', 'Made for the Muslim community, free to use.', '무슬림 이용자 무료')],
-    fnote='Ingredient-based information, not a halal certification · 제3자 할랄 인증이 아닌 원재료 기반 정보입니다',
+    feats=[('Read any Korean label', 'Scan the barcode or snap the ingredient list. No Korean needed.', None),
+           ('Know in seconds', 'Halal, Mashbooh or Haram, with every ingredient explained.', None),
+           ('Eat &amp; pray nearby', 'Halal restaurants and prayer rooms around you on the map.', None),
+           ('Free for you', 'Made for the Muslim community, free to use.', None)],
+    fnote='Ingredient-based information, not a halal certification or a fatwa.',
     shots=['point it at the barcode', 'answer + the reason why', 'no barcode? snap the label', 'doubtful stuff gets flagged'],
     hand='free on iPhone &amp; Android ↓',
-    map_eb='Halal map', map_h2a='Hungry?', map_h2b='Find halal food nearby', map_en='근처 할랄 식당을 지도에서 찾아보세요',
-    map_lead='Open the map in the Halal Seoul app to see halal and Muslim-friendly restaurants around you. No more searching in Korean.',
-    mapchips=['Near you', 'Halal &amp; Muslim-friendly', 'Free'],
+    map_eb='Halal map', map_h2a='Hungry?', map_h2b='Find halal food and <span class="nw">a place to pray</span>', map_en='',
+    map_lead='Open the map in the Halal Seoul app to see halal and Muslim-friendly restaurants, and prayer rooms, around you. No more searching in Korean.',
+    mapchips=['Halal restaurants', 'Prayer rooms', 'Near you'],
     map_card_b='Halal restaurants near you', map_card_s='Open the map in the Halal Seoul app',
-    w_eb='Watch', w_h2a='Halal or Haram?', w_h2b='Quick checks every week', w_en='매주 올라오는 한국 식품 할랄 체크 릴스',
+    w_eb='Watch', w_h2a='Halal or Haram?', w_h2b='Quick checks every week', w_en='',
     reels=[('DfKAWQKEsor', 'b78a57117ed7b.jpg'), ('DfEnWOYzSI6', '9eb2c18b1a702.jpg'), ('De_leMIAWev', 'c49161c140528.jpg'), ('DeY8W8YIMO_', '2224d6aacc9ad.jpg'),
            ('DeRda5vpZdZ', '99eb22b3d7bd0.jpg'), ('DeMTwU7k7cB', 'dfe0dff6d6184.jpg'), ('DeB50WFE9qT', '3a2b52c333ec4.jpg'), ('Dd30XAxkdoi', '924393516386d.jpg')],
     watch='▶ Watch', w_note='Nearly 30K followers across Instagram and TikTok',
@@ -211,20 +211,20 @@ ID = dict(
     hsub='Panduan halal untuk traveler Muslim di Korea', idl=None,
     lead='Aplikasi gratis dan reels mingguan untuk traveler Muslim di Korea — label makanan Korea, camilan ramah Muslim, belanja, kecantikan, dan tempat wisata.',
     proof='Diikuti hampir 30K Muslim di Instagram &amp; TikTok',
-    app_eb='Aplikasi', app_h2a='Halal atau bukan?', app_h2b='Scan saja', app_en='Cek komposisi lewat barcode atau foto label',
+    app_eb='Aplikasi', app_h2a='Halal atau bukan?', app_h2b='Scan saja', app_en='',
     app_lead='Scan barcode atau foto label komposisi makanan Korea. Halal Seoul membaca tulisan Korea dan menunjukkan isinya — gratis.',
     feats=[('Baca label Korea', 'Scan barcode atau foto daftar komposisi. Tidak perlu bisa bahasa Korea.', None),
-           ('Tahu dalam hitungan detik', 'Halal, Mashbooh atau Haram, lengkap dengan penjelasan tiap bahan.', None),
-           ('Makan halal di dekatmu', 'Temukan restoran halal dan ramah Muslim di sekitarmu lewat peta.', None),
+           ('Tahu dalam hitungan detik', 'Halal, Syubhat (Mashbooh) atau Haram, lengkap dengan penjelasan tiap bahan.', None),
+           ('Makan &amp; salat di dekatmu', 'Restoran halal dan musala di sekitarmu, langsung di peta.', None),
            ('Gratis untukmu', 'Dibuat untuk komunitas Muslim, gratis digunakan.', None)],
-    fnote='Informasi berbasis komposisi, bukan sertifikasi halal',
-    shots=['arahkan ke barcode', 'hasil + alasannya', 'tanpa barcode? foto labelnya', 'bahan meragukan ditandai'],
+    fnote='Informasi berbasis komposisi, bukan sertifikasi halal atau fatwa.',
+    shots=['arahkan ke barcode', 'hasil + alasannya', 'tanpa barcode? foto labelnya', 'bahan syubhat ditandai'],
     hand='gratis di iPhone &amp; Android ↓',
-    map_eb='Peta halal', map_h2a='Lapar?', map_h2b='Cari makanan halal terdekat', map_en='Restoran halal dan ramah Muslim di sekitarmu',
-    map_lead='Buka peta di aplikasi Halal Seoul untuk melihat restoran halal dan ramah Muslim di sekitarmu. Tidak perlu lagi mencari dalam bahasa Korea.',
-    mapchips=['Di dekatmu', 'Halal &amp; ramah Muslim', 'Gratis'],
+    map_eb='Peta halal', map_h2a='Lapar?', map_h2b='Cari makanan halal <span class="nw">dan tempat salat</span>', map_en='',
+    map_lead='Buka peta di aplikasi Halal Seoul untuk melihat restoran halal, restoran ramah Muslim, dan musala di sekitarmu. Tidak perlu lagi mencari dalam bahasa Korea.',
+    mapchips=['Restoran halal', 'Musala', 'Di dekatmu'],
     map_card_b='Restoran halal di dekatmu', map_card_s='Buka peta di aplikasi Halal Seoul',
-    w_eb='Tonton', w_h2a='Halal atau Haram?', w_h2b='Cek cepat setiap minggu', w_en='Reels mingguan tentang makanan Korea',
+    w_eb='Tonton', w_h2a='Halal atau Haram?', w_h2b='Cek cepat setiap minggu', w_en='',
     reels=[('Db8LIcWIP2e', 'd1c986df11e52.jpg'), ('DdWIPghkY6j', 'b3923d44c9d0a.jpg'), ('Dc8jYxsTvOd', '2227a4355437f.jpg'), ('DcI_QQTEV01', 'e135de5904de4.jpg'),
            ('DcVphVhkQ_p', 'e1de0cd545347.jpg'), ('DcQf4f8Dry7', '9a52b332e1a31.jpg'), ('DcyL_dHkUM4', '117d6b13b95b9.jpg'), ('Ddyqx4jkcwc', '85a4ce3dc587b.jpg')],
     watch='▶ Tonton', w_note='Hampir 30K pengikut di Instagram dan TikTok',
@@ -248,7 +248,7 @@ def about():
 <section class="dark phero abhero"><div class="w abgrid"><div>
 <div class="eyebrow">About</div>
 <h1>Korea, made easier<br><em>for Muslims</em></h1>
-<p class="hsub">무슬림을 위한 한국 가이드 미디어</p>
+<p class="hsub">A Seoul-based guide for Muslims in Korea</p>
 <p class="lead">Halal Seoul shares what to eat, buy and see in Korea — and a free app that checks Korean food labels for you.</p>
 <div class="abchips"><span>Based in Seoul</span><span>Weekly reels</span><span>Free scanner app</span></div>
 </div><div class="mosaic">{mosaic}</div></div></section>
@@ -259,14 +259,14 @@ def about():
 <div><b>Free</b><span>halal scanner app</span></div>
 </div></div></section>
 <section class="soft"><div class="w">
-<div class="eyebrow">Our work</div><h2>What we do<span class="en">할랄 서울이 하는 일</span></h2>
+<div class="eyebrow">Our work</div><h2>What we do</h2>
 <div class="wgrid">
-<a class="wc" href="{IG}" target="_blank" rel="noopener"><div class="wimg"><img src="{img('e1de0cd545347.jpg')}" alt="" loading="lazy"></div><b>Content</b><p>Weekly reels on Instagram and TikTok about Korean food, shops and places.</p><small>인스타그램·틱톡 릴스로 한국의 가게·상품·장소를 소개해요</small><em>Watch on Instagram →</em></a>
-<a class="wc" href="/#app"><div class="wimg app"><img src="{img('mock-result.webp')}" alt="" loading="lazy"></div><b>App</b><p>Scan a barcode or a Korean ingredient label. Ingredient-based info, not a halal certification.</p><small>바코드·원재료 사진으로 성분을 확인하는 무료 앱</small><em>Get the app →</em></a>
-<a class="wc" href="{ASK}"><div class="wimg"><img src="{img('08567c9f20417.jpg')}" alt="Halal Seoul x Bricksand" loading="lazy"></div><b>Brands</b><p>We team up with Korean shops and brands like Bricksand. Sponsored content is always labeled.</p><small>브릭샌드 같은 한국 가게·브랜드와 함께 콘텐츠를 만들어요</small><em>Work with us →</em></a>
+<a class="wc" href="{IG}" target="_blank" rel="noopener"><div class="wimg"><img src="{img('e1de0cd545347.jpg')}" alt="" loading="lazy"></div><b>Content</b><p>Weekly reels on Instagram and TikTok about Korean food, shops and places.</p><em>Watch on Instagram →</em></a>
+<a class="wc" href="/#app"><div class="wimg app"><img src="{img('mock-result.webp')}" alt="" loading="lazy"></div><b>App</b><p>Scan a barcode or a Korean ingredient label. Ingredient-based info, not a halal certification.</p><em>Get the app →</em></a>
+<a class="wc" href="{ASK}"><div class="wimg"><img src="{img('08567c9f20417.jpg')}" alt="Halal Seoul x Bricksand" loading="lazy"></div><b>Brands</b><p>We team up with Korean shops and brands like Bricksand. Sponsored content is always labeled.</p><em>Work with us →</em></a>
 </div></div></section>
 <section><div class="w">
-<div class="head"><div><div class="eyebrow">Latest</div><h2>Watch our reels<span class="en">최근 릴스</span></h2></div>{social_btns()}</div>
+<div class="head"><div><div class="eyebrow">Latest</div><h2>Watch our reels</h2></div>{social_btns()}</div>
 {reels([('DdoNMdJEdKG', '0d67820c05234.jpg'), ('DdllBhnkVOr', '9ac18344bf23c.jpg'), ('DdgIcTCokZ-', '5d87f1535b7ce.jpg'), ('DdthMHokztl', '19cff6068b1c2.jpg')])}
 </div></section>
 {foot()}
