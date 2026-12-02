@@ -389,3 +389,53 @@
 .hsm .fan{height:400px;max-width:380px;margin:8px auto 36px;width:100%}
 .hsm .appcta .w>div:first-child{padding-bottom:0}
 }
+
+/* ---------- home: less templated ---------- */
+.hsm .hand,.hsm .story figcaption{font-family:'Caveat','Pretendard Variable',cursive}
+/* ticker */
+.hsm .ticker{display:block;overflow:hidden;background:#F4E9C9;border-top:2px solid #191f28;border-bottom:2px solid #191f28;transform:rotate(-1deg);margin:-14px -10px 0;position:relative;z-index:3}
+.hsm .ticker .tk{display:flex;width:max-content;animation:tk 48s linear infinite}
+.hsm .ticker:hover .tk{animation-play-state:paused}
+.hsm .ticker span{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;font-weight:800;font-size:17px;color:#191f28;white-space:nowrap;letter-spacing:-.01em}
+.hsm .ticker span:after{content:"✶";margin-left:22px;color:#c9a227}
+.hsm .ticker i{font-style:normal;font-size:11.5px;letter-spacing:.06em;padding:4px 9px;border-radius:6px;border:1.5px solid currentColor}
+.hsm .ticker i.h{color:#11683A;background:#E6F5EC}.hsm .ticker i.hi{color:#3F6B12;background:#EEF8E4}.hsm .ticker i.m{color:#8A5A00;background:#FFF3D6}.hsm .ticker i.x{color:#B42318;background:#FDEAEA}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.hsm .ticker .tk{animation:none}}
+/* app storyboard */
+.hsm .appst{padding-top:84px}
+.hsm .flist{margin-top:18px;font-size:15px;color:#4e5968;line-height:1.9}
+.hsm .flist b{font-weight:700;color:#191f28}
+.hsm .ah-r{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.hsm .hand{font-size:28px;color:var(--g);transform:rotate(-3deg);margin:0 0 2px 8px}
+.hsm .story{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px;align-items:start}
+.hsm .story figure{margin:0;position:relative}
+.hsm .story img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(25,31,40,.18))}
+.hsm .story .s2{margin-top:70px}.hsm .story .s3{margin-top:18px}.hsm .story .s4{margin-top:96px}
+.hsm .story .s1 img{transform:rotate(-3deg)}.hsm .story .s3 img{transform:rotate(2deg)}.hsm .story .s4 img{transform:rotate(-2deg)}
+.hsm .story figcaption{position:relative;font-size:25px;line-height:1.1;color:#191f28;margin:0 0 6px;padding-left:6px;min-height:56px}
+.hsm .story figcaption b{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-right:8px;border-radius:50%;background:#F4E9C9;border:2px solid #191f28;font-family:inherit;font-size:22px;vertical-align:middle;transform:rotate(-6deg)}
+.hsm .story figcaption svg{position:absolute;right:-6px;bottom:-30px;width:84px;height:40px;fill:none;stroke:#191f28;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hsm .story .s2 figcaption{transform:rotate(1.5deg)}.hsm .story .s3 figcaption{transform:rotate(-1.5deg)}
+.hsm .appst .fnote{margin-top:34px}
+/* reels: scrapbook */
+.hsm .soft .reels{gap:26px 22px;padding:10px 4px 0}
+.hsm .soft .reel{position:relative;overflow:visible;border-radius:6px;padding:8px 8px 34px;background:#fff;box-shadow:0 10px 24px rgba(25,31,40,.12);transition:transform .25s}
+.hsm .soft .reel img{border-radius:3px;inset:8px 8px 34px 8px;width:calc(100% - 16px);height:calc(100% - 42px)}
+.hsm .soft .reel:nth-child(4n+1){transform:rotate(-2.2deg)}
+.hsm .soft .reel:nth-child(4n+2){transform:rotate(1.6deg) translateY(14px)}
+.hsm .soft .reel:nth-child(4n+3){transform:rotate(-.8deg) translateY(-6px)}
+.hsm .soft .reel:nth-child(4n){transform:rotate(2.4deg) translateY(10px)}
+.hsm .soft .reel:hover{transform:rotate(0) translateY(-4px) scale(1.02);z-index:2}
+.hsm .soft .reel:before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:22px;margin-left:-37px;background:rgba(244,233,201,.92);box-shadow:0 1px 3px rgba(0,0,0,.08);transform:rotate(-3deg);z-index:2}
+.hsm .soft .reel:nth-child(even):before{transform:rotate(4deg);background:rgba(220,236,226,.92)}
+.hsm .soft .reel .cap{left:auto;right:12px;bottom:6px;top:auto;background:none;color:#191f28;font-family:'Caveat','Pretendard Variable',cursive;font-size:20px;padding:0}
+@media(max-width:900px){
+.hsm .ticker span{font-size:15px;padding:11px 16px}
+.hsm .appst{padding-top:56px}
+.hsm .story{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;margin:28px -20px 0;padding:0 20px 34px}
+.hsm .story figure{flex:0 0 64%;scroll-snap-align:start}
+.hsm .story .s2,.hsm .story .s3,.hsm .story .s4{margin-top:0}
+.hsm .hand{font-size:24px}
+.hsm .soft .reels{gap:22px 14px}
+}
