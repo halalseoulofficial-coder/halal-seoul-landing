@@ -4,7 +4,11 @@
 set -e
 SRC="$(cd "$(dirname "$0")" && pwd)"; SITE="${SITE:-$SRC/../halal-seoul-landing}"
 cd "$SRC" && python3 build.py
-cd "$SITE" && find . -mindepth 1 -maxdepth 1 ! -name .git ! -name google49b5046c5f912dd5.html ! -name terms.html ! -name refund-policy.html ! -name privacy.html -exec rm -rf {} +
+cd "$SITE" && find . -mindepth 1 -maxdepth 1 ! -name .git ! -name google49b5046c5f912dd5.html ! -name terms.html ! -name refund-policy.html -exec rm -rf {} +
 cp -r "$SRC/dist/." "$SITE/"
-git add -A && git commit -q -m "${1:-Update site}" && git push -q origin HEAD:main && echo "deployed main"
+# legal pages are maintained by hand on main: keep their nav in sync
+for f in terms.html refund-policy.html; do
+  [ -f "$SITE/$f" ] && ! grep -q 'href="/reports/"' "$SITE/$f" && sed -i 's#<a href="/blog/">BLOG</a>#<a href="/blog/">BLOG</a><a href="/reports/">REPORTS</a>#' "$SITE/$f"
+done
+git add -A && git commit -q -m "${1:-Update site}" && git pull -q --rebase origin main 2>/dev/null; git push -q origin HEAD:main && echo "deployed main" || { echo "MAIN PUSH FAILED"; exit 1; }
 cd "$SRC" && git add -A && git commit -q -m "${1:-Update site} (source)" || true; git push -q origin HEAD:source && echo "pushed source"

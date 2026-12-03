@@ -79,7 +79,7 @@ BIZ = '''<div class="biz">
 
 def foot(privacy_label='Privacy Policy · 개인정보처리방침'):
     return f'''<div class="foot"><div class="w">
-<div class="bot"><ul><li><a href="mailto:{MAIL}">{MAIL}</a></li></ul><ul><li><a href="/privacy">{privacy_label}</a></li></ul></div>
+<div class="bot"><ul><li><a href="mailto:{MAIL}">{MAIL}</a></li></ul><ul><li><a href="/privacy">{privacy_label}</a></li><li><a href="/terms">Terms of Use · 이용약관</a></li><li><a href="/refund-policy">Refund Policy · 환불 정책</a></li></ul></div>
 {BIZ}
 </div></div>'''
 
@@ -337,12 +337,9 @@ def contact():
 
 # ---------------------------------------------------------------- privacy (content reused from the original landing repo, identical text)
 def privacy():
-    src = open(os.path.join(ROOT, 'privacy_body.html'), encoding='utf-8').read()
-    return f'''<div class="hsp">
-<section class="hsp-header"><div class="section-label">Legal</div><h1>개인정보처리방침</h1><div class="legal-meta"><span>📅 시행일: 2026년 6월 20일</span><span>📄 버전: 1.0</span></div></section>
-<section class="hsp-content">{src}</section>
-</div>
-<div class="hsm">{foot()}</div>
+    # privacy_page.html is the legal team's current version (v2.x, EN+KO), kept verbatim
+    src = open(os.path.join(ROOT, 'privacy_page.html'), encoding='utf-8').read()
+    return src + f'''<div class="hsm">{foot()}</div>
 '''
 
 # ---------------------------------------------------------------- blog
@@ -449,7 +446,7 @@ def main():
          '무슬림 고객, 할랄 서울로 만나세요. 인스타그램·틱톡·할랄 스캐너 앱으로 한국을 찾는 무슬림에게 닿는 광고 — 릴스 광고, 할랄 지도 Partner, 앱 내 노출.',
          advertise(), active='/advertise', lang='ko')
     if False: page('/contact', 'pg-contact', 'Contact | Halal Seoul', '할랄 서울 광고·제휴 문의 — contact@halalseoul.kr', contact(), active='/contact', lang='ko')
-    page('/privacy', 'pg-privacy', '개인정보처리방침 — 할랄 서울 (Halal Seoul)', '할랄 서울 개인정보처리방침입니다.', privacy(), lang='ko')
+    page('/privacy', 'pg-privacy', 'Privacy Policy · 개인정보처리방침 — Halal Seoul', 'Halal Seoul privacy policy (English and Korean). 할랄 서울 개인정보처리방침.', privacy(), extra_head=open(os.path.join(ROOT, 'privacy_head.html'), encoding='utf-8').read())
     blog_index()
     for p in POSTS:
         blog_post(p)
