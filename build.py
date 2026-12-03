@@ -254,7 +254,7 @@ def about():
 </div><div class="mosaic">{mosaic}</div></div></section>
 <section class="abnums"><div class="w"><div class="angrid">
 <div><b>30K</b><span>followers on Instagram &amp; TikTok</span></div>
-<div><b>150K+</b><span>Korean food labels scanned in the app</span></div>
+<div><b>100K+</b><span>Korean food labels scanned in the app</span></div>
 <div><b>40+</b><span>countries in our community</span></div>
 <div><b>Free</b><span>halal scanner app</span></div>
 </div></div></section>
