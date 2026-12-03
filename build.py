@@ -56,7 +56,7 @@ def head(title, desc, path, og='1a3d6bcf9c686.png', lang='en', extra=''):
 {extra}</head>
 '''
 
-NAV = [('/about', 'ABOUT'), ('/#app', 'GET THE APP'), ('/check/', 'HALAL CHECKS'), ('/blog/', 'BLOG'), ('/reports/', 'REPORTS')]
+NAV = [('/about', 'ABOUT'), ('/#app', 'GET THE APP'), ('/blog/', 'BLOG'), ('/reports/', 'REPORTS')]
 
 SHORT = {'GET THE APP': 'GET<span class="nl">&nbsp;THE</span>&nbsp;APP', 'HALAL CHECKS': '<span class="nl">HALAL&nbsp;</span>CHECKS'}
 
@@ -153,7 +153,6 @@ def home(t):
 </div>
 <div class="hvis v3"><div class="bgc"><img src="{img('e1de0cd545347.jpg')}" alt=""></div><img class="phone" src="{img('mock-result.webp')}" alt="Halal Seoul app showing a HALAL result for banana milk"><span class="chip h">✓ Halal</span><span class="chip m">! Mashbooh</span><span class="chip x">✕ Haram</span></div>
 </div></section>
-{ticker}
 <section id="app" class="appst"><div class="w">
 <div class="apphead"><div><div class="eyebrow">{t['app_eb']}</div><h2>{t['app_h2a']}<br>{t['app_h2b']}<span class="en">{t['app_en']}</span></h2><p class="lead">{t['app_lead']}</p><p class="flist">{feats}</p></div><div class="ah-r"><p class="hand">{t['hand']}</p>{stores()}</div></div>
 <div class="story">{steps}</div>
@@ -452,10 +451,10 @@ def main():
     blog_index()
     for p in POSTS:
         blog_post(p)
-    page('/check/', 'pg-check', 'Is It Halal? Korean Ramen, Snacks &amp; Drinks Checked | Halal Seoul',
+    if False: page('/check/', 'pg-check', 'Is It Halal? Korean Ramen, Snacks &amp; Drinks Checked | Halal Seoul',
          'Halal checks for the Korean ramen, snacks, bread and milk Muslims scan most: verdict and Korean ingredient list for each. Ingredient-based check, not a halal certificate.',
          checks.index_body() + foot() + '</div>\n', active='/check/')
-    for cp in checks.P:
+    for cp in []:  # Halal Checks pages retired 2026-12-03
         ld = f'<script type="application/ld+json">{checks.breadcrumb(cp, SITE)}</script>\n'
         page(f"/check/{cp['slug']}/", 'pg-check', checks.title(cp), checks.desc(cp).replace('"', '&quot;'),
              checks.page_body(cp, stores()) + foot() + '</div>\n', active='/check/', extra_head=ld)
@@ -477,7 +476,7 @@ def main():
     # GitHub Pages extras
     open(os.path.join(DIST, 'CNAME'), 'w').write('halalseoul.co.kr\n')
     open(os.path.join(DIST, '.nojekyll'), 'w').write('')
-    urls = ['/', '/id', '/about', '/privacy', '/blog/'] + [f"/blog/{p['slug']}/" for p in POSTS] + ['/check/'] + [f"/check/{cp['slug']}/" for cp in checks.P] + (['/reports/'] + [f"/reports/{r['slug']}/" for r in RP] if RP else [])
+    urls = ['/', '/id', '/about', '/privacy', '/blog/'] + [f"/blog/{p['slug']}/" for p in POSTS] + (['/reports/'] + [f"/reports/{r['slug']}/" for r in RP] if RP else [])
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{SITE}{u}</loc><lastmod>2026-12-01</lastmod></url>\n' for u in urls) + '</urlset>\n'
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm)
