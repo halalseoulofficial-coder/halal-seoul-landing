@@ -58,9 +58,11 @@ def head(title, desc, path, og='1a3d6bcf9c686.png', lang='en', extra=''):
 
 NAV = [('/about', 'ABOUT'), ('/#app', 'GET THE APP'), ('/check/', 'HALAL CHECKS'), ('/blog/', 'BLOG'), ('/reports/', 'REPORTS')]
 
+SHORT = {'GET THE APP': 'GET<span class="nl">&nbsp;THE</span>&nbsp;APP', 'HALAL CHECKS': '<span class="nl">HALAL&nbsp;</span>CHECKS'}
+
 def header(active=None, overlay=False):
     links = ''.join(
-        f'<a href="{h}"{" class=\"on\"" if active == h else ""}>{t}</a>' for h, t in NAV)
+        f'<a href="{h}"{" class=\"on\"" if active == h else ""}>{SHORT.get(t, t)}</a>' for h, t in NAV)
     cls = 'hs-hd ov' if overlay else 'hs-hd'
     return f'''<header class="{cls}" id="hd"><div class="in">
 <a class="lg" href="/" aria-label="Halal Seoul home"><img class="d l-g" src="/img/85eeb83c3976b.png" alt="HALAL SEOUL"><img class="d l-w" src="/img/9a0db31b631a1.png" alt="HALAL SEOUL"><img class="m l-g" src="/img/5757c2a1d29ca.png" alt="HALAL SEOUL"><img class="m l-w" src="/img/ab24146ab9fc9.png" alt="HALAL SEOUL"></a>
