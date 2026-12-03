@@ -25,6 +25,8 @@ LAB = {'h': 'HALAL', 'hi': 'HALAL INGREDIENTS', 'm': 'MASHBOOH', 'x': 'HARAM'}
 def load():
     out = []
     for f in sorted(glob.glob(os.path.join(ROOT, 'content', 'posts', '*.json'))):
+        if os.path.basename(f).startswith('_'):  # _skipped.json etc.
+            continue
         out.append(json.load(open(f, encoding='utf-8')))
     return out
 
