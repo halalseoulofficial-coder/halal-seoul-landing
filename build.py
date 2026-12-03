@@ -35,7 +35,7 @@ def head(title, desc, path, og='1a3d6bcf9c686.png', lang='en', extra=''):
 <head>
 <meta charset="utf-8">
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WNXDSNVG"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';var s=h.indexOf('apps.apple.com')>-1?'ios':h.indexOf('play.google.com')>-1?'android':h.indexOf('mailto:')===0?'email':null;if(s)gtag('event',s==='email'?'contact_email_click':'app_store_click',{{store:s,page:location.pathname}});}});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';var s=h.indexOf('apps.apple.com')>-1?'ios':h.indexOf('play.google.com')>-1?'android':h.indexOf('mailto:')===0?'email':null;if(s)gtag('event',s==='email'?'contact_email_click':'app_store_click',{{store:s,page:location.pathname}});if(a.dataset.report)gtag('event','report_download',{{report:a.dataset.report,lang:a.dataset.lang}});}});</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
@@ -56,7 +56,7 @@ def head(title, desc, path, og='1a3d6bcf9c686.png', lang='en', extra=''):
 {extra}</head>
 '''
 
-NAV = [('/about', 'ABOUT'), ('/#app', 'GET THE APP'), ('/check/', 'HALAL CHECKS'), ('/blog/', 'BLOG')]
+NAV = [('/about', 'ABOUT'), ('/#app', 'GET THE APP'), ('/check/', 'HALAL CHECKS'), ('/blog/', 'BLOG'), ('/reports/', 'REPORTS')]
 
 def header(active=None, overlay=False):
     links = ''.join(
@@ -461,10 +461,24 @@ def main():
         page(f"/check/{cp['slug']}/", 'pg-check', checks.title(cp), checks.desc(cp).replace('"', '&quot;'),
              checks.page_body(cp, stores()) + foot() + '</div>\n', active='/check/', extra_head=ld)
 
+    # Reports (Korean, for brands and institutions)
+    import reports as _rp
+    RP = _rp.load()
+    shutil.copytree(os.path.join(ROOT, 'reports', 'files'), os.path.join(DIST, 'reports', 'files'))
+    for r in RP:
+        shutil.copy(os.path.join(ROOT, 'reports', 'files', 'cover-' + r['slug'] + '.jpg'), os.path.join(DIST, 'img', 'report-' + r['slug'] + '.jpg'))
+    if RP:
+        page('/reports/', 'pg-reports', '할랄 서울 리포트 — 방한 무슬림 소비자 데이터 | Halal Seoul Reports',
+             '할랄 서울 앱에서 방한 무슬림이 실제로 스캔하고 고른 한국 제품 데이터를 정기적으로 무료 공개합니다. 회원가입 없이 PDF 다운로드.',
+             _rp.index_body(RP, foot()), active='/reports/', lang='ko', og='report-' + RP[0]['slug'] + '.jpg')
+        for r in RP:
+            page(f"/reports/{r['slug']}/", 'pg-reports', f"{r['title_ko']} {r['issue']} | Halal Seoul Reports",
+                 r['dek'], _rp.report_body(r, foot()), active='/reports/', lang='ko', og='report-' + r['slug'] + '.jpg')
+
     # GitHub Pages extras
     open(os.path.join(DIST, 'CNAME'), 'w').write('halalseoul.co.kr\n')
     open(os.path.join(DIST, '.nojekyll'), 'w').write('')
-    urls = ['/', '/id', '/about', '/privacy', '/blog/'] + [f"/blog/{p['slug']}/" for p in POSTS] + ['/check/'] + [f"/check/{cp['slug']}/" for cp in checks.P]
+    urls = ['/', '/id', '/about', '/privacy', '/blog/'] + [f"/blog/{p['slug']}/" for p in POSTS] + ['/check/'] + [f"/check/{cp['slug']}/" for cp in checks.P] + (['/reports/'] + [f"/reports/{r['slug']}/" for r in RP] if RP else [])
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{SITE}{u}</loc><lastmod>2026-12-01</lastmod></url>\n' for u in urls) + '</urlset>\n'
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm)
