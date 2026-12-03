@@ -74,7 +74,7 @@ OV_JS = '''<script>(function(){var h=document.getElementById('hd');function f(){
 '''
 
 BIZ = '''<div class="biz">
-<p><span>상호명: 할랄 서울(Halal Seoul)</span><span>대표자: 손승민</span><span>사업장주소: 서울 동대문구 이문로9가길 14 (이문동) 506호</span><span>연락처: 07080955734</span><span>사업자등록번호: 421-25-02149</span></p>
+<p><span>상호명: 할랄 서울(Halal Seoul)</span><span>대표자: 손승민</span><span>사업장주소: 서울 동대문구 이문로9가길 14 (이문동)</span><span>사업자등록번호: 421-25-02149</span></p>
 <p><span>통신판매업신고번호: 2026-서울동대문-0039</span><span>대표자 이메일: contact@halalseoul.kr</span></p>
 <p class="copy">Copyright ⓒ 2026 Halal Seoul All rights reserved.</p>
 </div>'''
