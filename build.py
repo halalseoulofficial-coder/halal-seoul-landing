@@ -366,13 +366,13 @@ FILTER_JS = """<script>document.querySelectorAll('.chips button').forEach(functi
 PROG_JS = """<script>addEventListener('scroll',function(){var a=document.querySelector('.post'),b=document.querySelector('.prog');if(!a||!b)return;var r=a.getBoundingClientRect(),t=r.height-innerHeight;b.style.width=Math.min(100,Math.max(0,-r.top/t*100))+'%'},{passive:true});</script>"""
 
 def blog_index():
-    feat = POSTS[0]
+    feat = next((p for p in POSTS if p.get('pinned')), POSTS[0])  # pinned: how we check
     cats = []
     for p in POSTS:
         if _cat(p) not in cats:
             cats.append(_cat(p))
     chips = '<button class="on" data-c="">All</button>' + ''.join(f'<button data-c="{c}">{c}</button>' for c in cats)
-    cards = ''.join(f'<a class="card" data-c="{_cat(p)}" href="/blog/{p["slug"]}/"><div class="im"><img src="{img(p["cover"])}" alt="{p["alt"]}" loading="lazy"></div><span class="cat">{_cat(p)}</span><b>{p["card"]}</b><p>{p["dek"]}</p><span class="dm">{_dm(p)}</span></a>' for p in POSTS[1:])
+    cards = ''.join(f'<a class="card" data-c="{_cat(p)}" href="/blog/{p["slug"]}/"><div class="im"><img src="{img(p["cover"])}" alt="{p["alt"]}" loading="lazy"></div><span class="cat">{_cat(p)}</span><b>{p["card"]}</b><p>{p["dek"]}</p><span class="dm">{_dm(p)}</span></a>' for p in POSTS if p is not feat)
     redirect = 'var m={' + ','.join(f'"{p["idx"]}":"{p["slug"]}"' for p in POSTS if p.get('idx')) + '};'
     js = "<script>(function(){" + redirect + "var q=new URLSearchParams(location.search).get('idx');if(q&&m[q])location.replace('/blog/'+m[q]+'/');})();</script>\n"
     content = f'''<div class="hsm">
@@ -383,7 +383,7 @@ def blog_index():
 </div></section>
 <section class="bl-main"><div class="w">
 <a class="feat" data-c="{_cat(feat)}" href="/blog/{feat['slug']}/"><span class="im"><img src="{img(feat['cover'])}" alt="{feat['alt']}"></span><span>
-<span class="cat">{_cat(feat)} · Latest</span><h2>{feat['card']}</h2><p>{feat['dek']}</p><span class="dm">{_dm(feat)}</span>
+<span class="cat">{'Start here' if feat.get('pinned') else _cat(feat) + ' · Latest'}</span><h2>{feat.get('feat_card', feat['card'])}</h2><p>{feat.get('feat_dek', feat['dek'])}</p><span class="dm">{_dm(feat)}</span>
 </span></a>
 <div class="grid">{cards}</div>
 </div></section>
