@@ -105,7 +105,7 @@ def reelcard(f, title, text, alt='Halal Seoul check at a Korean convenience stor
 
 # ------------------------------------------------------------------ posts
 buldak = ''.join([
-    hero('cover-buldak-v2.jpg', 'Is Buldak halal in Korea - halal check for Muslim travelers'),
+    hero('cover-buldak-v3.jpg', 'Is Buldak halal in Korea - halal check for Muslim travelers'),
     sa('Visiting Korea and craving Buldak? None of the <strong>4 Buldak products</strong> we checked at Korean convenience stores is halal by our check: they list chicken, meat-named flavoring and added ethanol (주정), so they are <strong>mashbooh (doubtful)</strong>. Of 5 new ramen cups, none was fully halal; <strong>2 Ari cups</strong> have halal ingredients but share a facility with pork.'),
     tip('blue', 'But my Buldak back home has a halal logo?', 'Samyang makes separate halal-certified versions, mostly for export, with the green KMF (Korea Muslim Federation) halal logo on the pack. Most Buldak sold in Korean convenience stores is the domestic version without that logo, and that is what we checked here. Look for the logo: if it is there, that pack is certified; if not, go by the label.'),
     p("Buldak is the first thing many Muslim travelers want to try in Korea. But the pack on a Korean convenience store shelf is not always the same product you buy back home. Here's what we found when we read the actual Korean labels, so you can decide before you buy."),
@@ -131,7 +131,7 @@ buldak = ''.join([
 ])
 
 drinks = ''.join([
-    hero('cover-drinks-v2.jpg', 'Korean convenience store drinks halal or haram - for Muslim travelers'),
+    hero('cover-drinks-v3.jpg', 'Korean convenience store drinks halal or haram - for Muslim travelers'),
     sa('Visiting Korea? Many convenience store drinks are fine. <strong>Sikhye, Powerade, pear juice and canned coffees</strong> passed our halal check. <strong>Milkis</strong> is doubtful because it lists added ethanol (주정), and <strong>4 of 6 protein drinks</strong> are made in a facility that also handles pork.'),
     p("You'll pass a CU or GS25 on almost every street in Korea. We scanned their most popular drinks and read the Korean labels for you, so you can grab one without guessing."),
     gallery(['e1de0cd545347.jpg', '85a4ce3dc587b.jpg', '19cff6068b1c2.jpg'], 'Drinks, coffee and flavored milk we checked at CU and GS25. Tap a photo to watch the reel.'),
@@ -158,7 +158,7 @@ drinks = ''.join([
 ])
 
 snacks = ''.join([
-    hero('cover-snacks-v2.jpg', 'Halal Korean snacks at GS25 and CU - for Muslim travelers'),
+    hero('cover-snacks-v3.jpg', 'Halal Korean snacks at GS25 and CU - for Muslim travelers'),
     sa('Shopping for Korean snacks on your trip? <strong>Con-Cho</strong> and <strong>Honey Butter Chip</strong> passed our halal check. Chicken-flavored chips and meat-filled kimbap are doubtful, and some protein breads are made in a facility that also handles pork.'),
     p("Korean convenience store snacks are one of the best parts of a trip to Korea. Here's what we found after reading the labels of popular snacks, protein breads and sandwiches at GS25 and CU."),
     gallery(['b3923d44c9d0a.jpg', '99eb22b3d7bd0.jpg', '2224d6aacc9ad.jpg'], 'Snack aisles at GS25 and 7-Eleven. Tap a photo to watch the reel.'),
@@ -183,7 +183,7 @@ snacks = ''.join([
 ])
 
 labels = ''.join([
-    hero('cover-labels-v2.jpg', 'How to check if Korean food is halal - guide for Muslims visiting Korea'),
+    hero('cover-labels-v3.jpg', 'How to check if Korean food is halal - guide for Muslims visiting Korea'),
     sa(f'Visiting Korea? Check two places on every food label: the <strong>ingredient list</strong> {kw("원재료명")} and the <strong>same-facility notice</strong>. Pork or alcohol in the ingredients means skip it; beef, chicken or ethanol means doubtful; a shared-facility warning means the ingredients are halal but the factory is shared.'),
     p('Outside a few areas like Itaewon, halal-certified food is hard to find in Korea. So most Muslim travelers end up flipping packages over and trying to read Korean. This guide shows you exactly what to look for, in 3 steps.'),
     tip('blue', '✈️ Save this before your trip', 'Screenshot the word list below before your flight. It works offline, so you can check labels even without data or Wi-Fi.'),
@@ -212,27 +212,27 @@ labels = ''.join([
 ])
 
 POSTS = [
-    dict(idx='175418850', date='2026-11-04', slug=S_BULDAK, cover='cover-buldak-v2.jpg', alt='Is Buldak halal in Korea - halal check for Muslim travelers',
+    dict(idx='175418850', date='2026-11-04', slug=S_BULDAK, cover='cover-buldak-v3.jpg', alt='Is Buldak halal in Korea - halal check for Muslim travelers',
          title='Is Buldak Halal in Korea? Buldak &amp; 5 New Korean Ramen Cups Checked at CU and GS25',
          h1='Is Buldak Halal in Korea? 4 Buldak &amp; 5 New Ramen Cups Checked',
          card='Is Buldak Halal in Korea?', kicker='Ramen · CU &amp; GS25', dek='All 4 Buldak products are mashbooh, and none of 5 new ramen cups is fully halal.',
          desc='None of the 4 Buldak products we checked at Korean convenience stores is halal: they are mashbooh (chicken, meat-named flavoring, added ethanol). Of 5 new ramen cups, none was fully halal.',
          tally=(0, 2, 7, 0), body=buldak),
-    dict(idx='175418831', date='2026-11-04', slug=S_DRINKS, cover='cover-drinks-v2.jpg', alt='Korean convenience store drinks halal or haram - for Muslim travelers',
+    dict(idx='175418831', date='2026-11-04', slug=S_DRINKS, cover='cover-drinks-v3.jpg', alt='Korean convenience store drinks halal or haram - for Muslim travelers',
          title='Korean Convenience Store Drinks: Halal or Haram? Milkis, Iced Tea, Protein Drinks &amp; Yogurt',
          h1='Korean Convenience Store Drinks: Halal or Haram? Milkis, Iced Tea, Protein Drinks &amp; Yogurt',
          card='Korean Convenience Store Drinks: Halal or Haram?', kicker='Drinks · CU &amp; GS25',
          dek='Sikhye, Powerade and canned coffees passed. Milkis is doubtful; most protein drinks share a pork facility.',
          desc='Sikhye, Powerade, pear juice and canned coffees passed our halal check. Milkis is doubtful (added ethanol), and 4 of 6 protein drinks are made in a facility that also handles pork.',
          tally=(10, 9, 1, 0), body=drinks),
-    dict(idx='175418817', date='2026-11-04', slug=S_SNACKS, cover='cover-snacks-v2.jpg', alt='Halal Korean snacks at GS25 and CU - for Muslim travelers',
+    dict(idx='175418817', date='2026-11-04', slug=S_SNACKS, cover='cover-snacks-v3.jpg', alt='Halal Korean snacks at GS25 and CU - for Muslim travelers',
          title='Halal Korean Snacks at GS25 &amp; CU: Chips, Protein Bread, Sandwiches &amp; Kimbap Checked',
          h1='Halal Korean Snacks at GS25 &amp; CU: Chips, Protein Bread, Sandwiches &amp; Kimbap Checked',
          card='Halal Korean Snacks at GS25 &amp; CU', kicker='Snacks · GS25 &amp; CU',
          dek='Con-Cho and Honey Butter Chip passed. Chicken chips and meat kimbap are doubtful.',
          desc='Con-Cho and Honey Butter Chip passed our halal check. Chicken-flavored chips and meat-filled kimbap are doubtful, and some protein breads share a facility with pork.',
          tally=(6, 2, 3, 1), body=snacks),
-    dict(idx='175418803', date='2026-11-04', slug=S_LABELS, cover='cover-labels-v2.jpg', alt='How to check if Korean food is halal - guide for Muslims visiting Korea',
+    dict(idx='175418803', date='2026-11-04', slug=S_LABELS, cover='cover-labels-v3.jpg', alt='How to check if Korean food is halal - guide for Muslims visiting Korea',
          title='How to Check if Korean Food Is Halal: Reading Korean Ingredient Labels',
          h1='How to Check if Korean Food Is Halal: Reading Korean Ingredient Labels',
          card='How to Check if Korean Food Is Halal', kicker='Guide · Korean labels',

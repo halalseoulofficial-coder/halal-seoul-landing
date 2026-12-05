@@ -60,3 +60,54 @@ p{{margin-top:26px;font-size:24px;color:rgba(255,255,255,.85);max-width:760px;li
         tmp = out + '.png'; pg.screenshot(path=tmp); b.close()
     from PIL import Image
     Image.open(tmp).convert('RGB').save(out, quality=86); os.remove(tmp)
+
+
+# ---------------------------------------------------------------- 2026-12 covers (no text title; the card title sits under the thumbnail)
+PALETTES = [  # (background, accent dots)
+    ('#FFE8D6', '#FFCFA8'), ('#E8E4FF', '#D2CBFF'), ('#DFF3E4', '#BFE6CA'),
+    ('#FFF1BF', '#FFE27A'), ('#DCEEFF', '#B9DCFF'), ('#FBE1EC', '#F5C2D7')]
+
+def make_collage_cover(photos, out, gap=10):
+    """Full-bleed collage of 2-3 portrait photos (paths) side by side, 1547x784."""
+    from PIL import Image
+    W, H = 1547, 784
+    n = len(photos)
+    cw = (W - gap * (n - 1)) // n
+    canvas = Image.new('RGB', (W, H), '#ffffff')
+    for i, p in enumerate(photos):
+        im = Image.open(p).convert('RGB')
+        r = max(cw / im.width, H / im.height)
+        im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+        l = (im.width - cw) // 2; t = int((im.height - H) * 0.35)
+        canvas.paste(im.crop((l, t, l + cw, t + H)), (i * (cw + gap), 0))
+    canvas.save(out, quality=86)
+
+def make_sticker_cover(out, items, tag, seed=0):
+    """Pastel background filled with tilted product 'label stickers' (name, Korean name, verdict).
+    items: list of (name, korean_name, verdict h/hi/m/x), 1-6. tag: small corner label. seed picks the palette."""
+    bg, dot = PALETTES[seed % len(PALETTES)]
+    rots = [-4, 3, -2.5, 4, -3, 2]
+    offs = [0, 46, -20, 30, -10, 40]
+    n = min(len(items), 6)
+    cols = n if n <= 3 else 3
+    rows = 1 if n <= 3 else 2
+    size = {1: 96, 2: 72, 3: 62, 4: 46, 5: 46, 6: 46}[n]
+    st = ''.join(
+        f'''<div class="s" style="transform:translateY({offs[i] if rows == 1 else 0}px) rotate({rots[i]}deg)"><div class="n"><b style="font-size:{size}px">{name}</b><i>{ko}</i></div>
+<span style="background:{CHIP[v][2]}">{CHIP[v][0]}</span></div>''' for i, (name, ko, v) in enumerate(items[:6]))
+    html = f'''<html><head><style>{_font(400,'Pretendard-Regular.otf')}{_font(700,'Pretendard-Bold.otf')}{_font(800,'Pretendard-ExtraBold.otf')}
+*{{margin:0;box-sizing:border-box}}body{{width:1547px;height:784px;font-family:P;background:{bg};overflow:hidden;position:relative;
+background-image:radial-gradient({dot} 3px,transparent 3.5px);background-size:34px 34px}}
+.g{{position:absolute;inset:{'90px 56px 70px' if rows == 1 else '70px 56px 40px'};display:grid;grid-template-columns:repeat({cols},1fr);grid-template-rows:repeat({rows},1fr);gap:30px 34px}}
+.s{{display:flex;flex-direction:column;justify-content:space-between;background:#fff;border-radius:26px;padding:{'40px 38px' if rows == 1 else '24px 26px'};box-shadow:0 4px 0 #191f28,0 26px 44px rgba(40,30,20,.16);border:3px solid #191f28}}
+.s b{{display:block;font-weight:800;letter-spacing:-.035em;line-height:1.06;color:#191f28}}
+.s i{{display:block;font-style:normal;margin-top:14px;font-size:{26 if rows == 1 else 20}px;color:#5c6773}}
+.s span{{align-self:flex-start;color:#fff;font-weight:800;font-size:{26 if rows == 1 else 19}px;letter-spacing:.06em;padding:{'12px 22px' if rows == 1 else '8px 14px'};border-radius:999px}}
+.t{{position:absolute;left:58px;top:30px;font-size:20px;font-weight:800;letter-spacing:.14em;color:#191f28}}
+</style></head><body><div class="t">{tag}</div><div class="g">{st}</div></body></html>'''
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(); pg = b.new_page(viewport={'width': 1547, 'height': 784})
+        pg.set_content(html); pg.wait_for_timeout(300)
+        tmp = out + '.png'; pg.screenshot(path=tmp); b.close()
+    from PIL import Image
+    Image.open(tmp).convert('RGB').save(out, quality=86); os.remove(tmp)
