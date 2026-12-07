@@ -6,9 +6,11 @@ SRC="$(cd "$(dirname "$0")" && pwd)"; SITE="${SITE:-$SRC/../halal-seoul-landing}
 cd "$SRC" && python3 build.py
 cd "$SITE" && find . -mindepth 1 -maxdepth 1 ! -name .git ! -name google49b5046c5f912dd5.html ! -name terms.html ! -name refund-policy.html -exec rm -rf {} +
 cp -r "$SRC/dist/." "$SITE/"
-# legal pages are maintained by hand on main: keep their nav in sync
+# legal pages are maintained by hand on main: keep their nav and CSS version in sync
+CSSV=$(grep -o 'base.css?v=[0-9a-f]*' "$SRC/dist/index.html" | head -1 | cut -d= -f2)
 for f in terms.html refund-policy.html; do
   [ -f "$SITE/$f" ] && ! grep -q 'href="/reports/"' "$SITE/$f" && sed -i 's#<a href="/blog/">BLOG</a>#<a href="/blog/">BLOG</a><a href="/reports/">REPORTS</a>#' "$SITE/$f"
+  [ -f "$SITE/$f" ] && sed -i "s#\(base\|pages\)\.css?v=[0-9a-f]*#\1.css?v=$CSSV#g" "$SITE/$f"
   [ -f "$SITE/$f" ] && sed -i 's#<a href="/check/">HALAL CHECKS</a>##; s#<span>사업장주소: 서울 동대문구 이문로9가길 14 (이문동) 506호</span><span>연락처: 07080955734</span>#<span>사업장주소: 서울 동대문구 이문로9가길 14 (이문동)</span>#' "$SITE/$f"
 done
 git add -A && git commit -q -m "${1:-Update site}" && git pull -q --rebase origin main 2>/dev/null; git push -q origin HEAD:main && echo "deployed main" || { echo "MAIN PUSH FAILED"; exit 1; }
