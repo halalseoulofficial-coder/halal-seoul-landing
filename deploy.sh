@@ -10,6 +10,7 @@ cp -r "$SRC/dist/." "$SITE/"
 CSSV=$(grep -o 'base.css?v=[0-9a-f]*' "$SRC/dist/index.html" | head -1 | cut -d= -f2)
 for f in terms.html refund-policy.html; do
   [ -f "$SITE/$f" ] && ! grep -q 'href="/reports/"' "$SITE/$f" && sed -i 's#<a href="/blog/">BLOG</a>#<a href="/blog/">BLOG</a><a href="/reports/">REPORTS</a>#' "$SITE/$f"
+  [ -f "$SITE/$f" ] && sed -i 's#<a href="/\#app">GET THE APP</a>#<a href="/\#app">GET<span class="nl">\&nbsp;THE</span>\&nbsp;APP</a>#' "$SITE/$f"
   [ -f "$SITE/$f" ] && sed -i "s#\(base\|pages\)\.css?v=[0-9a-f]*#\1.css?v=$CSSV#g" "$SITE/$f"
   [ -f "$SITE/$f" ] && sed -i 's#<a href="/check/">HALAL CHECKS</a>##; s#<span>사업장주소: 서울 동대문구 이문로9가길 14 (이문동) 506호</span><span>연락처: 07080955734</span>#<span>사업장주소: 서울 동대문구 이문로9가길 14 (이문동)</span>#' "$SITE/$f"
 done
