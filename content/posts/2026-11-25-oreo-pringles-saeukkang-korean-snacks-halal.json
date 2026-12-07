@@ -1,0 +1,114 @@
+{
+  "slug": "oreo-pringles-saeukkang-korean-snacks-halal",
+  "date": "2026-11-25",
+  "drive_folder": "1sGMUXICF5teUuFummC08oJeLTHZsmXXN",
+  "title": "Are Oreo, Pringles Original, Saeukkang, Ritz, Choco Songi and Melona Halal in Korea?",
+  "h1": "Oreo, Pringles & 5 More Korean Snacks: Halal?",
+  "card": "Oreo, Pringles & 5 More Korean Snacks: Halal?",
+  "kicker": "Snacks · Nov 2026",
+  "dek": "Six famous Korean snacks with no pork in the recipe. One line on the back keeps them from a full HALAL.",
+  "desc": "Oreo, Pringles Original, Saeukkang, Ritz, Choco Songi and Melona have halal ingredients but shared factories. Spicy Saeukkang lists pork.",
+  "cover": "cover-new-2026-11-25.jpg",
+  "cover_alt": "Halal check of Oreo, Pringles, Saeukkang, Choco Songi, Melona and Spicy Saeukkang sold in Korea",
+  "short_answer": "Six of these snacks have <strong>halal ingredients</strong>, but each is made in a factory that also handles pork, beef or chicken, so none gets a full HALAL. <strong>Spicy Saeukkang is HARAM</strong>: pork is in its own allergen line.",
+  "src_line": "Korean convenience stores · November 2026",
+  "items": [
+    {
+      "name": "Nongshim Saeukkang (Original)",
+      "ko": "농심 새우깡",
+      "verdict": "hi",
+      "note": "Clean recipe; factory also handles pork, beef and chicken",
+      "body": [
+        "Korea's classic shrimp cracker. The allergen line lists only wheat, shrimp, soy and milk, so nothing in the recipe is a problem. The catch is the factory note: it shares a facility with products made with pork, beef and chicken."
+      ],
+      "ingredients": null,
+      "contains": "밀, 새우, 대두, 우유",
+      "facility": "돼지고기·쇠고기·닭고기를 사용하는 제품과 동일한 시설"
+    },
+    {
+      "name": "Nongshim Spicy Saeukkang",
+      "ko": "농심 매운새우깡",
+      "verdict": "x",
+      "note": "Pork and beef are in the allergen (contains) line",
+      "body": [
+        "Same brand, same bag shape, different answer. The spicy version's seasoning brings pork and beef into the recipe itself, and the label says so in the contains line. That's inside the snack, not next door, so it's HARAM. Easy to grab by mistake, so check the color of the bag."
+      ],
+      "ingredients": null,
+      "contains": "밀, 새우, 대두, 우유, 토마토, 게, 돼지고기, 쇠고기",
+      "facility": "닭고기를 사용하는 제품과 동일한 시설"
+    },
+    {
+      "name": "Oreo Chocolate Cream",
+      "ko": "동서 오레오 초콜릿크림",
+      "verdict": "hi",
+      "note": "No meat, alcohol or 주정; shared facility with pork, beef and chicken",
+      "body": [
+        "The Korean-made Oreo has a plain list: flour, sugar, cocoa, vegetable fat, whey, leavening and flavoring. No meat, no alcohol, no 주정. The back label notes the line is shared with products that use pork, chicken and beef."
+      ],
+      "ingredients": "밀가루, 설탕, 분당, 옥수수전분, 식물성유지, 혼합제제, 포도당, 코코아분말, 물엿, 유청, 팽창제, 정제소금, 레시틴, 바닐린, 합성향료",
+      "contains": null,
+      "facility": "돼지고기·닭고기·쇠고기를 사용하는 제품과 동일한 시설"
+    },
+    {
+      "name": "Ritz Crackers",
+      "ko": "동서 리츠크래커",
+      "verdict": "hi",
+      "note": "Clean recipe; label warns pork, chicken and beef may be mixed in",
+      "body": [
+        "Flour, palm and coconut oil, sugar, salt and leavening. Nothing animal-based in the recipe at all. The label carries a may-contain warning for pork, chicken and beef from the same plant."
+      ],
+      "ingredients": "밀가루, 혼합식용유(팜유, 야자유, 혼합제제), 식물성유지(팜유, 혼합제제), 설탕, 물엿, 팽창제1, 팽창제2, 팽창제3, 정제소금, 천일염, 곡류가공품, 레시틴, 향료, 효소제1, 효소제2",
+      "contains": null,
+      "facility": "돼지고기, 닭고기, 쇠고기 혼입가능"
+    },
+    {
+      "name": "Orion Choco Songi",
+      "ko": "오리온 초코송이",
+      "verdict": "hi",
+      "note": "Clean recipe; label warns pork may be mixed in",
+      "body": [
+        "The little chocolate mushrooms: cocoa, milk powder, wheat biscuit and vegetable fat, with no meat or alcohol on the pack we read. The label warns pork may be mixed in. We've also logged a different Choco Songi pack that lists beef (MASHBOOH), so read the box in your hand."
+      ],
+      "ingredients": "백설탕, 밀가루(밀), 식물성유지1, 식물성유지2, 전지분유, 식물성크림분말, 탈지분유, 쇼트닝, 유당, 코코아매스, 코코아분말, 옥수수전분, 골든시럽, 소금, 언하이드로밀크팻, 유화제2종, 산도조절제2종, 바닐라추출물, 프로필렌글리콜, 합성향료2종 (excerpt)",
+      "contains": null,
+      "facility": "돼지고기 혼입가능"
+    },
+    {
+      "name": "Pringles Original",
+      "ko": "프링글스 오리지널",
+      "verdict": "hi",
+      "note": "Short, clean list; shared facility with chicken",
+      "body": [
+        "Potato flakes, vegetable oil, corn flour, wheat starch, emulsifier, maltodextrin, salt and citric acid. That's the whole list. The only flag is a shared facility with products that use chicken."
+      ],
+      "ingredients": "감자플레이크, 식물성유지, 옥수수가루, 밀전분, 유화제, 말토덱스트린, 정제소금, 구연산",
+      "contains": null,
+      "facility": "닭고기를 사용하는 제품과 동일한 시설"
+    },
+    {
+      "name": "Binggrae Melona",
+      "ko": "빙그레 메로나",
+      "verdict": "hi",
+      "note": "Clean recipe; label warns beef may be mixed in",
+      "body": [
+        "The melon ice bar everyone tries in Korea. Water, sugar, butter, milk powder, melon syrup, gums and natural colors: no gelatin, no alcohol. The one note on the pack is that beef may be mixed in from the same plant."
+      ],
+      "ingredients": "정제수, 설탕, 올리고당, 버터, 물엿, 혼합분유, 멜론시럽, 정제소금, 로커스트콩검, 셀룰로스검, 구아검, 혼합제제, 치자청색소, 심황색소, 향료1, 향료2",
+      "contains": null,
+      "facility": "쇠고기 혼입가능"
+    }
+  ],
+  "gallery": {
+    "files": [
+      "99eb22b3d7bd0.jpg",
+      "2224d6aacc9ad.jpg"
+    ],
+    "caption": "From our earlier snack checks at 7-Eleven and a world-snack discount store. Tap a photo to watch the reel."
+  },
+  "tip": {
+    "color": "amber",
+    "title": "💡 \"Contains\" vs \"same facility\"",
+    "text": "The contains (함유) line tells you what's inside the product. The same-facility (제조시설) or may-contain (혼입가능) line tells you what else runs in the factory. Pork in the first line means HARAM. Pork only in the second means HALAL INGREDIENTS: some people are fine with shared lines, others skip them."
+  },
+  "checked": "Checked November 2026 from the labels on the packs."
+}
