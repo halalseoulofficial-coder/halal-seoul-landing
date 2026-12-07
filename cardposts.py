@@ -11,7 +11,8 @@
 #   "items": [{"name": "Seoul Milk Sweet Potato Cream Bread", "ko": "서울우유 고구마크림빵",
 #              "verdict": "h|hi|m|x", "note": "one line reason",
 #              "body": ["paragraph", ...],
-#              "ingredients": "원재료명 excerpt (Korean, as printed)", "contains": "밀, 우유", "facility": "제조시설 line (Korean) or null"}],
+#              "ingredients": "원재료명 excerpt (Korean, as printed)", "contains": "밀, 우유", "facility": "제조시설 line (Korean) or null",
+#              "photo": "p-<product>.jpg" (optional: pack cut-out in img/, cropped from the card-news image)}],
 #   "gallery": {"files": ["img file in img/", ...], "caption": "..."} | null,   # photos (reel thumbnails link to Instagram)
 #   "tip": {"color": "blue|amber|red", "title": "...", "text": "..."} | null,
 #   "outro": ["paragraph", ...],
@@ -51,7 +52,8 @@ def render(d, P):
             f'<section class="pc"><div class="top"><div><div class="num">PRODUCT {n:02d}</div>'
             f'<h2>{html.escape(i["name"])}</h2><p class="ko">{html.escape(i["ko"])}</p></div>'
             f'<span class="v {i["verdict"]}">{LAB[i["verdict"]]}</span></div>'
-            f'<div class="why"><i>{"✅" if i["verdict"] == "h" else "⚠️" if i["verdict"] in ("hi", "m") else "⛔"}</i><span>{html.escape(i.get("note", ""))}</span></div>'
+            + (f'<div class="pk"><img src="/img/{i["photo"]}" alt="{html.escape(i["name"])} pack" loading="lazy"></div>' if i.get('photo') else '')
+            + f'<div class="why"><i>{"✅" if i["verdict"] == "h" else "⚠️" if i["verdict"] in ("hi", "m") else "⛔"}</i><span>{html.escape(i.get("note", ""))}</span></div>'
             + ''.join(P.p(x) for x in i.get('body', [])[:1])
             + f'<details><summary>See the Korean label</summary><dl>{dl}</dl></details></section>')
     if d.get('tip'):

@@ -111,3 +111,41 @@ background-image:radial-gradient({dot} 3px,transparent 3.5px);background-size:34
         tmp = out + '.png'; pg.screenshot(path=tmp); b.close()
     from PIL import Image
     Image.open(tmp).convert('RGB').save(out, quality=86); os.remove(tmp)
+
+
+def make_photo_cover(out, items, tag, seed=0):
+    """Pastel background with product-photo stickers. items: list of (name, korean_name, verdict, photo_path[, 'cover']), 1-6. Add 'cover' when the photo is a scene crop that should fill the tile.
+    photo_path: a product cut-out on a dark background (e.g. img/p-oreo.jpg, cropped from the card-news image)."""
+    bg, dot = PALETTES[seed % len(PALETTES)]
+    rots = [-3, 2.5, -2, 3, -2.5, 2]
+    n = min(len(items), 6)
+    cols = n if n <= 3 else 3
+    rows = 1 if n <= 3 else 2
+    def uri(p):
+        return 'data:image/jpeg;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
+    st = ''.join(
+        f'''<div class="s" style="transform:rotate({rots[i]}deg)"><div class="ph{' f' if it[4:] == ('cover',) else ''}"><img src="{uri(it[3])}"></div>
+<div class="n"><div><b>{it[0]}</b><i>{it[1]}</i></div><span style="background:{CHIP[it[2]][2]}">{CHIP[it[2]][0]}</span></div></div>'''
+        for i, it in enumerate(items[:6]))
+    nm = 30 if rows == 2 else 40
+    html = f'''<html><head><style>{_font(400,'Pretendard-Regular.otf')}{_font(700,'Pretendard-Bold.otf')}{_font(800,'Pretendard-ExtraBold.otf')}
+*{{margin:0;box-sizing:border-box}}body{{width:1547px;height:784px;font-family:P;background:{bg};overflow:hidden;position:relative;
+background-image:radial-gradient({dot} 3px,transparent 3.5px);background-size:34px 34px}}
+.g{{position:absolute;inset:{'96px 56px 60px' if rows == 1 else '74px 56px 36px'};display:grid;grid-template-columns:repeat({cols},1fr);grid-template-rows:repeat({rows},1fr);gap:28px 34px}}
+.s{{display:flex;flex-direction:column;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 4px 0 #191f28,0 24px 40px rgba(40,30,20,.16);border:3px solid #191f28}}
+.ph{{flex:1;min-height:0;background:#141414;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px}}
+.ph img{{width:100%;height:100%;object-fit:contain}}.ph.f{{padding:0}}.ph.f img{{object-fit:cover}}
+.n{{display:flex;align-items:{'center' if rows == 2 else 'flex-start'};flex-direction:{'row' if rows == 2 else 'column'};justify-content:space-between;gap:{'12px' if rows == 2 else '10px'};padding:{'12px 18px' if rows == 2 else '16px 24px 20px'};border-top:3px solid #191f28}}
+.n b{{display:block;font-weight:800;font-size:{nm}px;letter-spacing:-.03em;line-height:1.05;color:#191f28;white-space:nowrap}}
+.n i{{display:block;font-style:normal;margin-top:4px;font-size:{17 if rows == 2 else 22}px;color:#5c6773;white-space:nowrap}}
+.n span{{flex:none;color:#fff;font-weight:800;font-size:{15 if rows == 2 else 20}px;letter-spacing:.05em;padding:7px 12px;border-radius:999px}}
+.t{{position:absolute;left:58px;top:28px;font-size:20px;font-weight:800;letter-spacing:.14em;color:#191f28}}
+</style></head><body><div class="t">{tag}</div><div class="g">{st}</div></body></html>'''
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(); pg = b.new_page(viewport={'width': 1547, 'height': 784})
+        pg.set_content(html); pg.wait_for_timeout(300)
+        over = pg.evaluate("[...document.querySelectorAll('.n')].some(e => e.scrollWidth > e.clientWidth + 1)")
+        tmp = out + '.png'; pg.screenshot(path=tmp); b.close()
+    from PIL import Image
+    Image.open(tmp).convert('RGB').save(out, quality=86); os.remove(tmp)
+    return not over  # False = a name/chip row overflows: shorten the names

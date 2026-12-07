@@ -23,7 +23,8 @@
       ],
       "ingredients": null,
       "contains": "밀, 새우, 대두, 우유",
-      "facility": "돼지고기·쇠고기·닭고기를 사용하는 제품과 동일한 시설"
+      "facility": "돼지고기·쇠고기·닭고기를 사용하는 제품과 동일한 시설",
+      "photo": "p-saeukkang.jpg"
     },
     {
       "name": "Nongshim Spicy Saeukkang",
@@ -35,7 +36,8 @@
       ],
       "ingredients": null,
       "contains": "밀, 새우, 대두, 우유, 토마토, 게, 돼지고기, 쇠고기",
-      "facility": "닭고기를 사용하는 제품과 동일한 시설"
+      "facility": "닭고기를 사용하는 제품과 동일한 시설",
+      "photo": "p-spicy-saeukkang.jpg"
     },
     {
       "name": "Oreo Chocolate Cream",
@@ -47,7 +49,8 @@
       ],
       "ingredients": "밀가루, 설탕, 분당, 옥수수전분, 식물성유지, 혼합제제, 포도당, 코코아분말, 물엿, 유청, 팽창제, 정제소금, 레시틴, 바닐린, 합성향료",
       "contains": null,
-      "facility": "돼지고기·닭고기·쇠고기를 사용하는 제품과 동일한 시설"
+      "facility": "돼지고기·닭고기·쇠고기를 사용하는 제품과 동일한 시설",
+      "photo": "p-oreo.jpg"
     },
     {
       "name": "Ritz Crackers",
@@ -59,7 +62,8 @@
       ],
       "ingredients": "밀가루, 혼합식용유(팜유, 야자유, 혼합제제), 식물성유지(팜유, 혼합제제), 설탕, 물엿, 팽창제1, 팽창제2, 팽창제3, 정제소금, 천일염, 곡류가공품, 레시틴, 향료, 효소제1, 효소제2",
       "contains": null,
-      "facility": "돼지고기, 닭고기, 쇠고기 혼입가능"
+      "facility": "돼지고기, 닭고기, 쇠고기 혼입가능",
+      "photo": "p-ritz.jpg"
     },
     {
       "name": "Orion Choco Songi",
@@ -71,7 +75,8 @@
       ],
       "ingredients": "백설탕, 밀가루(밀), 식물성유지1, 식물성유지2, 전지분유, 식물성크림분말, 탈지분유, 쇼트닝, 유당, 코코아매스, 코코아분말, 옥수수전분, 골든시럽, 소금, 언하이드로밀크팻, 유화제2종, 산도조절제2종, 바닐라추출물, 프로필렌글리콜, 합성향료2종 (excerpt)",
       "contains": null,
-      "facility": "돼지고기 혼입가능"
+      "facility": "돼지고기 혼입가능",
+      "photo": "p-choco-songi.jpg"
     },
     {
       "name": "Pringles Original",
@@ -83,7 +88,8 @@
       ],
       "ingredients": "감자플레이크, 식물성유지, 옥수수가루, 밀전분, 유화제, 말토덱스트린, 정제소금, 구연산",
       "contains": null,
-      "facility": "닭고기를 사용하는 제품과 동일한 시설"
+      "facility": "닭고기를 사용하는 제품과 동일한 시설",
+      "photo": "p-pringles.jpg"
     },
     {
       "name": "Binggrae Melona",
@@ -95,7 +101,8 @@
       ],
       "ingredients": "정제수, 설탕, 올리고당, 버터, 물엿, 혼합분유, 멜론시럽, 정제소금, 로커스트콩검, 셀룰로스검, 구아검, 혼합제제, 치자청색소, 심황색소, 향료1, 향료2",
       "contains": null,
-      "facility": "쇠고기 혼입가능"
+      "facility": "쇠고기 혼입가능",
+      "photo": "p-melona.jpg"
     }
   ],
   "gallery": {
