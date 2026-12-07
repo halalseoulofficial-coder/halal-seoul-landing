@@ -190,15 +190,15 @@ body{background:#fff}
 .hs-hd.ov.sc nav a{color:#0d0d0d}
 body.has-ov .hsm>section:first-child{padding-top:130px}
 @media(max-width:767px){
-.hs-hd .in{height:auto;flex-direction:column;align-items:stretch;gap:0;padding:0}
-.hs-hd .lg{padding:14px 16px 6px}
-.hs-hd .lg .d{display:none!important}
-.hs-hd .lg .m.l-g{display:block;width:168px;height:auto}
-.hs-hd.ov:not(.sc) .lg .m.l-g{display:none}.hs-hd.ov:not(.sc) .lg .m.l-w{display:block;width:168px;height:auto}
-.hs-hd nav{height:42px;justify-content:space-between;padding:0 8px;overflow-x:auto}
-.hs-hd nav a{padding:0 6px;font-size:12.5px;letter-spacing:0;white-space:nowrap}
-body.has-ov .hsm>section:first-child{padding-top:112px}
+.hs-hd .in{height:64px;gap:6px;padding:0 10px 0 16px}
+.hs-hd .lg .m{display:none!important}
+.hs-hd .lg img{height:40px}
+.hs-hd nav{height:100%;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.hs-hd nav::-webkit-scrollbar{display:none}
+.hs-hd nav a{box-sizing:border-box;border-top:2px solid transparent;padding:0 8px;font-size:13.5px;letter-spacing:.2px;white-space:nowrap}
+body.has-ov .hsm>section:first-child{padding-top:100px}
 }
+@media(max-width:374px){.hs-hd .in{padding:0 4px 0 12px}.hs-hd .lg img{height:36px}.hs-hd nav a{padding:0 6px;font-size:12.5px}}
 /* line breaks: no orphans, Korean words never split */
 .hsm,.hsp,.bp{word-break:keep-all;overflow-wrap:break-word}
 .hsm h1,.hsm h2,.hsm h3,.bp h2,.bp h3,.hsm .card b,.hsm .feat h2{text-wrap:balance}
