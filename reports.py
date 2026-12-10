@@ -16,7 +16,7 @@ MAIL = 'contact@halalseoul.kr'
 # Google Apps Script web app that appends a row to the sheet
 # "할랄 서울 리포트 다운로드 신청 (이메일 수집)" (Drive, halalseoul.official@gmail.com).
 # Empty = no form, PDFs download directly.
-FORM_URL = ''
+FORM_URL = 'https://script.google.com/macros/s/AKfycbwr8lFA4JFWnXjIF2asNjc_CnWat5-K1_50ZVM1jFywJs-je2kZe-h8MJIeqhuDogLaag/exec'
 
 
 def load():
