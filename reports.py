@@ -5,6 +5,7 @@
 #   "title": "Korea Muslim Consumer Intelligence Report", "title_ko": "한국 무슬림 소비자 인텔리전스 리포트",
 #   "dek": "한 줄 요약 (국문)", "period": "분석 기간 문구",
 #   "stats": [["세 배", "설명"], ...],                 # 4 rounded headline figures (never exact values)
+#   "scale": [["1만 명+", "앱 누적 이용자"], ...],      # overall data size, bucketed (never exact); "scale_asof": "2026년 11월 말 기준"
 #   "findings": [["제목", "설명"], ...],               # key findings shown on the page
 #   "contents": ["리포트에 담긴 내용", ...],            # what the PDF covers
 #   "pdf_ko": "file.pdf" | null, "pdf_en": "file.pdf" | null, "pages": 11
@@ -81,7 +82,7 @@ def cover(r):
 
 def index_body(reports, foot):
     latest, rest = reports[0], reports[1:]
-    stats = ''.join(f'<div><b>{v}</b><span>{k}</span></div>' for v, k in latest['stats'][:4])
+    stats = ''.join(f'<div><b>{v}</b><span>{k}</span></div>' for v, k in latest.get('scale', latest['stats'])[:4])
     older = ''.join(
         f'<a class="rcard" href="/reports/{r["slug"]}/"><img src="{cover(r)}" alt="" loading="lazy"><span class="ri">{r["issue"]}</span><b>{r["title_ko"]}</b><p>{r["dek"]}</p></a>'
         for r in rest)
@@ -100,6 +101,7 @@ def index_body(reports, foot):
 <p class="ren">{latest['title']}</p>
 <p class="rdek">{latest['dek']}</p>
 <div class="rstats">{stats}</div>
+{f'<p class="rasof">{latest["scale_asof"]} 할랄 서울 앱 데이터 규모</p>' if latest.get('scale_asof') else ''}
 <div class="rbtns">{_dl(latest)}<a class="rlink" href="/reports/{latest['slug']}/">요약 먼저 보기 →</a></div>
 <p class="rmeta">{latest['period']} · PDF {latest.get('pages', '')}쪽 · {'이메일만 입력하면 바로 다운로드' if FORM_URL else '회원가입 없이 바로 다운로드'}</p>
 </div></div>
@@ -118,6 +120,7 @@ def index_body(reports, foot):
 
 def report_body(r, foot):
     stats = ''.join(f'<div><b>{v}</b><span>{k}</span></div>' for v, k in r['stats'])
+    scale = ''.join(f'<div><b>{v}</b><span>{k}</span></div>' for v, k in r.get('scale', []))
     finds = ''.join(f'<li><b>{t}</b><p>{d}</p></li>' for t, d in r['findings'])
     toc = ''.join(f'<li>{c}</li>' for c in r.get('contents', []))
     return f'''<div class="hsm">
@@ -133,7 +136,8 @@ def report_body(r, foot):
 <div class="rbtns">{_dl(r, True)}</div>
 <p class="rmeta">{r['period']} · PDF {r.get('pages', '')}쪽 · {'이메일만 입력하면 바로 다운로드' if FORM_URL else '회원가입 없이 바로 다운로드'}</p>
 </div></div>
-<h2 class="rh">숫자로 보면</h2>
+{f'<h2 class="rh">데이터 규모</h2><div class="rstats wide">{scale}</div><p class="rasof">{r.get("scale_asof", "")} · 할랄 서울 앱 익명 집계</p>' if scale else ''}
+<h2 class="rh">이달의 숫자</h2>
 <div class="rstats wide">{stats}</div>
 <h2 class="rh">주요 발견</h2>
 <ol class="rfind">{finds}</ol>

@@ -484,6 +484,7 @@
 .pg-reports .hsm .rbtn.soon:hover{transform:none}
 .pg-reports .hsm .rlink{font-weight:700;font-size:15px;color:#4e5968;margin-left:6px}
 .pg-reports .hsm .rmeta{margin-top:12px;font-size:13.5px;color:#6b7684}
+.pg-reports .hsm .rasof{margin-top:8px;font-size:12.5px;color:#6b7684}
 .pg-reports .hsm .rold{margin:56px 0 18px;font-size:20px}
 .pg-reports .hsm .rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
 .pg-reports .hsm .rcard img{width:100%;border-radius:4px;box-shadow:0 10px 24px rgba(18,51,41,.18)}

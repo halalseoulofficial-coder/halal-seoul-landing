@@ -52,5 +52,24 @@
     "브랜드·유통사가 라벨에서 바로 고칠 수 있는 것"
   ],
   "pdf_ko": "HalalSeoul_Report_Vol1_2611_KR.pdf",
-  "pdf_en": "HalalSeoul_Report_Vol1_2611_EN.pdf"
+  "pdf_en": "HalalSeoul_Report_Vol1_2611_EN.pdf",
+  "scale_asof": "2026년 11월 말 기준",
+  "scale": [
+    [
+      "1만 명+",
+      "앱 누적 이용자"
+    ],
+    [
+      "15만 건+",
+      "누적 제품 스캔"
+    ],
+    [
+      "9만 개+",
+      "성분 정보를 갖춘 한국 제품"
+    ],
+    [
+      "50개국+",
+      "이용자 국적"
+    ]
+  ]
 }
