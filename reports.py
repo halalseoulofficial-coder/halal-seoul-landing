@@ -4,7 +4,7 @@
 #   "slug": "2026-11", "date": "2026-11-27", "issue": "Vol.1 · 2026.11",
 #   "title": "Korea Muslim Consumer Intelligence Report", "title_ko": "한국 무슬림 소비자 인텔리전스 리포트",
 #   "dek": "한 줄 요약 (국문)", "period": "분석 기간 문구",
-#   "stats": [["147,476", "누적 스캔"], ...],          # 3~4 headline numbers shown on the page
+#   "stats": [["세 배", "설명"], ...],                 # 4 rounded headline figures (never exact values)
 #   "findings": [["제목", "설명"], ...],               # key findings shown on the page
 #   "contents": ["리포트에 담긴 내용", ...],            # what the PDF covers
 #   "pdf_ko": "file.pdf" | null, "pdf_en": "file.pdf" | null, "pages": 11
@@ -51,7 +51,7 @@ def index_body(reports, foot):
 <section class="rhead"><div class="w">
 <div class="eyebrow">Halal Seoul Reports</div>
 <h1>방한 무슬림은 한국에서<br><span class="nw">무엇을 사고 먹을까</span></h1>
-<p class="lead">할랄 서울 앱에서 무슬림 여행자가 실제로 스캔하고 고른 한국 제품 데이터를 정리해 정기적으로 무료 공개합니다. 출처만 밝히면 내부 보고서나 기획서에 그대로 쓰셔도 됩니다.</p>
+<p class="lead">할랄 서울 앱에서 무슬림 여행자가 실제로 스캔하고 고른 한국 제품 데이터를 매달 정리해 무료로 공개합니다. 출처만 밝히면 내부 보고서나 기획서에 그대로 쓰셔도 됩니다.</p>
 </div></section>
 <section class="rlatest"><div class="w">
 <div class="rl">
@@ -69,7 +69,7 @@ def index_body(reports, foot):
 </div></section>
 <section class="rcta"><div class="w"><div class="rbox">
 <div><h2>우리 제품·매장 기준으로 보고 싶다면</h2>
-<p>특정 제품군, 브랜드, 상권 기준으로 다시 뽑은 맞춤 리포트도 만들어 드려요. 원하는 내용을 한 줄만 보내주세요.</p></div>
+<p>특정 제품군, 브랜드, 상권 기준으로 다시 뽑은 맞춤 리포트도 매달 만들어 드려요. 원하는 내용을 한 줄만 보내주세요.</p></div>
 <a class="rbtn big" href="{_ask()}">맞춤 리포트 문의</a>
 </div></div></section>
 {foot}
@@ -99,7 +99,7 @@ def report_body(r, foot):
 <h2 class="rh">주요 발견</h2>
 <ol class="rfind">{finds}</ol>
 {f'<h2 class="rh">리포트에 담긴 내용</h2><ul class="rtoc">{toc}</ul>' if toc else ''}
-<p class="rsrc">데이터: 할랄 서울 앱 이용 기록(익명 집계). 개인을 식별할 수 있는 정보는 담지 않았습니다. 인용 시 &lsquo;출처: 할랄 서울(Halal Seoul) 리포트 {r['issue']}&rsquo;로 표기해 주세요.</p>
+<p class="rsrc">데이터: 할랄 서울 앱 이용 기록(익명 집계). 개인을 식별할 수 있는 정보는 담지 않았습니다. 성분 기반 확인이며 할랄 인증이 아닙니다. 인용 시 &lsquo;출처: 할랄 서울(Halal Seoul) 리포트 {r['issue']}&rsquo;로 표기해 주세요.</p>
 <div class="rbox"><div><h2>이 데이터를 우리 제품 기준으로 보고 싶다면</h2>
 <p>제품군·브랜드·상권 단위 맞춤 리포트를 만들어 드려요.</p></div>
 <a class="rbtn big" href="{_ask(r)}">맞춤 리포트 문의</a></div>
