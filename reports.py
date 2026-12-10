@@ -13,6 +13,10 @@ import json, os, glob, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 MAIL = 'contact@halalseoul.kr'
+# Google Apps Script web app that appends a row to the sheet
+# "할랄 서울 리포트 다운로드 신청 (이메일 수집)" (Drive, halalseoul.official@gmail.com).
+# Empty = no form, PDFs download directly.
+FORM_URL = ''
 
 
 def load():
@@ -35,6 +39,40 @@ def _dl(r, big=False):
 def _ask(r=None):
     subj = f'[할랄 서울 리포트] {r["issue"]} 관련 문의' if r else '[할랄 서울 리포트] 맞춤 리포트 문의'
     return f'mailto:{MAIL}?subject={html.escape(subj)}'
+
+
+def gate():
+    """Email form shown before a PDF download (only when FORM_URL is set)."""
+    if not FORM_URL:
+        return ''
+    return """<dialog class="rgate" id="rgate"><form method="dialog" id="rgf">
+<h3>리포트를 받을 이메일을 알려주세요</h3>
+<p class="rg-s">다운로드는 바로 시작됩니다. 새 리포트가 나오면 이 주소로 알려 드려요.</p>
+<label><b>이메일</b><input type="email" name="email" required autocomplete="email" placeholder="name@company.com"></label>
+<label><b>회사·기관명 <i>(선택)</i></b><input type="text" name="company" autocomplete="organization"></label>
+<input type="text" name="website" tabindex="-1" autocomplete="off" class="rg-hp" aria-hidden="true">
+<label class="rg-ck"><input type="checkbox" name="consent" required> <span>이메일·회사명 수집에 동의합니다. 리포트 제공과 새 리포트·맞춤 리포트 안내에만 쓰며, 2년간 보관 후 파기합니다. <a href="/privacy" target="_blank">개인정보처리방침</a></span></label>
+<div class="rg-b"><button type="button" class="rbtn alt" id="rgx">닫기</button><button type="submit" class="rbtn">PDF 받기</button></div>
+</form></dialog>
+<style>.rgate{border:0;border-radius:18px;padding:0;max-width:440px;width:calc(100% - 32px);margin:auto;position:fixed;inset:0;height:fit-content}.rgate::backdrop{background:rgba(18,51,41,.45)}
+.rgate form{padding:28px 26px 22px;display:flex;flex-direction:column;gap:14px}.rgate h3{font-size:20px;line-height:1.4;letter-spacing:-.02em;color:#123329}
+.rg-s{font-size:14px;color:#6b7684;line-height:1.6;margin-top:-6px}.rgate label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#333d4b}
+.rgate label b{font-weight:600}.rgate label i{font-style:normal;font-weight:400;color:#8b95a1}.rgate input[type=email],.rgate input[type=text]{height:46px;border:1px solid #d6ddd8;border-radius:10px;padding:0 12px;font:inherit;font-size:15px}
+.rg-ck{flex-direction:row!important;align-items:flex-start;gap:8px!important;font-weight:400!important}.rg-ck span{font-size:12.5px;line-height:1.6;color:#4e5968!important}
+.rg-ck input{margin-top:3px}.rg-hp{position:absolute;left:-9999px;height:1px;width:1px}.rg-b{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}</style>
+<script>(function(){var U='""" + FORM_URL + """',d=document.getElementById('rgate'),f=document.getElementById('rgf'),cur=null;
+function go(a){var x=document.createElement('a');x.href=a.href;x.download='';document.body.appendChild(x);x.click();x.remove();}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-report]');if(!a)return;
+var ok=false;try{ok=localStorage.getItem('hs_report_lead')==='1'}catch(_){}
+if(ok||!d.showModal)return;e.preventDefault();e.stopImmediatePropagation();cur=a;d.showModal();f.email.focus();},true);
+document.getElementById('rgx').onclick=function(){d.close()};
+f.addEventListener('submit',function(e){e.preventDefault();if(f.website.value)return d.close();
+var b=new URLSearchParams({email:f.email.value.trim(),company:f.company.value.trim(),report:cur.dataset.report,lang:cur.dataset.lang,consent:'Y',page:location.pathname});
+try{fetch(U,{method:'POST',mode:'no-cors',body:b})}catch(_){}
+try{localStorage.setItem('hs_report_lead','1')}catch(_){}
+if(window.gtag)gtag('event','report_lead',{report:cur.dataset.report,lang:cur.dataset.lang});
+if(window.gtag)gtag('event','report_download',{report:cur.dataset.report,lang:cur.dataset.lang});
+d.close();go(cur);});})();</script>"""
 
 
 def cover(r):
@@ -63,7 +101,7 @@ def index_body(reports, foot):
 <p class="rdek">{latest['dek']}</p>
 <div class="rstats">{stats}</div>
 <div class="rbtns">{_dl(latest)}<a class="rlink" href="/reports/{latest['slug']}/">요약 먼저 보기 →</a></div>
-<p class="rmeta">{latest['period']} · PDF {latest.get('pages', '')}쪽 · 회원가입 없이 바로 다운로드</p>
+<p class="rmeta">{latest['period']} · PDF {latest.get('pages', '')}쪽 · {'이메일만 입력하면 바로 다운로드' if FORM_URL else '회원가입 없이 바로 다운로드'}</p>
 </div></div>
 {f'<h3 class="rold">지난 리포트</h3><div class="rgrid">{older}</div>' if older else ''}
 </div></section>
@@ -72,6 +110,7 @@ def index_body(reports, foot):
 <p>특정 제품군, 브랜드, 상권 기준으로 다시 뽑은 맞춤 리포트도 매달 만들어 드려요. 원하는 내용을 한 줄만 보내주세요.</p></div>
 <a class="rbtn big" href="{_ask()}">맞춤 리포트 문의</a>
 </div></div></section>
+{gate()}
 {foot}
 </div>
 '''
@@ -92,7 +131,7 @@ def report_body(r, foot):
 <p class="ren">{r['title']}</p>
 <p class="rdek">{r['dek']}</p>
 <div class="rbtns">{_dl(r, True)}</div>
-<p class="rmeta">{r['period']} · PDF {r.get('pages', '')}쪽 · 회원가입 없이 바로 다운로드</p>
+<p class="rmeta">{r['period']} · PDF {r.get('pages', '')}쪽 · {'이메일만 입력하면 바로 다운로드' if FORM_URL else '회원가입 없이 바로 다운로드'}</p>
 </div></div>
 <h2 class="rh">숫자로 보면</h2>
 <div class="rstats wide">{stats}</div>
@@ -104,6 +143,7 @@ def report_body(r, foot):
 <p>제품군·브랜드·상권 단위 맞춤 리포트를 만들어 드려요.</p></div>
 <a class="rbtn big" href="{_ask(r)}">맞춤 리포트 문의</a></div>
 </div></article>
+{gate()}
 {foot}
 </div>
 '''
