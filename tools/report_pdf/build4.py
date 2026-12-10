@@ -270,11 +270,11 @@ def custom(c):
   <div style="font-size:24pt;font-weight:800;margin-top:5mm;letter-spacing:-0.02em">{d["email"]}</div>
   <div style="font-size:12pt;color:{MINT};margin-top:2mm;font-weight:600">{d["site"]}</div>
  </div>
- {foot(c, 11, "#8fb0a3")}
+ {foot(c, 10, "#8fb0a3")}
 </div></section>'''
 
 def build(c):
-    pages = [cover(c), summary(c), dash(c), rank(c), rise(c), who(c), gap(c), verdict(c), act(c), sample(c), custom(c)]
+    pages = [cover(c), summary(c), dash(c), rank(c), rise(c), who(c), gap(c), verdict(c), act(c), custom(c)]
     return f'<!DOCTYPE html><html lang="{c["lang"]}"><head><meta charset="utf-8"><style>{CSS}</style></head><body class="{c["lang"]}">' + "".join(pages) + "</body></html>"
 
 if __name__ == "__main__":
