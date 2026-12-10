@@ -1,0 +1,89 @@
+{
+  "slug": "lotus-biscoff-lays-classic-korean-snacks-halal",
+  "date": "2026-10-30",
+  "drive_folder": "1OQ9bEUcwLB4f9gxbKnhvIpbMDVnLHqLO",
+  "title": "Are Lotus Biscoff, Lay's Classic, Haitai Kimchi Potato Chips, Honey Sweet Potato Chips and Pollack Snack Halal in Korea?",
+  "h1": "Lotus Biscoff, Lay's Classic & 3 More Snacks: Halal?",
+  "card": "Lotus Biscoff, Lay's Classic & 3 More Snacks: Halal?",
+  "kicker": "Snacks · Oct 2026",
+  "dek": "Five convenience-store snacks with short, meat-free labels and no alcohol, from a cinnamon cookie to a spicy dried-fish bite.",
+  "desc": "Lotus Biscoff, Lay's Classic, Haitai kimchi chips, honey sweet potato chips and a chili pollack snack: all five read HALAL on the label.",
+  "cover": "cover-new-2026-10-30.jpg",
+  "cover_alt": "Halal check of Lotus Biscoff, Haitai kimchi potato chips, Lay's Classic, honey sweet potato chips and pollack snack sold in Korea",
+  "short_answer": "All five read <strong>HALAL</strong> on the label: no pork, beef, chicken, gelatin or alcohol, and no shared-factory warning on the packs we read. Good picks when you want something easy off the shelf.",
+  "src_line": "Korean convenience stores · October 2026",
+  "items": [
+    {
+      "name": "Lotus Biscoff",
+      "ko": "로투스 비스코프",
+      "verdict": "h",
+      "note": "Flour, sugar, vegetable oil, soy flour and cinnamon. Nothing animal-based",
+      "body": [
+        "The caramelised cinnamon cookie you probably know from home, sold in single packs at most Korean convenience stores. The Korean label is a short list of flour, sugar, vegetable oil, raising agent, soy flour, salt and cinnamon. No meat, no gelatin, no alcohol."
+      ],
+      "ingredients": "밀가루, 설탕, 식물성유지, 팽창제, 대두분말, 정제소금, 계피",
+      "contains": null,
+      "facility": null,
+      "photo": "p-lotus-biscoff.png"
+    },
+    {
+      "name": "Haitai Potato Chips K-Kimchi",
+      "ko": "해태 생생감자칩 K-김치맛",
+      "verdict": "h",
+      "note": "Kimchi flavour comes from a seasoning powder, with no meat or fish sauce listed",
+      "body": [
+        "A Korea-only flavour and a fun one to bring home. Kimchi often hides fish sauce or meat stock, so we read this one closely: the kimchi seasoning is sugar, kimchi powder base, salt and fructose. Potatoes and vegetable oils make up the rest."
+      ],
+      "ingredients": "감자, 혼합식용유(팜올레인유, 고올레산해바라기유, 해바라기유, 토코페롤), 김장김치맛시즈닝(설탕, 김치분말베이스, 짭짤한맛인핸서, 가공소금, 과당)",
+      "contains": null,
+      "facility": null,
+      "photo": "p-haitai-kimchi-potato-chips.png"
+    },
+    {
+      "name": "Lay's Classic",
+      "ko": "레이즈 클래식 감자칩 184.2g",
+      "verdict": "h",
+      "note": "Potatoes, four plant oils and salt. That's the whole list",
+      "body": [
+        "The cleanest label in this group: potatoes, sunflower, corn, canola and soybean oil, and salt. This is the large imported bag with a Korean sticker on the back. Flavoured Lay's are a different story, so this answer is for the plain yellow Classic bag only."
+      ],
+      "ingredients": "감자, 해바라기유, 옥수수유, 카놀라유, 대두유, 정제소금",
+      "contains": null,
+      "facility": null,
+      "photo": "p-lays-classic.png"
+    },
+    {
+      "name": "Honey Sweet Potato Chips",
+      "ko": "훼밀리 허니고구마칩 158g",
+      "verdict": "h",
+      "note": "Four ingredients: sweet potato, palm oil, sugar and honey",
+      "body": [
+        "Thin, crunchy sweet potato slices, and the pack is 91% sweet potato. The other three ingredients are palm oil, sugar and honey. Nothing to second-guess here, which makes it an easy snack to share."
+      ],
+      "ingredients": "고구마, 팜유, 설탕, 벌꿀",
+      "contains": null,
+      "facility": null,
+      "photo": "p-honey-sweet-potato-chips.png"
+    },
+    {
+      "name": "Pollack Snack, Cheongyang Chili",
+      "ko": "머거본 명태깡꾸이 청양고추맛 80g",
+      "verdict": "h",
+      "note": "Dried pollack (fish) with a chili-soy seasoning and palm olein oil",
+      "body": [
+        "A very Korean bar snack: strips of dried pollack roasted with a spicy Cheongyang chili and soy seasoning. Fish doesn't raise the slaughter question that beef or chicken does, and the label lists no meat, no alcohol and no 주정."
+      ],
+      "ingredients": "명태깡건어포, 청양간장맛시즈닝-엠, 팜올레인유",
+      "contains": null,
+      "facility": null,
+      "photo": "p-pollack-snack-chili.png"
+    }
+  ],
+  "gallery": null,
+  "tip": {
+    "color": "blue",
+    "title": "💡 Same brand, different flavour",
+    "text": "These answers are for the exact packs above. Flavoured versions of the same snack often add meat powders, meat-named flavourings or 주정, so read the label again when the colour of the bag changes."
+  },
+  "checked": "Checked October 2026 from the labels on the packs."
+}
