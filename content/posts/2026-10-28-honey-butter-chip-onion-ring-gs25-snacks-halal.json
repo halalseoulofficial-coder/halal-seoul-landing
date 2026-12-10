@@ -1,0 +1,108 @@
+{
+  "slug": "honey-butter-chip-onion-ring-gs25-snacks-halal",
+  "date": "2026-10-28",
+  "drive_folder": "1eilJ5Shb6RUyx0e7qyu-dr8DXvRVFoHK",
+  "title": "Are Honey Butter Chip, Con-Cho, Conpeacho, Onion Ring, Dr.You Protein Chip and Kyochon Potato Chips Halal at GS25?",
+  "h1": "Honey Butter Chip, Onion Ring & 5 More GS25 Snacks: Halal?",
+  "card": "Honey Butter Chip, Onion Ring & 5 More GS25 Snacks: Halal?",
+  "kicker": "Snacks · Oct 2026",
+  "dek": "Seven snacks from one GS25 shelf. Two are clean, three have halal ingredients with a factory caveat, and two are a no.",
+  "desc": "Honey Butter Chip and Conpeacho are HALAL. Con-Cho, Dr.You Protein Chip and Mini Choco Pretzel have halal ingredients. Onion Ring lists pork.",
+  "cover": "cover-new-2026-10-28.jpg",
+  "cover_alt": "Halal check of Honey Butter Chip, Conpeacho, Con-Cho, Dr.You protein chip, Onion Ring and Kyochon potato chips at GS25 in Korea",
+  "short_answer": "<strong>Honey Butter Chip and Conpeacho are HALAL</strong>. <strong>Con-Cho, Dr.You Protein Chip and Mini Choco Pretzel have halal ingredients</strong> with a factory caveat. <strong>Kyochon Potato Chips are MASHBOOH</strong> (chicken seasoning) and <strong>Onion Ring is HARAM</strong>: pork is in the allergen line.",
+  "src_line": "GS25 · October 2026",
+  "items": [
+    {
+      "name": "Crown Con-Cho Choco Ganache",
+      "ko": "크라운 콘초 초코가나슈",
+      "verdict": "hi",
+      "note": "Corn snack with chocolate coating; no factory line we could confirm",
+      "body": [
+        "Crunchy corn puffs dipped in chocolate ganache. The recipe is chocolate, corn flour, vegetable oil and rice flour, with no meat, gelatin or alcohol on the list. We couldn't confirm the factory line for this ganache pack, so it sits at HALAL INGREDIENTS."
+      ],
+      "ingredients": "가나슈초콜릿C, 옥분, 혼합식용유, 쌀가루, 결정셀룰로스, 정제소금, 옥배유",
+      "contains": null,
+      "facility": null
+    },
+    {
+      "name": "Crown Conpeacho (Pistachio)",
+      "ko": "크라운 콘피쵸",
+      "verdict": "h",
+      "note": "Pistachio cream, corn and rice flour; nothing to flag",
+      "body": [
+        "The limited pistachio sibling of Con-Cho. Pistachio cream, corn flour, vegetable oil and rice flour. No meat, no gelatin, no alcohol, and no shared-factory note on the pack."
+      ],
+      "ingredients": "피스타치오크림CR(설탕, 가공유지, 혼합분유, 유당, 피스타치오페이스트), 옥분(옥수수), 혼합식용유(팜올레인유, 채종유, 토코페롤), 쌀가루, 결정셀룰로스, 정제소금, 옥배유",
+      "contains": null,
+      "facility": null
+    },
+    {
+      "name": "Dr.You Protein Chip, Butter Squid",
+      "ko": "닥터유 단백질칩 버터구이오징어맛",
+      "verdict": "hi",
+      "note": "Soy and potato chip; label warns pork and beef may be mixed in",
+      "body": [
+        "A high-protein chip made from soy, potato and lentils, flavoured like butter-grilled squid. The recipe has no meat. The label warns that pork and beef, among others, may be mixed in from the same plant, which means HALAL INGREDIENTS."
+      ],
+      "ingredients": "콩분말, 식물성유지, 효모, 감자전분, 감자플레이크, 설탕, 버터구이오징어맛시즈닝, 렌틸콩분말, 식염, 잠두분말",
+      "contains": null,
+      "facility": "… 토마토, 돼지고기, 쇠고기, 새우, 게, 고등어, 조개류 혼입 가능"
+    },
+    {
+      "name": "Youus Mini Choco Pretzel",
+      "ko": "유어스 미니초코프레첼",
+      "verdict": "hi",
+      "note": "Chocolate pretzel; factory also handles pork and beef",
+      "body": [
+        "GS25's own-brand chocolate-coated mini pretzels, sweet and salty. Nothing in the recipe flagged on the label we read. The factory line lists egg, peanut, pork, walnut, beef and shellfish products, so it's HALAL INGREDIENTS."
+      ],
+      "ingredients": null,
+      "contains": null,
+      "facility": "달걀, 땅콩, 돼지고기, 호두, 쇠고기, 조개류를 사용한 제품과 같은 제조시설"
+    },
+    {
+      "name": "Haitai Honey Butter Chip",
+      "ko": "해태 허니버터칩",
+      "verdict": "h",
+      "note": "Potato, oil and a honey-butter seasoning; nothing to flag",
+      "body": [
+        "The chip that caused shortages in Korea a decade ago and is still a best-seller. Potatoes, vegetable oil and a honey-butter seasoning. No meat or alcohol on the label."
+      ],
+      "ingredients": "감자, 혼합식용유, 옥배유, 토코페롤, 복합조미식품",
+      "contains": null,
+      "facility": null
+    },
+    {
+      "name": "Nongshim Onion Ring (Yangparing)",
+      "ko": "농심 양파링",
+      "verdict": "x",
+      "note": "Pork is in the allergen line (onion-bacon seasoning)",
+      "body": [
+        "The onion-flavoured rings look harmless, but the seasoning includes an onion-bacon flavour and the allergen line lists pork. That's in the snack itself, so HARAM."
+      ],
+      "ingredients": "소맥분, 옥수수전분, 미강유, 팜유, 변성전분, 양파맛베이스분말, 양파추출물분말, 양파농축액, 양파베이컨맛시즈닝, 감자분말",
+      "contains": "쇠고기, 대두, 우유, 돼지고기, 조개류(바지락, 굴)",
+      "facility": null
+    },
+    {
+      "name": "Nongshim Potato Chip, Kyochon Soy Garlic Chicken",
+      "ko": "농심 포테토칩 교촌간장치킨",
+      "verdict": "m",
+      "note": "Chicken seasoning of unknown source; factory also handles pork",
+      "body": [
+        "A collab with Kyochon, the soy-garlic fried chicken chain. The seasoning is chicken-flavoured, and with the source unknown it's MASHBOOH. The pork mention on the label is the shared factory."
+      ],
+      "ingredients": "생감자, 카놀라유, 팜유, 간장치킨맛시즈닝",
+      "contains": null,
+      "facility": "… 토마토, 쇠고기, 돼지고기, 게, 오징어, 새우, 조개류(굴, 전복, 홍합 포함)를 사용한 제품과 같은 시설"
+    }
+  ],
+  "gallery": null,
+  "tip": {
+    "color": "amber",
+    "title": "💡 Why some verdicts changed",
+    "text": "These cards first ran on our Instagram under our older rules, where a shared-factory warning alone meant HARAM. Verdicts here follow the current 4-level standard: a shared factory alone gives HALAL INGREDIENTS, and chicken seasoning of unknown source gives MASHBOOH."
+  },
+  "checked": "Checked October 2026 from the labels on the packs."
+}

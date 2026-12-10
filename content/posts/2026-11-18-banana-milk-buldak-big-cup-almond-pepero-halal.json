@@ -1,0 +1,84 @@
+{
+  "slug": "banana-milk-buldak-big-cup-almond-pepero-halal",
+  "date": "2026-11-18",
+  "drive_folder": "1mM-SJ57EuEJjxcAVzQMZlmRRm7AzCXhk",
+  "title": "Are Banana Milk, Buldak Big Cup, Carbo Buldak, Shrimp Tang Big Bowl and Almond Pepero Halal?",
+  "h1": "Banana Milk, Buldak Big Cup & 3 More Favourites: Halal?",
+  "card": "Banana Milk, Buldak Big Cup & 3 More Favourites: Halal?",
+  "kicker": "Snacks · Nov 2026",
+  "dek": "Five of the most popular convenience-store picks in Korea. Banana Milk passes; the noodles all carry meat of unknown source.",
+  "desc": "Binggrae Banana Milk is HALAL. Almond Pepero has halal ingredients but a shared factory. Buldak, Carbo Buldak and Shrimp Tang cups are MASHBOOH.",
+  "cover": "cover-new-2026-11-18.jpg",
+  "cover_alt": "Halal check of Banana Milk, Buldak, Carbo Buldak, Shrimp Tang and Almond Pepero sold in Korea",
+  "short_answer": "<strong>Banana Milk is HALAL</strong>: milk, sugar, banana and colour. <strong>Almond Pepero has halal ingredients</strong> but the label warns of pork, beef and egg from the same plant. <strong>Buldak Big Cup, Carbo Buldak and Shrimp Tang are MASHBOOH</strong>: chicken or beef of unknown source is in the recipe.",
+  "src_line": "Korean convenience stores · November 2026",
+  "items": [
+    {
+      "name": "Binggrae Banana Milk",
+      "ko": "빙그레 바나나맛 우유",
+      "verdict": "h",
+      "note": "Milk, water, sugar, banana concentrate, colour and flavouring",
+      "body": [
+        "The squat yellow bottle every visitor tries at least once. It's 85% milk, plus water, sugar, banana concentrate, carotene for colour and two flavourings. No meat, no gelatin, no alcohol on the label."
+      ],
+      "ingredients": "원유(국산) 85.715%, 정제수, 설탕, 바나나농축과즙(바나나농축퓨레), 카로틴, 향료 2종",
+      "contains": "우유",
+      "facility": null
+    },
+    {
+      "name": "Samyang Carbo Buldak Big Cup",
+      "ko": "삼양 까르보불닭볶음면 큰컵",
+      "verdict": "m",
+      "note": "Grilled-chicken concentrate; chicken and beef in the allergen line",
+      "body": [
+        "The creamy carbonara Buldak. The sauce lists grilled chicken concentrate and chicken flavour powder, and the allergen line names chicken and beef. With the slaughter method unknown, it's MASHBOOH. The pork note is only about the shared factory."
+      ],
+      "ingredients": "소맥분(호주산), 변성전분, 팜유, … 정백당, 혼합전지분유, 삼양간장분, 크림맛분말, 정제수, 그릴치킨농축액, 치킨향분말, … 치킨카레맛베이스 (excerpt)",
+      "contains": "밀, 대두, 계란, 우유, 닭고기, 쇠고기",
+      "facility": "메밀, 땅콩, 돼지고기, 고등어, 게, 새우, 토마토, 호두, 오징어, 조개류, 잣을 사용한 제품과 같은 제조시설"
+    },
+    {
+      "name": "Samyang Buldak Big Cup (Original)",
+      "ko": "삼양 큰컵 불닭볶음면",
+      "verdict": "m",
+      "note": "Chicken flavourings in the sauce; chicken and beef in the allergen line",
+      "body": [
+        "The original hot chicken flavour noodles. Despite the name, the 'chicken' here is grilled chicken concentrate and chicken flavour powder, and beef is in the allergen line too. Source unknown, so MASHBOOH."
+      ],
+      "ingredients": "면: 소맥분, 변성전분, 팜유, … / 스프: 정제수, 삼양간장분, 정백당, 그릴치킨농축액, 치킨향분말, 대두유, 하바네로맛시즈닝, … 치킨카레맛베이스, 볶음참깨, 구운김후레이크 (excerpt)",
+      "contains": "밀, 대두, 계란, 우유, 닭고기, 쇠고기",
+      "facility": "메밀, 땅콩, 고등어, 게, 새우, 돼지고기, 토마토, 호두, 오징어, 조개류, 잣을 사용한 제품과 같은 제조시설"
+    },
+    {
+      "name": "Nongshim Shrimp Tang Big Bowl",
+      "ko": "농심 새우탕 큰사발면",
+      "verdict": "m",
+      "note": "Seafood broth, but chicken and beef are in the allergen line",
+      "body": [
+        "A shrimp soup ramen sounds like a safe bet, and most of the soup is seafood. But the allergen line also lists chicken and beef from the broth base, so it lands on MASHBOOH. The factory shares a line with pork products as well."
+      ],
+      "ingredients": "새우베이스분말, … 육수베이스분말, 모듬해물분말, 홍합지미베이스분말, … 새우맛볼, 건미역, 건당근, 건새우(중국산) (excerpt)",
+      "contains": "밀, 대두, 계란, 우유, 게, 새우, 토마토, 닭고기, 쇠고기, 오징어, 조개류(홍합 포함)",
+      "facility": "메밀, 땅콩, 고등어, 돼지고기, 호두, 조개류(굴, 전복 포함), 잣을 사용한 제품과 같은 시설"
+    },
+    {
+      "name": "Lotte Almond Pepero",
+      "ko": "롯데 아몬드 빼빼로",
+      "verdict": "hi",
+      "note": "Clean recipe; label warns egg, beef and pork may be mixed in",
+      "body": [
+        "Chocolate, wheat biscuit and almonds, with no meat, gelatin or alcohol in the recipe. The only flag is the may-contain line: egg, beef and pork from the same plant. That's HALAL INGREDIENTS, so it's your call depending on how strict you are with shared lines."
+      ],
+      "ingredients": "준초콜릿I(설탕, 식물성유지, 코코아프리퍼레이션, 코코아매스, 유당), 밀가루, 아몬드, 준초콜릿II, 설탕, 쇼트닝, 가공연유, 가공버터, 전분가공품, 맥아엑기스, 정제소금, 산도조절제3종, 기타과당, 합성향료 2종, 효소제, 효모",
+      "contains": "밀, 우유, 대두, 땅콩",
+      "facility": "달걀, 쇠고기, 돼지고기 혼입 가능"
+    }
+  ],
+  "gallery": null,
+  "tip": {
+    "color": "amber",
+    "title": "💡 Why some verdicts changed",
+    "text": "These cards first ran on our Instagram under our older rules, where a shared-factory warning alone meant HARAM. Verdicts here follow the current 4-level standard: a shared factory alone gives HALAL INGREDIENTS, and meat of unknown source in the recipe gives MASHBOOH."
+  },
+  "checked": "Checked November 2026 from the labels on the packs."
+}

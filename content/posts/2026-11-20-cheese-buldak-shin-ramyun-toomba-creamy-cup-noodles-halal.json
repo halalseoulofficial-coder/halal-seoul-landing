@@ -1,0 +1,84 @@
+{
+  "slug": "cheese-buldak-shin-ramyun-toomba-creamy-cup-noodles-halal",
+  "date": "2026-11-20",
+  "drive_folder": "1mG377PV99vS6VXQl474XO3tRttWLw5qc",
+  "title": "Are Cheese Buldak, Rosé Buldak, Shin Ramyun Rosé, Shin Ramyun Toomba and Tangle Pasta Big Cups Halal?",
+  "h1": "Cheese Buldak, Shin Toomba & 3 More Creamy Cups: Halal?",
+  "card": "Cheese Buldak, Shin Toomba & 3 More Creamy Cups: Halal?",
+  "kicker": "Ramen · Nov 2026",
+  "dek": "Five creamy cup noodles from the convenience-store shelf. None gets a full HALAL: two list pork, three use chicken flavouring.",
+  "desc": "Cheese and Rosé Buldak cups and Tangle Garlic Oil Pasta are MASHBOOH (chicken flavouring). Shin Ramyun Rosé and Toomba big bowls list pork: HARAM.",
+  "cover": "cover-new-2026-11-20.jpg",
+  "cover_alt": "Halal check of Cheese Buldak, Rosé Buldak, Shin Ramyun Rosé, Shin Ramyun Toomba and Tangle pasta cup noodles sold in Korea",
+  "short_answer": "None of these five creamy cups is a full HALAL. <strong>Shin Ramyun Rosé and Toomba big bowls are HARAM</strong>: pork is in the allergen line. <strong>Cheese Buldak, Rosé Buldak and Tangle Garlic Oil Pasta are MASHBOOH</strong>: their sauce uses chicken flavouring from an unknown source.",
+  "src_line": "Korean convenience stores · November 2026",
+  "items": [
+    {
+      "name": "Samyang Cheese Buldak Big Cup",
+      "ko": "삼양 치즈불닭볶음면 큰컵",
+      "verdict": "m",
+      "note": "Chicken and beef flavourings of unknown source; factory also handles pork",
+      "body": [
+        "The cheesy version of the famous fire noodles. The sauce is built on chicken flavour powder and a curry-chicken base, and we can't tell where that chicken came from or how it was slaughtered, so it's MASHBOOH. The pork note on the label is about the factory, not the recipe."
+      ],
+      "ingredients": "소맥분, 변성전분, 팜유, … 매운치즈소스, 삼양간장, 정백당, 치킨향분말, … 치킨카레맛베이스, 모짜렐라치즈분말 (excerpt)",
+      "contains": null,
+      "facility": "메밀, 땅콩, 고등어, 게, 새우, 돼지고기, 토마토, 호두, 오징어, 조개류, 잣을 사용한 제품과 같은 제조시설"
+    },
+    {
+      "name": "Samyang Rosé Buldak Big Cup",
+      "ko": "삼양 로제불닭볶음면 큰컵",
+      "verdict": "m",
+      "note": "Grilled-chicken concentrate and meat-named flavourings of unknown source",
+      "body": [
+        "Same story as Cheese Buldak, with a creamy tomato twist. The sauce lists grilled chicken concentrate, chicken flavour powder and a bacon-flavour powder whose source isn't stated. That's enough doubt for MASHBOOH. The factory also handles pork."
+      ],
+      "ingredients": "소맥분, 변성전분, 팜유, … 크림맛분말, 매운치즈소스, 그릴치킨농축액, 치킨향분말, 대두유, 베이컨향분말, … 치킨카레맛베이스 (excerpt)",
+      "contains": null,
+      "facility": "메밀, 땅콩, 고등어, 게, 새우, 돼지고기, 토마토, 호두, 오징어, 조개류, 잣을 사용한 제품과 같은 제조시설"
+    },
+    {
+      "name": "Nongshim Shin Ramyun Rosé Big Bowl",
+      "ko": "농심 신라면 로제 큰사발",
+      "verdict": "x",
+      "note": "Pork is in the allergen (contains) line",
+      "body": [
+        "Korea's best-known ramyeon in a creamy rosé version. The allergen line on the cup lists pork, together with chicken and beef. Pork in the recipe itself makes it HARAM, so this one is an easy skip."
+      ],
+      "ingredients": "면/소맥분, 감자전분, 팜유, … 스프/토마토분말, 고추장맛분말, … 생크림분말, … 소고기맛베이스, 건조파슬리 (excerpt)",
+      "contains": "대두, 계란, 우유, 돼지고기, 토마토, 닭고기, 쇠고기",
+      "facility": null
+    },
+    {
+      "name": "Nongshim Shin Ramyun Toomba Big Bowl",
+      "ko": "농심 신라면 툼바 큰사발",
+      "verdict": "x",
+      "note": "Pork is in the allergen line; seasoning includes pepperoni flavour",
+      "body": [
+        "The creamy, spicy Toomba that went viral this year. The seasoning has a pepperoni-flavour mix, and the allergen line confirms pork and beef. HARAM."
+      ],
+      "ingredients": "스프류/덱스트린, 생크림분말, 설탕, … 치즈풍미분말, … 페퍼로니향시즈닝, 건조파슬리, 후추가루 (excerpt)",
+      "contains": "밀, 대두, 계란, 우유, 돼지고기, 쇠고기, 토마토",
+      "facility": null
+    },
+    {
+      "name": "Samyang Tangle Garlic Oil Pasta Big Cup",
+      "ko": "삼양 큰컵 탱글 갈릭오일파스타",
+      "verdict": "m",
+      "note": "No pork, but the seasoning uses chicken flavour powder",
+      "body": [
+        "The factory note on this pasta cup is clean: no pork, beef or chicken products share the line. The catch is inside the seasoning, which lists chicken flavour powder of unknown source. That makes it MASHBOOH rather than HALAL."
+      ],
+      "ingredients": "소맥분, 변성전분, 농축대두단백, 병아리콩분말, … 식물성크림분말, 정백당, 맛베이스에스, 치킨향분말, 로스팅마늘분말, … 올리브유, 슬라이스튀긴마늘, 건고추 (excerpt)",
+      "contains": null,
+      "facility": "계란, 우유, 메밀, 땅콩, 고등어, 게, 새우, 토마토, 호두, 오징어, 조개류, 잣을 사용한 제품과 같은 제조시설"
+    }
+  ],
+  "gallery": null,
+  "tip": {
+    "color": "amber",
+    "title": "💡 Why some verdicts changed",
+    "text": "These cards first ran on our Instagram under our older rules, where a shared-factory warning alone meant HARAM. Verdicts here follow the current 4-level standard, and we re-read each recipe: chicken or beef flavouring of unknown source is MASHBOOH, pork in the recipe is HARAM."
+  },
+  "checked": "Checked November 2026 from the labels on the packs."
+}
