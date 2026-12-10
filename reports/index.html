@@ -43,7 +43,7 @@
 <p class="rdek">방한 무슬림 여행객의 관심이 식사에서 간식과 디저트로 옮겨 가고 있습니다. 출시 후 넉 달을 월별로 나눠 무엇이 뜨고, 무엇이 아직 비어 있는지 정리했습니다.</p>
 <div class="rstats"><div><b>세 배</b><span>석 달 새 커진 베이커리 관심 (같은 제품 기준)</span></div><div><b>열에 아홉</b><span>11월 신규 가입자 중 여행객</span></div><div><b>약 80%</b><span>할랄이 아니었던 스캔 결과 (하람·마슈부)</span></div><div><b>1.5배 이상</b><span>할랄 제품의 구매 전환 (스캔 대비)</span></div></div>
 <div class="rbtns"><a class="rbtn" href="/reports/files/HalalSeoul_Report_Vol1_2611_KR.pdf" download data-report="2026-11" data-lang="ko">국문 PDF 받기 <span>↓</span></a><a class="rbtn alt" href="/reports/files/HalalSeoul_Report_Vol1_2611_EN.pdf" download data-report="2026-11" data-lang="en">English PDF <span>↓</span></a><a class="rlink" href="/reports/2026-11/">요약 먼저 보기 →</a></div>
-<p class="rmeta">2026년 11월호 · PDF 10쪽 · 회원가입 없이 바로 다운로드</p>
+<p class="rmeta">2026년 11월호 · PDF 10쪽 · 이메일만 입력하면 바로 다운로드</p>
 </div></div>
 
 </div></section>
@@ -52,7 +52,34 @@
 <p>특정 제품군, 브랜드, 상권 기준으로 다시 뽑은 맞춤 리포트도 매달 만들어 드려요. 원하는 내용을 한 줄만 보내주세요.</p></div>
 <a class="rbtn big" href="mailto:contact@halalseoul.kr?subject=[할랄 서울 리포트] 맞춤 리포트 문의">맞춤 리포트 문의</a>
 </div></div></section>
-
+<dialog class="rgate" id="rgate"><form method="dialog" id="rgf">
+<h3>리포트를 받을 이메일을 알려주세요</h3>
+<p class="rg-s">다운로드는 바로 시작됩니다. 새 리포트가 나오면 이 주소로 알려 드려요.</p>
+<label><b>이메일</b><input type="email" name="email" required autocomplete="email" placeholder="name@company.com"></label>
+<label><b>회사·기관명 <i>(선택)</i></b><input type="text" name="company" autocomplete="organization"></label>
+<input type="text" name="website" tabindex="-1" autocomplete="off" class="rg-hp" aria-hidden="true">
+<label class="rg-ck"><input type="checkbox" name="consent" required> <span>이메일·회사명 수집에 동의합니다. 리포트 제공과 새 리포트·맞춤 리포트 안내에만 쓰며, 2년간 보관 후 파기합니다. <a href="/privacy" target="_blank">개인정보처리방침</a></span></label>
+<div class="rg-b"><button type="button" class="rbtn alt" id="rgx">닫기</button><button type="submit" class="rbtn">PDF 받기</button></div>
+</form></dialog>
+<style>.rgate{border:0;border-radius:18px;padding:0;max-width:440px;width:calc(100% - 32px);margin:auto;position:fixed;inset:0;height:fit-content}.rgate::backdrop{background:rgba(18,51,41,.45)}
+.rgate form{padding:28px 26px 22px;display:flex;flex-direction:column;gap:14px}.rgate h3{font-size:20px;line-height:1.4;letter-spacing:-.02em;color:#123329}
+.rg-s{font-size:14px;color:#6b7684;line-height:1.6;margin-top:-6px}.rgate label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#333d4b}
+.rgate label b{font-weight:600}.rgate label i{font-style:normal;font-weight:400;color:#8b95a1}.rgate input[type=email],.rgate input[type=text]{height:46px;border:1px solid #d6ddd8;border-radius:10px;padding:0 12px;font:inherit;font-size:15px}
+.rg-ck{flex-direction:row!important;align-items:flex-start;gap:8px!important;font-weight:400!important}.rg-ck span{font-size:12.5px;line-height:1.6;color:#4e5968!important}
+.rg-ck input{margin-top:3px}.rg-hp{position:absolute;left:-9999px;height:1px;width:1px}.rg-b{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}</style>
+<script>(function(){var U='https://script.google.com/macros/s/AKfycbwr8lFA4JFWnXjIF2asNjc_CnWat5-K1_50ZVM1jFywJs-je2kZe-h8MJIeqhuDogLaag/exec',d=document.getElementById('rgate'),f=document.getElementById('rgf'),cur=null;
+function go(a){var x=document.createElement('a');x.href=a.href;x.download='';document.body.appendChild(x);x.click();x.remove();}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-report]');if(!a)return;
+var ok=false;try{ok=localStorage.getItem('hs_report_lead')==='1'}catch(_){}
+if(ok||!d.showModal)return;e.preventDefault();e.stopImmediatePropagation();cur=a;d.showModal();f.email.focus();},true);
+document.getElementById('rgx').onclick=function(){d.close()};
+f.addEventListener('submit',function(e){e.preventDefault();if(f.website.value)return d.close();
+var b=new URLSearchParams({email:f.email.value.trim(),company:f.company.value.trim(),report:cur.dataset.report,lang:cur.dataset.lang,consent:'Y',page:location.pathname});
+try{fetch(U,{method:'POST',mode:'no-cors',body:b})}catch(_){}
+try{localStorage.setItem('hs_report_lead','1')}catch(_){}
+if(window.gtag)gtag('event','report_lead',{report:cur.dataset.report,lang:cur.dataset.lang});
+if(window.gtag)gtag('event','report_download',{report:cur.dataset.report,lang:cur.dataset.lang});
+d.close();go(cur);});})();</script>
 <div class="foot"><div class="w">
 <div class="bot"><ul><li><a href="mailto:contact@halalseoul.kr">contact@halalseoul.kr</a></li></ul><ul><li><a href="/privacy">Privacy Policy · 개인정보처리방침</a></li><li><a href="/terms">Terms of Use · 이용약관</a></li><li><a href="/refund-policy">Refund Policy · 환불 정책</a></li></ul></div>
 <div class="biz">
