@@ -105,6 +105,8 @@ def facts(p):
     m = re.search(r"Contains (beef / chicken|beef|chicken) \(slaughter method unknown\)", r)
     if m:
         out.append(("warn", "Contains " + m.group(1), "The label does not say how the animal was slaughtered."))
+    if "pork-named flavoring" in r:
+        out.append(("bad", "Pork-named flavoring", "A flavoring named after pork, such as bacon flavor, is listed on the Korean label."))
     if "meat-named flavoring" in r:
         out.append(("warn", "Meat-named flavoring", "The source of the flavoring is not stated on the label."))
     if "added ethanol" in r:
