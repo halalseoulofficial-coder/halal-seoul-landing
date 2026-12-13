@@ -97,7 +97,7 @@ def facts(p):
         out.append(("ok", "No pork, beef, chicken or alcohol", "The ingredients and the facility notice on the label were both checked."))
     if hi and "Ingredients are halal" in r:
         out.append(("ok", "No pork or alcohol in the ingredients", "Nothing haram or doubtful was found in the ingredient list."))
-    if re.search(r"Contains pork\.", r):
+    if re.search(r"Contains pork\b", r):
         out.append(("bad", "Contains pork", "Pork or a pork-derived ingredient is listed on the Korean label."))
     m = re.search(r"The label says this product may contain pork[^.]*\.", r)
     if m:

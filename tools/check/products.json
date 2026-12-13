@@ -1,6 +1,6 @@
 {
  "checked": "2026-12-13",
- "source": "Most-scanned barcodes in the Halal Seoul app, last 60 days; verdict = what the app showed on the latest scan",
+ "source": "Most-scanned barcodes in the Halal Seoul app, last 60 days; verdict = the current label in the app database",
  "products": [
   {
    "rank": 1,
@@ -58,12 +58,12 @@
   },
   {
    "rank": 7,
-   "status": "haram",
+   "status": "halal_ingredients",
    "certified": false,
    "name_en": "Almond Pepero",
    "name_ko": "아몬드빼빼로",
    "product_type": "초콜릿가공품",
-   "reason": "The label says this product may contain pork (egg, beef and pork may be mixed in)."
+   "reason": "Ingredients are halal. Made in a facility that also handles pork and beef."
   },
   {
    "rank": 8,
@@ -589,12 +589,12 @@
   },
   {
    "rank": 66,
-   "status": "mashbooh",
+   "status": "halal_ingredients",
    "certified": false,
    "name_en": "Maxim Mocha Gold Mild Coffee Mix",
    "name_ko": "맥심모카골드마일드커피믹스",
    "product_type": "커피",
-   "reason": "At least one ingredient is classified as mashbooh."
+   "reason": "Ingredients are halal. Facility info not checked."
   },
   {
    "rank": 67,
@@ -769,12 +769,12 @@
   },
   {
    "rank": 86,
-   "status": "mashbooh",
+   "status": "halal_ingredients",
    "certified": false,
    "name_en": "Snow Crab King",
    "name_ko": "스노우크랩킹",
    "product_type": "어묵",
-   "reason": "At least one ingredient is classified as mashbooh."
+   "reason": "Ingredients are halal. Facility info not checked."
   },
   {
    "rank": 87,
@@ -805,12 +805,12 @@
   },
   {
    "rank": 90,
-   "status": "haram",
+   "status": "mashbooh",
    "certified": false,
    "name_en": "Chewy Chamboong-eo Bread (Fish-shaped Bun)",
    "name_ko": "쫀득쫀득 참붕어빵",
    "product_type": "빵류",
-   "reason": "At least one ingredient is classified as haram."
+   "reason": "Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks."
   },
   {
    "rank": 91,
