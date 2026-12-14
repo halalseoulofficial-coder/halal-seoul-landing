@@ -2,14 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://halalseoul.co.kr/sitemap.xml
-
-# Bulk scrapers and SEO crawlers: stay out of the product checks
-User-agent: CCBot
-User-agent: Bytespider
-User-agent: AhrefsBot
-User-agent: SemrushBot
-User-agent: MJ12bot
-User-agent: DotBot
-User-agent: DataForSeoBot
-User-agent: PetalBot
-Disallow: /check/
