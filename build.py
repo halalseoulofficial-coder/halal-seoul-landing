@@ -56,9 +56,10 @@ def head(title, desc, path, og='1a3d6bcf9c686.png', lang='en', extra=''):
 {extra}</head>
 '''
 
-NAV = [('/about', 'ABOUT'), ('/#app', 'GET THE APP'), ('/blog/', 'BLOG'), ('/reports/', 'REPORTS')]
+NAV = [('/about', 'ABOUT'), ('/#app', 'GET THE APP'), ('/check/', 'HALAL CHECK'), ('/blog/', 'BLOG'), ('/reports/', 'REPORTS')]
+# /check/ pages are built on the main branch by tools/check/build.py (weekly refresh PR); deploy.sh keeps them.
 
-SHORT = {'GET THE APP': 'GET<span class="nl">&nbsp;THE</span>&nbsp;APP', 'HALAL CHECKS': '<span class="nl">HALAL&nbsp;</span>CHECKS'}
+SHORT = {'GET THE APP': '<span class="nl">GET&nbsp;THE&nbsp;</span>APP', 'HALAL CHECK': '<span class="nl">HALAL&nbsp;</span>CHECK'}
 
 def header(active=None, overlay=False):
     links = ''.join(
@@ -81,7 +82,7 @@ BIZ = '''<div class="biz">
 
 def foot(privacy_label='Privacy Policy · 개인정보처리방침'):
     return f'''<div class="foot"><div class="w">
-<div class="bot"><ul><li><a href="mailto:{MAIL}">{MAIL}</a></li></ul><ul><li><a href="/privacy">{privacy_label}</a></li><li><a href="/terms">Terms of Use · 이용약관</a></li><li><a href="/refund-policy">Refund Policy · 환불 정책</a></li></ul></div>
+<div class="bot"><ul><li><a href="mailto:{MAIL}">{MAIL}</a></li><li><a href="/check/">Halal checks</a></li></ul><ul><li><a href="/privacy">{privacy_label}</a></li><li><a href="/terms">Terms of Use · 이용약관</a></li><li><a href="/refund-policy">Refund Policy · 환불 정책</a></li></ul></div>
 {BIZ}
 </div></div>'''
 
@@ -480,7 +481,7 @@ def main():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{SITE}{u}</loc><lastmod>2026-12-01</lastmod></url>\n' for u in urls) + '</urlset>\n'
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm)
-    open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+    open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n\n# Bulk scrapers and SEO crawlers: stay out of the product checks\n' + ''.join(f'User-agent: {b}\n' for b in ('CCBot', 'Bytespider', 'AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'DataForSeoBot', 'PetalBot')) + 'Disallow: /check/\n')
     # 404 page: send old Imweb-style paths home
     nf = head('Page not found | Halal Seoul', DESC_EN, '/404') + '<body class="pg-404">' + header() + f'''<div class="hsm"><section><div class="w"><div class="eyebrow">404</div><h2>Page not found<span class="en">찾으시는 페이지가 없어요</span></h2><div class="btns"><a class="hbtn" href="/">Go home</a><a class="hbtn ghost" href="/blog/">Blog</a></div></div></section>{foot()}</div></body></html>'''
     open(os.path.join(DIST, '404.html'), 'w', encoding='utf-8').write(nf)
