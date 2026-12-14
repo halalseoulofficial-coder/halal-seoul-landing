@@ -77,7 +77,7 @@ def slugify(name):
 
 
 def category(p):
-    n, t = p["name_en"].lower(), p.get("product_type", "")
+    n, t = p["name_en"].lower(), p.get("product_type") or ""
     if "면" in t or "라면" in t or re.search(r"ramyun|ramen|ramyeon|noodle|myeon|bokki|tangmyun|jjamppong|dangmyeon", n):
         return CATS[0]
     if "우유" in t or "가공유" in t or re.search(r"\bmilk\b(?! classic)|drink", n) and "milk classic" not in n:
@@ -165,7 +165,7 @@ def head(title, desc, path, ld):
 <body class="pg-check">
 <header class="hs-hd" id="hd"><div class="in">
 <a class="lg" href="/" aria-label="Halal Seoul home"><img class="d l-g" src="/img/85eeb83c3976b.png" alt="HALAL SEOUL"><img class="d l-w" src="/img/9a0db31b631a1.png" alt="HALAL SEOUL"><img class="m l-g" src="/img/5757c2a1d29ca.png" alt="HALAL SEOUL"><img class="m l-w" src="/img/ab24146ab9fc9.png" alt="HALAL SEOUL"></a>
-<nav><a href="/about">ABOUT</a><a href="/#app"><span class="nl">GET&nbsp;THE&nbsp;</span>APP</a><a href="/check/"><span class="nl">HALAL&nbsp;</span>CHECK</a><a href="/blog/">BLOG</a><a href="/reports/">REPORTS</a></nav>
+<nav><a href="/about">ABOUT</a><a href="/#app"><span class="nl">GET&nbsp;THE&nbsp;</span>APP</a><a href="/check/" class="on"><span class="nl">HALAL&nbsp;</span>CHECK</a><a href="/blog/">BLOG</a><a href="/reports/">REPORTS</a></nav>
 </div></header>
 <div class="hsm">
 '''
