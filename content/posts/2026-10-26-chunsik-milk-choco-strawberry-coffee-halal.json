@@ -1,0 +1,86 @@
+{
+  "slug": "chunsik-milk-choco-strawberry-coffee-halal",
+  "date": "2026-10-26",
+  "drive_folder": "1ruAP0-Y_HDQySnTpgzX1BTNMJIQqwAjl",
+  "title": "Is Chunsik Milk Halal? Choco, Strawberry, Coffee, Pistachio Choco and Misutgaru Checked",
+  "h1": "Chunsik Milk Choco, Strawberry & 3 More: Halal?",
+  "card": "Chunsik Milk Choco, Strawberry & 3 More: Halal?",
+  "kicker": "Drinks · Oct 2026",
+  "dek": "Five flavours, one cartoon cat, two different factories. The factory, not the character, decides the verdict.",
+  "desc": "Chunsik Milk Choco (Namyang) is HALAL. The Binggrae-made Coffee, Strawberry, Pistachio Choco and Misutgaru have halal ingredients but share a beef line.",
+  "cover": "cover-new-2026-10-26.jpg",
+  "cover_alt": "Halal check of Chunsik Milk flavoured milks sold at Korean convenience stores",
+  "short_answer": "<strong>Chunsik Milk Choco is HALAL</strong>: it's made by Namyang and the label lists no meat in the recipe or the factory. <strong>Coffee, Strawberry, Pistachio Choco and Misutgaru have halal ingredients</strong>, but they're made by Binggrae in a plant that also handles beef.",
+  "src_line": "Korean convenience stores · October 2026",
+  "intro": [
+    "Chunsik, the round orange cat from the Kakao Friends family, is on a whole row of flavoured milks in Korean convenience stores. They look like one product line, but they come from two different dairies, and that changes the answer."
+  ],
+  "items": [
+    {
+      "name": "Chunsik Milk Choco",
+      "ko": "춘식이우유 초코",
+      "verdict": "h",
+      "note": "Made by Namyang; no meat in the recipe or the cross-contact line",
+      "body": [
+        "The chocolate one is the odd one out: it's made by Namyang, not Binggrae. Milk, cream, cocoa, sugar and sweetener, and the allergen line lists egg, nuts, wheat, crab and fruit but no meat. Emulsifier and flavouring sources aren't listed, which is normal for Korean labels."
+      ],
+      "ingredients": "정제수, 원유, 식물성크림, 혼합탈지분유, 기타과당, 설탕, 코코아분말, 유크림, 덱스트린, 유화제, 정제소금, 수크랄로스, 합성향료",
+      "contains": null,
+      "facility": "계란, 땅콩, 밀, 메밀, 호두, 게, 복숭아, 토마토, 잣, 대두 혼입 가능"
+    },
+    {
+      "name": "Chunsik Coffee",
+      "ko": "춘식이 커피",
+      "verdict": "hi",
+      "note": "No pork or alcohol; Binggrae plant also handles beef",
+      "body": [
+        "A sweet milk coffee from the same cat line. Nothing haram shows up in the recipe, but the cross-contact line includes 쇠고기 (beef), so it sits at HALAL INGREDIENTS."
+      ],
+      "ingredients": null,
+      "contains": null,
+      "facility": "달걀, 대두, 땅콩, 밀, 복숭아, 토마토, 호두, 쇠고기, 오징어 혼입 가능"
+    },
+    {
+      "name": "Chunsik Milk Strawberry",
+      "ko": "춘식이우유 딸기",
+      "verdict": "hi",
+      "note": "No pork or alcohol; Binggrae plant also handles beef",
+      "body": [
+        "Same story as the coffee: a sweet strawberry milk with nothing haram in the recipe, made on a Binggrae line that also handles beef. HALAL INGREDIENTS."
+      ],
+      "ingredients": null,
+      "contains": null,
+      "facility": "달걀, 대두, 땅콩, 밀, 복숭아, 호두, 쇠고기, 오징어 혼입 가능"
+    },
+    {
+      "name": "Chunsik Milk Pistachio Choco",
+      "ko": "춘식이우유 피스타치오초코",
+      "verdict": "hi",
+      "note": "No pork or alcohol; Binggrae plant also handles beef",
+      "body": [
+        "The newest flavour and the one in our reel. Pistachio and chocolate milk with no meat or alcohol in the recipe, but the beef warning in the cross-contact line keeps it at HALAL INGREDIENTS."
+      ],
+      "ingredients": null,
+      "contains": null,
+      "facility": "달걀, 대두, 땅콩, 밀, 복숭아, 토마토, 호두, 쇠고기, 오징어 혼입 가능"
+    },
+    {
+      "name": "Chunsik Milk Misutgaru (Roasted Grain)",
+      "ko": "춘식이우유 미숫가루",
+      "verdict": "hi",
+      "note": "Roasted grain milk; same Binggrae beef warning",
+      "body": [
+        "Misutgaru is a nutty roasted multigrain powder, and here it's blended into milk. The grains are fine; the shared Binggrae factory with beef is what keeps it from a full HALAL."
+      ],
+      "ingredients": null,
+      "contains": null,
+      "facility": "쇠고기 혼입 가능 (빙그레 제조 라인, 요약)"
+    }
+  ],
+  "gallery": null,
+  "tip": {"color": "amber", "title": "💡 Why some verdicts changed", "text": "These cards first ran on our Instagram under our older rules, where a beef warning in the shared-factory line gave MASHBOOH. Verdicts here follow the current 4-level standard: a shared factory alone gives HALAL INGREDIENTS. How strict you are with shared lines is your call."},
+  "outro": [
+    "Quick way to check any Korean milk yourself: in 원재료명 look for 젤라틴 (gelatin) or 주정 (alcohol), and in the 혼입 가능 line look for 쇠고기 (beef) or 돼지고기 (pork)."
+  ],
+  "checked": "Checked October 2026 from the labels on the packs."
+}
