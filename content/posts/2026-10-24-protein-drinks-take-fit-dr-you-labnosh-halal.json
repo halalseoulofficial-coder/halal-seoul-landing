@@ -1,0 +1,86 @@
+{
+  "slug": "protein-drinks-take-fit-dr-you-labnosh-halal",
+  "date": "2026-10-24",
+  "drive_folder": "11pv8wEMKaCPARp_nZG8fsa0ZJO_XIuT7",
+  "title": "Are Korean Protein Drinks Halal? Take Fit, Dr.You, Labnosh, Maeil and Vegemil Checked",
+  "h1": "Take Fit, Dr.You, Labnosh & 2 More: Halal?",
+  "card": "Take Fit, Dr.You, Labnosh & 2 More: Halal?",
+  "kicker": "Drinks · Oct 2026",
+  "dek": "Five protein drinks from the convenience store fridge. The ones made from soy and pea come out cleanest.",
+  "desc": "Labnosh, Maeil High-Protein Soy and Vegemil High-Protein Black Bean are HALAL. Take Fit Protein Choco and Dr.You Protein Matcha have halal ingredients but share a meat line.",
+  "cover": "cover-new-2026-10-24.jpg",
+  "cover_alt": "Protein drinks in a Korean convenience store fridge",
+  "short_answer": "<strong>Labnosh, Maeil High-Protein Soy and Vegemil High-Protein Black Bean are HALAL</strong>: plant protein and nothing haram on the label. <strong>Take Fit Protein Choco and Dr.You Protein Matcha have halal ingredients</strong>, but they're made on lines that also handle pork, beef and chicken.",
+  "src_line": "Korean convenience stores · October 2026",
+  "intro": [
+    "Protein drinks have taken over a whole shelf in Korean convenience stores, from milk-based shakes to soy drinks. We checked five of the most common ones. The recipes are all clean; what separates them is the factory."
+  ],
+  "items": [
+    {
+      "name": "Namyang Take Fit Protein Choco",
+      "ko": "남양 테이크핏 프로틴 초코",
+      "verdict": "hi",
+      "note": "No haram ingredients; shared line with pork, beef and chicken",
+      "body": [
+        "A chocolate milk protein shake with 24g of protein. Nothing haram in the recipe, but the label says it's made on the same equipment as products containing pork, beef and chicken. That gives HALAL INGREDIENTS."
+      ],
+      "ingredients": null,
+      "contains": null,
+      "facility": "돼지고기, 쇠고기, 닭고기 함유 제품과 같은 제조시설에서 제조"
+    },
+    {
+      "name": "Dr.You Protein Matcha",
+      "ko": "닥터유 단백질 말차팩",
+      "verdict": "hi",
+      "note": "No haram ingredients; shared line with pork, beef and chicken",
+      "body": [
+        "Orion's matcha protein pack. Same situation as Take Fit: the recipe is fine, but the factory line also runs products with pork, beef and chicken, so it sits at HALAL INGREDIENTS."
+      ],
+      "ingredients": null,
+      "contains": null,
+      "facility": "돼지고기, 쇠고기, 닭고기 함유 제품과 같은 제조시설에서 제조"
+    },
+    {
+      "name": "Labnosh Protein Drink Perfect Choco",
+      "ko": "랩노쉬 프로틴 드링크 퍼펙트 초코",
+      "verdict": "h",
+      "note": "Plant protein from soy and pea",
+      "body": [
+        "Zero sugar, and the protein comes from soy and pea. No meat, gelatin or alcohol on the label and no meat in the facility line. HALAL."
+      ],
+      "ingredients": null,
+      "contains": null,
+      "facility": null
+    },
+    {
+      "name": "Maeil High-Protein Soy Plain",
+      "ko": "매일두유 고단백 플레인 190ml",
+      "verdict": "h",
+      "note": "Soy milk 93.5% and soy protein",
+      "body": [
+        "Basically soy milk with extra soy protein and no added sugar. Plant-based from start to finish. HALAL."
+      ],
+      "ingredients": "원액두유 93.5%, 분리대두단백 3.1% (요약)",
+      "contains": null,
+      "facility": null
+    },
+    {
+      "name": "Vegemil High-Protein Black Bean",
+      "ko": "정식품 고단백 검은콩 (병)",
+      "verdict": "h",
+      "note": "Soy milk with Korean black beans",
+      "body": [
+        "The glass-bottle black bean soy milk, with added BCAA and arginine. All plant protein, nothing haram flagged. HALAL."
+      ],
+      "ingredients": "원액두유 91%, 검은콩추출액 2% (요약)",
+      "contains": null,
+      "facility": null
+    }
+  ],
+  "gallery": null,
+  "tip": {"color": "amber", "title": "💡 Why some verdicts changed", "text": "These cards first ran on our Instagram under our older rules, where a shared meat line gave HARAM. Verdicts here follow the current 4-level standard: a shared factory alone gives HALAL INGREDIENTS, not HARAM. How strict you are with shared lines is your call."},
+  "outro": [
+    "Quick way to check any protein drink yourself: in 원재료명 look for 젤라틴 (gelatin) or 콜라겐 (collagen), and in the allergen line look for 돼지고기 (pork), 쇠고기 (beef) or 닭고기 (chicken)."
+  ],
+  "checked": "Checked October 2026 from the labels on the packs."
+}
