@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14",
+ "checked": "2026-12-21",
  "source": "Most-scanned barcodes in the Halal Seoul app, last 60 days; verdict = the current label in the app database",
  "products": [
   {
@@ -33,19 +33,19 @@
    "rank": 4,
    "status": "mashbooh",
    "certified": false,
-   "name_en": "Nongshim Saeutang (Shrimp Noodle Soup) Large Bowl Cup",
-   "name_ko": "농심 새우탕큰사발컵",
+   "name_en": "Samyang Buldak Bokkeum-myeon Cup Noodles",
+   "name_ko": "삼양 불닭볶음면컵",
    "product_type": "유탕면",
-   "reason": "Contains beef / chicken (slaughter method unknown)."
+   "reason": "Contains beef / chicken (slaughter method unknown). Contains meat-named flavoring (source unknown)."
   },
   {
    "rank": 5,
    "status": "mashbooh",
    "certified": false,
-   "name_en": "Samyang Buldak Bokkeum-myeon Cup Noodles",
-   "name_ko": "삼양 불닭볶음면컵",
+   "name_en": "Nongshim Saeutang (Shrimp Noodle Soup) Large Bowl Cup",
+   "name_ko": "농심 새우탕큰사발컵",
    "product_type": "유탕면",
-   "reason": "Contains beef / chicken (slaughter method unknown). Contains meat-named flavoring (source unknown)."
+   "reason": "Contains beef / chicken (slaughter method unknown)."
   },
   {
    "rank": 6,
@@ -85,21 +85,21 @@
   },
   {
    "rank": 10,
+   "status": "halal_ingredients",
+   "certified": false,
+   "name_en": "Lotte Doritos Nacho Cheese",
+   "name_ko": "롯데 도리토스나쵸치즈",
+   "product_type": "과자",
+   "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
+  },
+  {
+   "rank": 11,
    "status": "haram",
    "certified": false,
    "name_en": "Samyang Rosé Buldak Bokkeum-myeon Cup (Spicy Chicken Stir-fried Noodles)",
    "name_ko": "삼양 로제불닭볶음면컵",
    "product_type": "용기라면",
    "reason": "Contains pork-named flavoring (bacon flavor)."
-  },
-  {
-   "rank": 11,
-   "status": "halal_ingredients",
-   "certified": false,
-   "name_en": "Lotte Chic Choc Cookies",
-   "name_ko": "롯데 칙촉",
-   "product_type": "과자",
-   "reason": "Ingredients are halal. Facility info not checked."
   },
   {
    "rank": 12,
@@ -112,24 +112,6 @@
   },
   {
    "rank": 13,
-   "status": "halal_ingredients",
-   "certified": false,
-   "name_en": "Lotte Doritos Nacho Cheese",
-   "name_ko": "롯데 도리토스나쵸치즈",
-   "product_type": "과자",
-   "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
-  },
-  {
-   "rank": 14,
-   "status": "halal_ingredients",
-   "certified": false,
-   "name_en": "Dongsuh Oreo White Cream",
-   "name_ko": "동서 오레오화이트크림",
-   "product_type": "과자",
-   "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
-  },
-  {
-   "rank": 15,
    "status": "haram",
    "certified": false,
    "name_en": "Samyang 4 Cheese Buldak (Spicy Fire Chicken) Cup Noodle",
@@ -138,7 +120,34 @@
    "reason": "Contains pork."
   },
   {
+   "rank": 14,
+   "status": "halal_ingredients",
+   "certified": false,
+   "name_en": "Nongshim Saeukkang Shrimp Cracker 90g",
+   "name_ko": "농심 새우깡90g",
+   "product_type": "과자",
+   "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
+  },
+  {
+   "rank": 15,
+   "status": "halal",
+   "certified": false,
+   "name_en": "Haitai Honey Butter Chip 60g",
+   "name_ko": "해태 허니버터칩60g",
+   "product_type": "스낵",
+   "reason": "No pork, beef, chicken, or alcohol was found in this product."
+  },
+  {
    "rank": 16,
+   "status": "halal_ingredients",
+   "certified": false,
+   "name_en": "Dongsuh Oreo White Cream",
+   "name_ko": "동서 오레오화이트크림",
+   "product_type": "과자",
+   "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
+  },
+  {
+   "rank": 17,
    "status": "mashbooh",
    "certified": false,
    "name_en": "Orion Market O Brownie (6 Pack)",
@@ -147,22 +156,13 @@
    "reason": "Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks."
   },
   {
-   "rank": 17,
+   "rank": 18,
    "status": "halal_ingredients",
    "certified": false,
    "name_en": "Pringles Original 110g",
    "name_ko": "프링글스 오리지널110g",
    "product_type": null,
    "reason": "Ingredients are halal. Made in a facility that also handles beef / chicken."
-  },
-  {
-   "rank": 18,
-   "status": "halal",
-   "certified": false,
-   "name_en": "Haitai Honey Butter Chip 60g",
-   "name_ko": "해태 허니버터칩60g",
-   "product_type": "스낵",
-   "reason": "No pork, beef, chicken, or alcohol was found in this product."
   },
   {
    "rank": 19,
@@ -177,19 +177,19 @@
    "rank": 20,
    "status": "halal_ingredients",
    "certified": false,
-   "name_en": "Ottogi Cheese Bokki Cup",
-   "name_ko": "오뚜기 치즈볶이컵",
-   "product_type": "유탕면",
-   "reason": "Ingredients are halal. Made in a facility that also handles pork."
+   "name_en": "Lotte Chic Choc Cookies",
+   "name_ko": "롯데 칙촉",
+   "product_type": "과자",
+   "reason": "Ingredients are halal. Facility info not checked."
   },
   {
    "rank": 21,
-   "status": "halal_ingredients",
+   "status": "mashbooh",
    "certified": false,
-   "name_en": "Nongshim Saeukkang Shrimp Cracker 90g",
-   "name_ko": "농심 새우깡90g",
-   "product_type": "과자",
-   "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
+   "name_en": "Market O Brownie",
+   "name_ko": "마켓오 브라우니",
+   "product_type": "초콜릿가공품",
+   "reason": "Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks. Ingredients are halal. Facility info not checked."
   },
   {
    "rank": 22,
@@ -213,40 +213,13 @@
    "rank": 24,
    "status": "mashbooh",
    "certified": false,
-   "name_en": "Market O Brownie",
-   "name_ko": "마켓오 브라우니",
-   "product_type": "초콜릿가공품",
-   "reason": "Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks. Ingredients are halal. Facility info not checked."
-  },
-  {
-   "rank": 25,
-   "status": "haram",
-   "certified": false,
-   "name_en": "Nongshim Shin Ramyun Rosé Large Bowl",
-   "name_ko": "농심 신라면로제큰사발",
-   "product_type": "용기라면",
-   "reason": "Contains pork."
-  },
-  {
-   "rank": 26,
-   "status": "mashbooh",
-   "certified": false,
-   "name_en": "Orion Chocolate Chip Cookie",
-   "name_ko": "오리온 초코칩쿠키",
-   "product_type": "준초콜릿",
-   "reason": "Contains beef (slaughter method unknown)."
-  },
-  {
-   "rank": 27,
-   "status": "mashbooh",
-   "certified": false,
    "name_en": "Orion Bichobi Chocolate Biscuit 125g",
    "name_ko": "오리온 비쵸비125g",
    "product_type": null,
    "reason": "Contains beef (slaughter method unknown)."
   },
   {
-   "rank": 28,
+   "rank": 25,
    "status": "halal_ingredients",
    "certified": false,
    "name_en": "Pringles Onion 110g",
@@ -255,43 +228,25 @@
    "reason": "Ingredients are halal. Made in a facility that also handles beef / chicken."
   },
   {
-   "rank": 29,
+   "rank": 26,
    "status": "halal_ingredients",
    "certified": false,
-   "name_en": "Samlip Fresh & Full Honey Hotteok",
-   "name_ko": "삼립 신선가득꿀호떡",
-   "product_type": null,
+   "name_en": "Ottogi Cheese Bokki Cup",
+   "name_ko": "오뚜기 치즈볶이컵",
+   "product_type": "유탕면",
    "reason": "Ingredients are halal. Made in a facility that also handles pork."
   },
   {
-   "rank": 30,
-   "status": "halal_ingredients",
-   "certified": false,
-   "name_en": "BAF Honey Butter Almonds 40g",
-   "name_ko": "바프 허니버터아몬드40g",
-   "product_type": null,
-   "reason": "Ingredients are halal. Made in a facility that also handles beef / chicken."
-  },
-  {
-   "rank": 31,
+   "rank": 27,
    "status": "haram",
    "certified": false,
-   "name_en": "Nongshim Shin Ramyun Tumba Large Bowl Noodle",
-   "name_ko": "농심 신라면툼바큰사발면",
+   "name_en": "Nongshim Shin Ramyun Rosé Large Bowl",
+   "name_ko": "농심 신라면로제큰사발",
    "product_type": "용기라면",
    "reason": "Contains pork."
   },
   {
-   "rank": 32,
-   "status": "halal",
-   "certified": false,
-   "name_en": "Snickers Peanut Single",
-   "name_ko": "스니커즈 피넛싱글",
-   "product_type": null,
-   "reason": "No pork, beef, chicken, or alcohol was found in this product."
-  },
-  {
-   "rank": 33,
+   "rank": 28,
    "status": "mashbooh",
    "certified": false,
    "name_en": "Miseong Hershey's Mochi Cookie 90g",
@@ -300,7 +255,43 @@
    "reason": "Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks."
   },
   {
-   "rank": 34,
+   "rank": 29,
+   "status": "halal_ingredients",
+   "certified": false,
+   "name_en": "Lotte Ppangpare Vanilla Ice Cream",
+   "name_ko": "롯데 빵빠레 바닐라",
+   "product_type": "아이스크림",
+   "reason": "Ingredients are halal. Made in a facility that also handles pork."
+  },
+  {
+   "rank": 30,
+   "status": "halal_ingredients",
+   "certified": false,
+   "name_en": "Samlip Fresh & Full Honey Hotteok",
+   "name_ko": "삼립 신선가득꿀호떡",
+   "product_type": null,
+   "reason": "Ingredients are halal. Made in a facility that also handles pork."
+  },
+  {
+   "rank": 31,
+   "status": "mashbooh",
+   "certified": false,
+   "name_en": "Orion Chocolate Chip Cookie",
+   "name_ko": "오리온 초코칩쿠키",
+   "product_type": "준초콜릿",
+   "reason": "Contains beef (slaughter method unknown)."
+  },
+  {
+   "rank": 32,
+   "status": "halal_ingredients",
+   "certified": false,
+   "name_en": "BAF Honey Butter Almonds 40g",
+   "name_ko": "바프 허니버터아몬드40g",
+   "product_type": null,
+   "reason": "Ingredients are halal. Made in a facility that also handles beef / chicken."
+  },
+  {
+   "rank": 33,
    "status": "halal_ingredients",
    "certified": false,
    "name_en": "Pepero",
@@ -309,12 +300,21 @@
    "reason": "Ingredients are halal. Facility info not checked."
   },
   {
+   "rank": 34,
+   "status": "haram",
+   "certified": false,
+   "name_en": "Nongshim Shin Ramyun Tumba Large Bowl Noodle",
+   "name_ko": "농심 신라면툼바큰사발면",
+   "product_type": "용기라면",
+   "reason": "Contains pork."
+  },
+  {
    "rank": 35,
    "status": "halal_ingredients",
    "certified": false,
-   "name_en": "Lotte Kkokkalcorn Savory Flavor",
-   "name_ko": "롯데 꼬깔콘고소한맛",
-   "product_type": "과자",
+   "name_en": "Nongshim Bbangbujang Salt Bread 55g",
+   "name_ko": "농심 빵부장소금빵55g",
+   "product_type": null,
    "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
   },
   {
@@ -330,13 +330,22 @@
    "rank": 37,
    "status": "halal_ingredients",
    "certified": false,
-   "name_en": "Paldo Bibim Myeon Cup (Spicy Cold Noodles)",
-   "name_ko": "팔도 팔도비빔면컵",
-   "product_type": "유탕면",
+   "name_en": "Lotte Kkokkalcorn Savory Flavor",
+   "name_ko": "롯데 꼬깔콘고소한맛",
+   "product_type": "과자",
    "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
   },
   {
    "rank": 38,
+   "status": "halal",
+   "certified": false,
+   "name_en": "Snickers Peanut Single",
+   "name_ko": "스니커즈 피넛싱글",
+   "product_type": null,
+   "reason": "No pork, beef, chicken, or alcohol was found in this product."
+  },
+  {
+   "rank": 39,
    "status": "halal",
    "certified": false,
    "name_en": "Binggrae Banana Milk Unsweetened",
@@ -345,7 +354,7 @@
    "reason": "No pork, beef, chicken, or alcohol was found in this product."
   },
   {
-   "rank": 39,
+   "rank": 40,
    "status": "mashbooh",
    "certified": false,
    "name_en": "Samyang Buldak Bokkeum-myeon (Spicy Chicken Stir-fried Noodles)",
@@ -354,34 +363,7 @@
    "reason": "Contains chicken (slaughter method unknown). Contains meat-named flavoring (source unknown)."
   },
   {
-   "rank": 40,
-   "status": "halal_ingredients",
-   "certified": false,
-   "name_en": "Nongshim Bbangbujang Salt Bread 55g",
-   "name_ko": "농심 빵부장소금빵55g",
-   "product_type": null,
-   "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
-  },
-  {
    "rank": 41,
-   "status": "haram",
-   "certified": false,
-   "name_en": "Ottogi Sesame Ramen Cup",
-   "name_ko": "오뚜기 참깨라면컵",
-   "product_type": "유탕면",
-   "reason": "Contains pork."
-  },
-  {
-   "rank": 42,
-   "status": "mashbooh",
-   "certified": false,
-   "name_en": "Samyang Carbo Buldak Bokkeummyeon (Spicy Fire Chicken Stir-fried Noodles)",
-   "name_ko": "삼양 까르보불닭볶음면",
-   "product_type": "유탕면",
-   "reason": "Contains beef / chicken (slaughter method unknown). Contains meat-named flavoring (source unknown)."
-  },
-  {
-   "rank": 43,
    "status": "mashbooh",
    "certified": false,
    "name_en": "Baskin Robbins Pistachio Cream Mochi Pie 264g",
@@ -390,34 +372,7 @@
    "reason": "Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks."
   },
   {
-   "rank": 44,
-   "status": "halal",
-   "certified": false,
-   "name_en": "Milk Classic Rice Crackers, Milk Flavor",
-   "name_ko": "밀크 클래식 쌀과자 우유맛",
-   "product_type": null,
-   "reason": "No pork, beef, chicken, or alcohol was found in this product."
-  },
-  {
-   "rank": 45,
-   "status": "mashbooh",
-   "certified": false,
-   "name_en": "Lotte Chaltteok Pie Dubai-Style Pistachio Flavor 300g",
-   "name_ko": "롯데 찰떡파이 두바이ST 피스타치오맛 300g",
-   "product_type": null,
-   "reason": "Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks."
-  },
-  {
-   "rank": 46,
-   "status": "mashbooh",
-   "certified": false,
-   "name_en": "Samyang Carbo Buldak Tteokbokki (spicy stir-fried rice cake)",
-   "name_ko": "삼양 까르보불닭떡볶이",
-   "product_type": null,
-   "reason": "Contains chicken (slaughter method unknown). Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks. Contains meat-named flavoring (source unknown)."
-  },
-  {
-   "rank": 47,
+   "rank": 42,
    "status": "mashbooh",
    "certified": false,
    "name_en": "Orion Bichobi Strawberry Biscuit 125g",
@@ -426,22 +381,67 @@
    "reason": "Contains beef (slaughter method unknown)."
   },
   {
+   "rank": 43,
+   "status": "mashbooh",
+   "certified": false,
+   "name_en": "Samyang Carbo Buldak Tteokbokki (spicy stir-fried rice cake)",
+   "name_ko": "삼양 까르보불닭떡볶이",
+   "product_type": null,
+   "reason": "Contains chicken (slaughter method unknown). Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks. Contains meat-named flavoring (source unknown)."
+  },
+  {
+   "rank": 44,
+   "status": "haram",
+   "certified": false,
+   "name_en": "Ottogi Sesame Ramen Cup",
+   "name_ko": "오뚜기 참깨라면컵",
+   "product_type": "유탕면",
+   "reason": "Contains pork."
+  },
+  {
+   "rank": 45,
+   "status": "halal",
+   "certified": false,
+   "name_en": "Milk Classic Rice Crackers, Milk Flavor",
+   "name_ko": "밀크 클래식 쌀과자 우유맛",
+   "product_type": null,
+   "reason": "No pork, beef, chicken, or alcohol was found in this product."
+  },
+  {
+   "rank": 46,
+   "status": "mashbooh",
+   "certified": false,
+   "name_en": "Samyang Carbo Buldak Bokkeummyeon (Spicy Fire Chicken Stir-fried Noodles)",
+   "name_ko": "삼양 까르보불닭볶음면",
+   "product_type": "유탕면",
+   "reason": "Contains beef / chicken (slaughter method unknown). Contains meat-named flavoring (source unknown)."
+  },
+  {
+   "rank": 47,
+   "status": "halal_ingredients",
+   "certified": false,
+   "name_en": "Samlip Mini Honey Yakgwa 140g",
+   "name_ko": "삼립약과 미니꿀약과 140g",
+   "product_type": "기타과자류",
+   "reason": "Ingredients are halal. Made in a facility that also handles pork."
+  },
+  {
    "rank": 48,
    "status": "halal_ingredients",
    "certified": false,
-   "name_en": "Orion Poca Chip Onion 66g",
-   "name_ko": "오리온 포카칩어니언66g",
-   "product_type": "과자",
-   "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
+   "name_en": "Lotte Mini Strawberry Cream Sandwich 5pcs",
+   "name_ko": "롯데 미니딸기크림샌드5입",
+   "product_type": "빵류",
+   "reason": "Ingredients are halal. Made in a facility that also handles pork."
   },
   {
    "rank": 49,
-   "status": "haram",
+   "status": "halal_ingredients",
    "certified": false,
-   "name_en": "Nongshim Kimchi Sabalmyeon (Bowl Noodle)",
-   "name_ko": "농심 김치사발면",
-   "product_type": null,
-   "reason": "Contains pork."
+   "name_en": "Lotte Mini Peanut Cream Sandwich 5pcs",
+   "name_ko": "롯데 미니땅콩크림샌드5입",
+   "product_type": "단팥/크림/소보루빵",
+   "reason": "Ingredients are halal. Made in a facility that also handles pork."
   },
   {
    "rank": 50,
@@ -456,37 +456,37 @@
    "rank": 51,
    "status": "halal_ingredients",
    "certified": false,
-   "name_en": "Lotte Mini Peanut Cream Sandwich 5pcs",
-   "name_ko": "롯데 미니땅콩크림샌드5입",
-   "product_type": "단팥/크림/소보루빵",
-   "reason": "Ingredients are halal. Made in a facility that also handles pork."
+   "name_en": "Paldo Bibim Myeon Cup (Spicy Cold Noodles)",
+   "name_ko": "팔도 팔도비빔면컵",
+   "product_type": "유탕면",
+   "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
   },
   {
    "rank": 52,
-   "status": "mashbooh",
+   "status": "haram",
    "certified": false,
-   "name_en": "Orion Poca Chip Original 66g",
-   "name_ko": "오리온 포카칩오리지널66g",
-   "product_type": "과자",
-   "reason": "Contains beef (slaughter method unknown)."
+   "name_en": "Ottogi Jin Ramen Spicy Cup",
+   "name_ko": "오뚜기 진라면매운컵",
+   "product_type": "유탕면",
+   "reason": "Contains pork."
   },
   {
    "rank": 53,
-   "status": "haram",
+   "status": "halal_ingredients",
    "certified": false,
-   "name_en": "Nongshim Shin Ramyun Black Cup",
-   "name_ko": "농심 신라면블랙컵",
-   "product_type": "유탕면",
-   "reason": "Contains pork."
+   "name_en": "White Cookie Pepero",
+   "name_ko": "화이트쿠키 빼빼로",
+   "product_type": "초콜릿가공품",
+   "reason": "Ingredients are halal. Facility info not checked."
   },
   {
    "rank": 54,
    "status": "halal_ingredients",
    "certified": false,
-   "name_en": "Lotte Mini Strawberry Cream Sandwich 5pcs",
-   "name_ko": "롯데 미니딸기크림샌드5입",
-   "product_type": "빵류",
-   "reason": "Ingredients are halal. Made in a facility that also handles pork."
+   "name_en": "Orion Poca Chip Onion 66g",
+   "name_ko": "오리온 포카칩어니언66g",
+   "product_type": "과자",
+   "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
   },
   {
    "rank": 55,
@@ -501,76 +501,31 @@
    "rank": 56,
    "status": "haram",
    "certified": false,
+   "name_en": "Nongshim Kimchi Sabalmyeon (Bowl Noodle)",
+   "name_ko": "농심 김치사발면",
+   "product_type": null,
+   "reason": "Contains pork."
+  },
+  {
+   "rank": 57,
+   "status": "haram",
+   "certified": false,
    "name_en": "Nongshim Anseong Tangmyun",
    "name_ko": "농심 안성탕면",
    "product_type": "유탕면",
    "reason": "Contains pork."
   },
   {
-   "rank": 57,
-   "status": "mashbooh",
-   "certified": false,
-   "name_en": "Nongshim Fried Udon Big Bowl Cup Noodle",
-   "name_ko": "농심 튀김우동큰사발컵",
-   "product_type": "유탕면",
-   "reason": "Contains beef (slaughter method unknown)."
-  },
-  {
    "rank": 58,
    "status": "mashbooh",
    "certified": false,
-   "name_en": "Lotte Zero Crunch Chocolate Balls 140g",
-   "name_ko": "롯데 제로 크런치 초코볼 140g",
+   "name_en": "Lotte Chaltteok Pie Dubai-Style Pistachio Flavor 300g",
+   "name_ko": "롯데 찰떡파이 두바이ST 피스타치오맛 300g",
    "product_type": null,
    "reason": "Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks."
   },
   {
    "rank": 59,
-   "status": "haram",
-   "certified": false,
-   "name_en": "Nongshim Yukgaejang (Spicy Beef Soup) Bowl Noodle",
-   "name_ko": "농심 육개장사발면",
-   "product_type": null,
-   "reason": "Contains pork."
-  },
-  {
-   "rank": 60,
-   "status": "mashbooh",
-   "certified": false,
-   "name_en": "Samlip Signature Castella",
-   "name_ko": "삼립 시그니처카스테라",
-   "product_type": null,
-   "reason": "Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks."
-  },
-  {
-   "rank": 61,
-   "status": "halal_ingredients",
-   "certified": false,
-   "name_en": "White Cookie Pepero",
-   "name_ko": "화이트쿠키 빼빼로",
-   "product_type": "초콜릿가공품",
-   "reason": "Ingredients are halal. Facility info not checked."
-  },
-  {
-   "rank": 62,
-   "status": "halal",
-   "certified": false,
-   "name_en": "Seoul Chocolate Milk 300ml",
-   "name_ko": "서울 초코우유300ml",
-   "product_type": null,
-   "reason": "No pork, beef, chicken, or alcohol was found in this product."
-  },
-  {
-   "rank": 63,
-   "status": "haram",
-   "certified": false,
-   "name_en": "Ottogi Jin Ramen Spicy Cup",
-   "name_ko": "오뚜기 진라면매운컵",
-   "product_type": "유탕면",
-   "reason": "Contains pork."
-  },
-  {
-   "rank": 64,
    "status": "mashbooh",
    "certified": false,
    "name_en": "Nongshim Saeutang (Shrimp Noodle Soup) Small Cup",
@@ -579,22 +534,67 @@
    "reason": "Contains beef / chicken (slaughter method unknown)."
   },
   {
-   "rank": 65,
+   "rank": 60,
+   "status": "haram",
+   "certified": false,
+   "name_en": "Nongshim Shin Ramyun Black Cup",
+   "name_ko": "농심 신라면블랙컵",
+   "product_type": "유탕면",
+   "reason": "Contains pork."
+  },
+  {
+   "rank": 61,
    "status": "mashbooh",
    "certified": false,
-   "name_en": "Nongshim Sari Gomtang Large Bowl Cup Noodle",
-   "name_ko": "농심 사리곰탕큰사발컵",
-   "product_type": "유탕면",
-   "reason": "Contains beef (slaughter method unknown). Contains meat-named flavoring (source unknown)."
+   "name_en": "Orion Poca Chip Original 66g",
+   "name_ko": "오리온 포카칩오리지널66g",
+   "product_type": "과자",
+   "reason": "Contains beef (slaughter method unknown)."
+  },
+  {
+   "rank": 62,
+   "status": "mashbooh",
+   "certified": false,
+   "name_en": "Lotte Zero Crunch Chocolate Balls 140g",
+   "name_ko": "롯데 제로 크런치 초코볼 140g",
+   "product_type": null,
+   "reason": "Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks."
+  },
+  {
+   "rank": 63,
+   "status": "mashbooh",
+   "certified": false,
+   "name_en": "Samlip Signature Castella",
+   "name_ko": "삼립 시그니처카스테라",
+   "product_type": null,
+   "reason": "Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks."
+  },
+  {
+   "rank": 64,
+   "status": "halal",
+   "certified": false,
+   "name_en": "Seoul Chocolate Milk 300ml",
+   "name_ko": "서울 초코우유300ml",
+   "product_type": null,
+   "reason": "No pork, beef, chicken, or alcohol was found in this product."
+  },
+  {
+   "rank": 65,
+   "status": "halal",
+   "certified": false,
+   "name_en": "Samyang Tangle Big Cup Basil Tomato Protein Pasta",
+   "name_ko": "tangle 큰컵 바질 토마토 프로틴 파스타",
+   "product_type": "컵라면",
+   "reason": "No pork, beef, chicken, or alcohol was found in this product."
   },
   {
    "rank": 66,
    "status": "mashbooh",
    "certified": false,
-   "name_en": "Samlip Moist Cheese Fresh Pang (bread)",
-   "name_ko": "삼립 촉촉치즈후레쉬팡",
-   "product_type": "빵류",
-   "reason": "Contains beef (slaughter method unknown). Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks."
+   "name_en": "Hershey's Choco Almond Chaltteok Pie",
+   "name_ko": "허쉬초코아몬드찰떡파이",
+   "product_type": null,
+   "reason": "Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks."
   },
   {
    "rank": 67,
@@ -607,78 +607,15 @@
   },
   {
    "rank": 68,
-   "status": "halal_ingredients",
+   "status": "mashbooh",
    "certified": false,
-   "name_en": "Orion Choco Songi (Mushroom-Shaped Chocolate Cookie)",
-   "name_ko": "오리온 초코송이",
-   "product_type": "쿠키류",
-   "reason": "Ingredients are halal. Made in a facility that also handles pork."
+   "name_en": "Samlip Moist Cheese Fresh Pang (bread)",
+   "name_ko": "삼립 촉촉치즈후레쉬팡",
+   "product_type": "빵류",
+   "reason": "Contains beef (slaughter method unknown). Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks."
   },
   {
    "rank": 69,
-   "status": "halal_ingredients",
-   "certified": false,
-   "name_en": "Orion Moist Chocolate Chip Cookie",
-   "name_ko": "오리온 촉촉한초코칩",
-   "product_type": "과자",
-   "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
-  },
-  {
-   "rank": 70,
-   "status": "mashbooh",
-   "certified": false,
-   "name_en": "Hershey's Choco Almond Chaltteok Pie",
-   "name_ko": "허쉬초코아몬드찰떡파이",
-   "product_type": null,
-   "reason": "Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks."
-  },
-  {
-   "rank": 71,
-   "status": "mashbooh",
-   "certified": false,
-   "name_en": "Orion Diget Choco",
-   "name_ko": "오리온 다이제초코",
-   "product_type": "초콜릿가공품",
-   "reason": "Contains beef (slaughter method unknown)."
-  },
-  {
-   "rank": 72,
-   "status": "halal_ingredients",
-   "certified": false,
-   "name_en": "Dongsuh Oreo Chocolate Cream",
-   "name_ko": "동서 오레오초콜릿크림",
-   "product_type": "과자",
-   "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
-  },
-  {
-   "rank": 73,
-   "status": "halal_ingredients",
-   "certified": false,
-   "name_en": "Maeil Hershey's Chocolate Drink 235ml",
-   "name_ko": "매일 허쉬초코드링크235ml",
-   "product_type": "저지방가공유",
-   "reason": "Ingredients are halal. Made in a facility that also handles beef / chicken."
-  },
-  {
-   "rank": 74,
-   "status": "haram",
-   "certified": false,
-   "name_en": "Nongshim Spicy Shrimp Kkang 90g (shrimp cracker)",
-   "name_ko": "농심 매운새우깡90g",
-   "product_type": null,
-   "reason": "Contains pork."
-  },
-  {
-   "rank": 75,
-   "status": "halal_ingredients",
-   "certified": false,
-   "name_en": "Nongshim Potato Chip 60g",
-   "name_ko": "농심 포테토칩60g",
-   "product_type": "과자",
-   "reason": "Ingredients are halal. Made in a facility that also handles pork."
-  },
-  {
-   "rank": 76,
    "status": "halal_ingredients",
    "certified": false,
    "name_en": "Lotte Pepero Strawberry 37g",
@@ -687,7 +624,61 @@
    "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
   },
   {
-   "rank": 77,
+   "rank": 70,
+   "status": "mashbooh",
+   "certified": false,
+   "name_en": "Nongshim Fried Udon Big Bowl Cup Noodle",
+   "name_ko": "농심 튀김우동큰사발컵",
+   "product_type": "유탕면",
+   "reason": "Contains beef (slaughter method unknown)."
+  },
+  {
+   "rank": 71,
+   "status": "halal_ingredients",
+   "certified": false,
+   "name_en": "Maeil Hershey's Chocolate Drink 235ml",
+   "name_ko": "매일 허쉬초코드링크235ml",
+   "product_type": "저지방가공유",
+   "reason": "Ingredients are halal. Made in a facility that also handles beef / chicken."
+  },
+  {
+   "rank": 72,
+   "status": "halal_ingredients",
+   "certified": false,
+   "name_en": "Orion Choco Songi (Mushroom-Shaped Chocolate Cookie)",
+   "name_ko": "오리온 초코송이",
+   "product_type": "쿠키류",
+   "reason": "Ingredients are halal. Made in a facility that also handles pork."
+  },
+  {
+   "rank": 73,
+   "status": "haram",
+   "certified": false,
+   "name_en": "Nongshim Spicy Shrimp Kkang 90g (shrimp cracker)",
+   "name_ko": "농심 매운새우깡90g",
+   "product_type": null,
+   "reason": "Contains pork."
+  },
+  {
+   "rank": 74,
+   "status": "haram",
+   "certified": false,
+   "name_en": "Nongshim Yukgaejang (Spicy Beef Soup) Bowl Noodle",
+   "name_ko": "농심 육개장사발면",
+   "product_type": null,
+   "reason": "Contains pork."
+  },
+  {
+   "rank": 75,
+   "status": "halal_ingredients",
+   "certified": false,
+   "name_en": "Dongsuh Oreo Chocolate Cream",
+   "name_ko": "동서 오레오초콜릿크림",
+   "product_type": "과자",
+   "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
+  },
+  {
+   "rank": 76,
    "status": "halal_ingredients",
    "certified": false,
    "name_en": "Lotte Kkokkalcorn Roasted Corn Flavor",
@@ -696,16 +687,43 @@
    "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
   },
   {
-   "rank": 78,
+   "rank": 77,
    "status": "mashbooh",
    "certified": false,
-   "name_en": "Samlip Original Cream Bread",
-   "name_ko": "삼립 정통크림빵",
-   "product_type": "빵류",
-   "reason": "Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks."
+   "name_en": "Orion Diget Choco",
+   "name_ko": "오리온 다이제초코",
+   "product_type": "초콜릿가공품",
+   "reason": "Contains beef (slaughter method unknown)."
+  },
+  {
+   "rank": 78,
+   "status": "halal_ingredients",
+   "certified": false,
+   "name_en": "Nongshim Potato Chip 60g",
+   "name_ko": "농심 포테토칩60g",
+   "product_type": "과자",
+   "reason": "Ingredients are halal. Made in a facility that also handles pork."
   },
   {
    "rank": 79,
+   "status": "halal_ingredients",
+   "certified": false,
+   "name_en": "Dongsuh Ritz Chocolate Sandwich",
+   "name_ko": "동서 리츠샌드초코",
+   "product_type": "과자",
+   "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
+  },
+  {
+   "rank": 80,
+   "status": "halal",
+   "certified": false,
+   "name_en": "Milk Classic Rice Snack (Cheese Flavor) 240g",
+   "name_ko": "밀크클래식 쌀과자(치즈맛) 240g",
+   "product_type": null,
+   "reason": "No pork, beef, chicken, or alcohol was found in this product."
+  },
+  {
+   "rank": 81,
    "status": "mashbooh",
    "certified": false,
    "name_en": "Samyang Carbo Buldak Flat Dangmyeon (Sweet Potato Starch Noodle)",
@@ -714,7 +732,7 @@
    "reason": "Contains chicken (slaughter method unknown). Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks. Contains meat-named flavoring (source unknown)."
   },
   {
-   "rank": 80,
+   "rank": 82,
    "status": "halal_ingredients",
    "certified": false,
    "name_en": "Ottogi Yeul Ramyeon Cup",
@@ -723,7 +741,7 @@
    "reason": "Ingredients are halal. Made in a facility that also handles pork."
   },
   {
-   "rank": 81,
+   "rank": 83,
    "status": "halal_ingredients",
    "certified": false,
    "name_en": "Crown Choco Haim 142g",
@@ -732,31 +750,13 @@
    "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
   },
   {
-   "rank": 82,
+   "rank": 84,
    "status": "halal_ingredients",
    "certified": false,
-   "name_en": "Snow Crab King",
-   "name_ko": "스노우크랩킹",
-   "product_type": "어묵",
-   "reason": "Ingredients are halal. Facility info not checked."
-  },
-  {
-   "rank": 83,
-   "status": "haram",
-   "certified": false,
-   "name_en": "Orion Choco Pie (12 Pack)",
-   "name_ko": "오리온 초코파이12입",
-   "product_type": null,
-   "reason": "Contains pork."
-  },
-  {
-   "rank": 84,
-   "status": "haram",
-   "certified": false,
-   "name_en": "Nongshim Mupama Large Bowl Cup Noodle",
-   "name_ko": "농심 무파마큰사발컵",
-   "product_type": null,
-   "reason": "Contains pork."
+   "name_en": "Nongshim Neoguri Spicy Noodle",
+   "name_ko": "농심 너구리얼큰",
+   "product_type": "유탕면",
+   "reason": "Ingredients are halal. Made in a facility that also handles pork."
   },
   {
    "rank": 85,
@@ -771,40 +771,31 @@
    "rank": 86,
    "status": "mashbooh",
    "certified": false,
-   "name_en": "Orion Cham Bungeoppang (Fish-Shaped Bread Snack) 6 Pack",
-   "name_ko": "오리온 참붕어빵6입",
+   "name_en": "Chewy Chamboong-eo Bread (Fish-shaped Bun)",
+   "name_ko": "쫀득쫀득 참붕어빵",
+   "product_type": "빵류",
+   "reason": "Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks. Ingredients are halal. Facility info not checked."
+  },
+  {
+   "rank": 87,
+   "status": "mashbooh",
+   "certified": false,
+   "name_en": "Hershey's Chocolate Chip Mochi Cookie 240g",
+   "name_ko": "허쉬 초콜릿칩모찌쿠키240g",
+   "product_type": null,
+   "reason": "Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks."
+  },
+  {
+   "rank": 88,
+   "status": "mashbooh",
+   "certified": false,
+   "name_en": "Samlip Original Cream Bread",
+   "name_ko": "삼립 정통크림빵",
    "product_type": "빵류",
    "reason": "Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks."
   },
   {
-   "rank": 87,
-   "status": "halal_ingredients",
-   "certified": false,
-   "name_en": "Dongsuh Ritz Crackers",
-   "name_ko": "동서 리츠크래커",
-   "product_type": "과자",
-   "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
-  },
-  {
-   "rank": 88,
-   "status": "halal_ingredients",
-   "certified": false,
-   "name_en": "Nongshim Neoguri Spicy Noodle",
-   "name_ko": "농심 너구리얼큰",
-   "product_type": "유탕면",
-   "reason": "Ingredients are halal. Made in a facility that also handles pork."
-  },
-  {
    "rank": 89,
-   "status": "halal_ingredients",
-   "certified": false,
-   "name_en": "Binggrae Tteok-bunge Sanwich Ice Cream (fish-shaped waffle with red bean & rice cake)",
-   "name_ko": "빙그레 떡붕어싸만코",
-   "product_type": null,
-   "reason": "Ingredients are halal. Made in a facility that also handles beef / chicken."
-  },
-  {
-   "rank": 90,
    "status": "haram",
    "certified": false,
    "name_en": "Ottogi Jin Ramen Mild Cup",
@@ -813,61 +804,7 @@
    "reason": "Contains pork."
   },
   {
-   "rank": 91,
-   "status": "halal_ingredients",
-   "certified": false,
-   "name_en": "Samyang Gan-Jjamppong Cup Noodle (Spicy Seafood Noodle Soup)",
-   "name_ko": "삼양 간짬뽕컵",
-   "product_type": "유탕면류",
-   "reason": "Ingredients are halal. Made in a facility that also handles pork."
-  },
-  {
-   "rank": 92,
-   "status": "halal",
-   "certified": false,
-   "name_en": "Milk Classic Rice Snack (Cheese Flavor) 240g",
-   "name_ko": "밀크클래식 쌀과자(치즈맛) 240g",
-   "product_type": null,
-   "reason": "No pork, beef, chicken, or alcohol was found in this product."
-  },
-  {
-   "rank": 93,
-   "status": "halal_ingredients",
-   "certified": false,
-   "name_en": "Miseong Hershey's Mini Cookies",
-   "name_ko": "미성 허쉬미니쿠키",
-   "product_type": null,
-   "reason": "Ingredients are halal. Made in a facility that also handles beef / chicken."
-  },
-  {
-   "rank": 94,
-   "status": "mashbooh",
-   "certified": false,
-   "name_en": "Ottogi Ramyeon-bokki Cup (stir-fried ramyeon)",
-   "name_ko": "오뚜기 라면볶이컵",
-   "product_type": "유탕면",
-   "reason": "Contains beef (slaughter method unknown)."
-  },
-  {
-   "rank": 95,
-   "status": "mashbooh",
-   "certified": false,
-   "name_en": "Chewy Chamboong-eo Bread (Fish-shaped Bun)",
-   "name_ko": "쫀득쫀득 참붕어빵",
-   "product_type": "빵류",
-   "reason": "Contains added ethanol (주정). Amount not listed — many halal bodies allow under 0.5% if not from alcoholic drinks. Ingredients are halal. Facility info not checked."
-  },
-  {
-   "rank": 96,
-   "status": "halal",
-   "certified": false,
-   "name_en": "Kit Kat Original 36.5g",
-   "name_ko": "킷캣 오리지널 36.5g",
-   "product_type": null,
-   "reason": "No pork, beef, chicken, or alcohol was found in this product."
-  },
-  {
-   "rank": 97,
+   "rank": 90,
    "status": "mashbooh",
    "certified": false,
    "name_en": "Samyang Buldak Bokkeum-myeon Small Cup Noodles",
@@ -876,7 +813,25 @@
    "reason": "Contains beef / chicken (slaughter method unknown). Contains meat-named flavoring (source unknown)."
   },
   {
-   "rank": 98,
+   "rank": 91,
+   "status": "halal_ingredients",
+   "certified": false,
+   "name_en": "Miseong Hershey's Mini Cookies",
+   "name_ko": "미성 허쉬미니쿠키",
+   "product_type": null,
+   "reason": "Ingredients are halal. Made in a facility that also handles beef / chicken."
+  },
+  {
+   "rank": 92,
+   "status": "halal_ingredients",
+   "certified": false,
+   "name_en": "Snow Crab King",
+   "name_ko": "스노우크랩킹",
+   "product_type": "어묵",
+   "reason": "Ingredients are halal. Facility info not checked."
+  },
+  {
+   "rank": 93,
    "status": "mashbooh",
    "certified": false,
    "name_en": "Orion Swing Chip Gochujang (Fermented Chili Paste) Flavor 60g",
@@ -885,22 +840,67 @@
    "reason": "Contains beef (slaughter method unknown)."
   },
   {
+   "rank": 94,
+   "status": "mashbooh",
+   "certified": false,
+   "name_en": "Nongshim Sari Gomtang Large Bowl Cup Noodle",
+   "name_ko": "농심 사리곰탕큰사발컵",
+   "product_type": "유탕면",
+   "reason": "Contains beef (slaughter method unknown). Contains meat-named flavoring (source unknown)."
+  },
+  {
+   "rank": 95,
+   "status": "halal_ingredients",
+   "certified": false,
+   "name_en": "Miseong Hershey's Hot Chocolate One Cup",
+   "name_ko": "미성 허쉬핫초코원컵",
+   "product_type": null,
+   "reason": "Ingredients are halal. Made in a facility that also handles pork."
+  },
+  {
+   "rank": 96,
+   "status": "halal",
+   "certified": false,
+   "name_en": "Haitai Honey Butter Chip 120g",
+   "name_ko": "해태 허니버터칩120g",
+   "product_type": "과자",
+   "reason": "No pork, beef, chicken, or alcohol was found in this product."
+  },
+  {
+   "rank": 97,
+   "status": "haram",
+   "certified": false,
+   "name_en": "Nongshim Mupama Large Bowl Cup Noodle",
+   "name_ko": "농심 무파마큰사발컵",
+   "product_type": null,
+   "reason": "Contains pork."
+  },
+  {
+   "rank": 98,
+   "status": "halal_ingredients",
+   "certified": false,
+   "name_en": "Samyang Gan-Jjamppong Cup Noodle (Spicy Seafood Noodle Soup)",
+   "name_ko": "삼양 간짬뽕컵",
+   "product_type": "유탕면류",
+   "reason": "Ingredients are halal. Made in a facility that also handles pork."
+  },
+  {
    "rank": 99,
    "status": "halal_ingredients",
    "certified": false,
-   "name_en": "Pringles Hot Spicy 110g",
-   "name_ko": "프링글스 핫스파이시110g",
-   "product_type": null,
-   "reason": "Ingredients are halal. Made in a facility that also handles beef / chicken."
+   "name_en": "Orion Moist Chocolate Chip Cookie",
+   "name_ko": "오리온 촉촉한초코칩",
+   "product_type": "과자",
+   "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
   },
   {
    "rank": 100,
    "status": "halal_ingredients",
    "certified": false,
-   "name_en": "Dongsuh Ritz Chocolate Sandwich",
-   "name_ko": "동서 리츠샌드초코",
-   "product_type": "과자",
-   "reason": "Ingredients are halal. Made in a facility that also handles pork, beef and chicken."
+   "name_en": "Paldo Ari Modern Noodle Vongole Cup 115g",
+   "name_ko": "아리 모던누들 봉골레컵 115g",
+   "product_type": "용기라면",
+   "reason": "Ingredients are halal. Made in a facility that also handles pork."
   }
  ]
 }
