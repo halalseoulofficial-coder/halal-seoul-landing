@@ -1,0 +1,46 @@
+# Tells Bing (and other IndexNow engines; ChatGPT and Copilot search use Bing's index)
+# which pages changed, right after each push to main. Google does not use IndexNow.
+# Source of truth: sitemap.xml. Built into main by build.py from the source branch.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Submit every URL in sitemap.xml'
+        type: boolean
+        default: false
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - name: Submit changed URLs
+        env:
+          KEY: b700d510ce11566c95968140e09fe965
+          ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.all }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, time, urllib.request
+          site = 'https://halalseoul.co.kr'
+          urls = re.findall(r'<loc>([^<]+)</loc>', open('sitemap.xml').read())
+          if os.environ['ALL'] != 'true':
+              try:
+                  changed = set(subprocess.check_output(['git', 'diff', '--name-only', 'HEAD~1', 'HEAD'], text=True).split())
+              except subprocess.CalledProcessError:
+                  changed = set()
+              def f(u):
+                  p = u[len(site):].strip('/')
+                  return (p + '/index.html') if p else 'index.html'
+              urls = [u for u in urls if f(u) in changed]
+          print(len(urls), 'URLs'); print('\n'.join(urls))
+          if not urls: raise SystemExit(0)
+          time.sleep(120)  # let GitHub Pages publish first
+          body = json.dumps({'host': 'halalseoul.co.kr', 'key': os.environ['KEY'],
+                             'keyLocation': f"{site}/{os.environ['KEY']}.txt", 'urlList': urls}).encode()
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', body, {'Content-Type': 'application/json; charset=utf-8'})
+          with urllib.request.urlopen(req) as r: print('IndexNow', r.status)
+          PY

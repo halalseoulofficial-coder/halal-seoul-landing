@@ -14,6 +14,7 @@ GP_BADGE = 'https://play.google.com/intl/en_us/badges/static/images/badges/en_ba
 IG = 'https://www.instagram.com/halalseoul/'
 TT = 'https://www.tiktok.com/@halalseoul'
 MAIL = 'contact@halalseoul.kr'
+INDEXNOW_KEY = 'b700d510ce11566c95968140e09fe965'  # public by design: served at /<key>.txt
 SBS = 'https://news.sbs.co.kr/news/endPage.do?news_id=N1008814181'
 
 def mailto(subject=None):
@@ -235,7 +236,7 @@ ID = dict(
     privacy_label='Kebijakan Privasi',
 )
 
-DESC_EN = 'Visiting Korea? Halal Seoul checks Korean snacks, ramen and convenience store food for Muslim travelers. Free halal scanner app, daily checks and Muslim-friendly Seoul guides.'
+DESC_EN = 'Visiting Korea? Halal Seoul checks Korean snacks, ramen and convenience store food for Muslims. Free halal scanner app and a map of halal restaurants.'
 
 JSONLD = '''<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://halalseoul.co.kr/#org","name":"Halal Seoul","url":"https://halalseoul.co.kr","logo":"https://halalseoul.co.kr/img/c3f76491e520e.png","email":"contact@halalseoul.kr","sameAs":["https://www.instagram.com/halalseoul/","https://www.tiktok.com/@halalseoul","https://apps.apple.com/kr/app/halal-seoul/id6782542645","https://play.google.com/store/apps/details?id=com.halalseoul.app"]},{"@type":"MobileApplication","name":"Halal Seoul","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://halalseoul.co.kr/#org"}}]}</script>
 <link rel="alternate" hreflang="en" href="https://halalseoul.co.kr/">
@@ -244,7 +245,7 @@ JSONLD = '''<script type="application/ld+json">{"@context":"https://schema.org",
 '''
 
 # ---------------------------------------------------------------- about
-ABOUT_DESC = 'Halal Seoul is a Seoul-based guide and app for Muslims in Korea. It reads Korean food labels and gives one of four verdicts: HALAL, HALAL INGREDIENTS, MASHBOOH or HARAM.'
+ABOUT_DESC = 'Halal Seoul is a Seoul-based app for Muslims in Korea. It reads Korean food labels and gives a verdict: HALAL, HALAL INGREDIENTS, MASHBOOH or HARAM.'
 ABOUT_LD = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': [
     {'@type': 'AboutPage', '@id': SITE + '/about#page', 'url': SITE + '/about', 'name': 'About Halal Seoul', 'about': {'@id': SITE + '/#org'}},
     {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Halal Seoul', 'alternateName': '할랄 서울', 'url': SITE, 'logo': SITE + '/img/c3f76491e520e.png', 'email': MAIL,
@@ -438,6 +439,15 @@ def _fill_kr(p):
         body += _kr_html([q['slug'] for q in POSTS if q['slug'] != p['slug']][:3])
     return body
 
+def _seo_title(p):
+    # Very long product-list titles get cut in search results: fall back to the shorter H1 or card title.
+    # Titles up to 100 chars stay as they are (some already rank; don't churn them).
+    import re as _re
+    plain = lambda x: _re.sub(r'<[^>]+>', '', x)
+    if len(plain(p['title'])) <= 100:
+        return p['title']
+    return next((x for x in (p['h1'], p['card']) if len(plain(x)) <= 70), p['card'])
+
 def blog_post(p):
     art = {
         '@context': 'https://schema.org', '@type': 'Article', 'headline': p['h1'], 'datePublished': p['date'],
@@ -460,7 +470,7 @@ def blog_post(p):
 </div>
 {PROG_JS}
 '''
-    page(f"/blog/{p['slug']}/", 'pg-post', p['title'] + ' | Halal Seoul', p['desc'], content, active='/blog/', og=p['cover'], extra_head=extra)
+    page(f"/blog/{p['slug']}/", 'pg-post', _seo_title(p) + ' | Halal Seoul', p['desc'], content, active='/blog/', og=p['cover'], extra_head=extra)
 
 # ---------------------------------------------------------------- llms.txt (summary for AI assistants, llmstxt.org)
 def llms_txt():
@@ -545,6 +555,10 @@ def main():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD.get(u, "2026-12-01")}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     open(os.path.join(DIST, 'llms.txt'), 'w', encoding='utf-8').write(llms_txt())
+    # IndexNow (Bing): key file at the root + workflow on main that submits changed URLs after each push
+    open(os.path.join(DIST, INDEXNOW_KEY + '.txt'), 'w').write(INDEXNOW_KEY)
+    os.makedirs(os.path.join(DIST, '.github', 'workflows'))
+    shutil.copy(os.path.join(ROOT, 'github', 'indexnow.yml'), os.path.join(DIST, '.github', 'workflows', 'indexnow.yml'))
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm)
     open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n\n# Bulk scrapers and SEO crawlers: stay out of the product checks\n' + ''.join(f'User-agent: {b}\n' for b in ('CCBot', 'Bytespider', 'AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'DataForSeoBot', 'PetalBot')) + 'Disallow: /check/\n')
     # 404 page: send old Imweb-style paths home
