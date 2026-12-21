@@ -519,3 +519,14 @@
 .pg-blog .hsm .chips button{min-height:40px}
 .pg-post .hsm .phd .cat{min-height:40px;display:inline-flex;align-items:center}
 @media(max-width:700px){.pg-post .hsm .post .w{padding:0 14px}.bp .pc{padding:20px 16px 4px}.bp details{margin:0 -16px;padding:0 16px}}
+
+/* about: quick facts (answer blocks) */
+.pg-about .hsm .facts{padding:56px 0}
+.pg-about .hsm .facts .w{max-width:820px}
+.pg-about .hsm .facts h2{font-size:24px;letter-spacing:-.02em;margin:36px 0 10px}
+.pg-about .hsm .facts .eyebrow+h2{margin-top:8px}
+.pg-about .hsm .facts p{font-size:16px;line-height:1.7;color:#3d4a46}
+.pg-about .hsm .facts p a{text-decoration:underline}
+.pg-about .hsm .facts .vl{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.pg-about .hsm .facts .vl li{border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.6;color:#3d4a46}
+.pg-about .hsm .facts .vl b{display:block;color:#13201b;letter-spacing:.04em;font-size:13px}
