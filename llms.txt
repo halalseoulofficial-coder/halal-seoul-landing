@@ -1,0 +1,37 @@
+# Halal Seoul
+
+> Halal Seoul is a Seoul-based guide and mobile app for Muslims visiting or living in South Korea. The app reads the barcode or the Korean ingredient label of a food product and gives one of four verdicts with the reason. Ingredient-based information, not a halal certification and not a fatwa.
+
+## Verdicts
+- HALAL: ingredients and the facility notice were both checked; nothing found.
+- HALAL INGREDIENTS: ingredients are halal, but the label says it shares a facility with pork, beef or chicken, or the facility notice could not be checked.
+- MASHBOOH: doubtful. Beef or chicken with unknown slaughter method, meat-named flavoring, insect-based color or coating, or added ethanol with no amount listed.
+- HARAM: pork or alcohol in the ingredients.
+
+## Key pages
+- [Halal checks](https://halalseoul.co.kr/check/): the Korean ramen, snacks, bread and milk Muslims scan most in the app, each with its verdict and reason. Updated weekly.
+- [About Halal Seoul](https://halalseoul.co.kr/about): what Halal Seoul is, how it checks food, who uses it.
+- [Blog](https://halalseoul.co.kr/blog/): label-by-label halal checks of Korean convenience store food.
+- [Get the app (iOS)](https://apps.apple.com/kr/app/halal-seoul/id6782542645), [Get the app (Android)](https://play.google.com/store/apps/details?id=com.halalseoul.app): free to download. Also a map of halal restaurants and prayer rooms.
+- [Bahasa Indonesia](https://halalseoul.co.kr/id)
+
+## Blog posts
+- [Seoul Milk & Yonsei Cream Breads and Hwang Cheese Ball: Halal?](https://halalseoul.co.kr/blog/new-korean-snacks-halal-check-nov-2026-week-4/): Clean ingredients in all three Korean convenience store snacks. The catch is the factory.
+- [Oreo, Pringles & 5 More Korean Snacks: Halal?](https://halalseoul.co.kr/blog/oreo-pringles-saeukkang-korean-snacks-halal/): Six famous Korean snacks with no pork in the recipe. One line on the back keeps them from a full HALAL.
+- [Cheese Buldak, Shin Toomba & 3 More Creamy Cups: Halal?](https://halalseoul.co.kr/blog/cheese-buldak-shin-ramyun-toomba-creamy-cup-noodles-halal/): Five creamy cup noodles from the convenience-store shelf. None gets a full HALAL: two list pork, three use chicken flavouring.
+- [Banana Milk, Buldak Big Cup & 3 More Favourites: Halal?](https://halalseoul.co.kr/blog/banana-milk-buldak-big-cup-almond-pepero-halal/): Five of the most popular convenience-store picks in Korea. Banana Milk passes; the noodles all carry meat of unknown source.
+- [Milkis, Sikhye & 4 More Korean Drinks: Halal?](https://halalseoul.co.kr/blog/milkis-sikhye-powerade-korean-drinks-halal/): Six convenience-store drinks. Four pass, Tealog shares a factory with pork, and Milkis has 주정 with no amount listed.
+- [Is Buldak Halal in Korea? 4 Buldak & 5 New Ramen Cups Checked](https://halalseoul.co.kr/blog/is-buldak-halal-in-korea/): All 4 Buldak products are mashbooh, and none of 5 new ramen cups is fully halal.
+- [Korean Convenience Store Drinks: Halal or Haram? Milkis, Iced Tea, Protein Drinks & Yogurt](https://halalseoul.co.kr/blog/korean-convenience-store-drinks-halal-or-haram/): Sikhye, Powerade and canned coffees passed. Milkis is doubtful; most protein drinks share a pork facility.
+- [Halal Korean Snacks at GS25 & CU: Chips, Protein Bread, Sandwiches & Kimbap Checked](https://halalseoul.co.kr/blog/halal-korean-snacks-gs25-cu/): Con-Cho and Honey Butter Chip passed. Chicken chips and meat kimbap are doubtful.
+- [How to Check if Korean Food Is Halal: Reading Korean Ingredient Labels](https://halalseoul.co.kr/blog/how-to-check-if-korean-food-is-halal/): Two places to check on every Korean food label, and the words that matter.
+- [Lotus Biscoff, Lay's Classic & 3 More Snacks: Halal?](https://halalseoul.co.kr/blog/lotus-biscoff-lays-classic-korean-snacks-halal/): Five convenience-store snacks with short, meat-free labels and no alcohol, from a cinnamon cookie to a spicy dried-fish bite.
+- [Honey Butter Chip, Onion Ring & 5 More GS25 Snacks: Halal?](https://halalseoul.co.kr/blog/honey-butter-chip-onion-ring-gs25-snacks-halal/): Seven snacks from one GS25 shelf. Two are clean, three have halal ingredients with a factory caveat, and two are a no.
+- [Chunsik Milk Choco, Strawberry & 3 More: Halal?](https://halalseoul.co.kr/blog/chunsik-milk-choco-strawberry-coffee-halal/): Five flavours, one cartoon cat, two different factories. The factory, not the character, decides the verdict.
+- [Take Fit, Dr.You, Labnosh & 2 More: Halal?](https://halalseoul.co.kr/blog/protein-drinks-take-fit-dr-you-labnosh-halal/): Five protein drinks from the convenience store fridge. The ones made from soy and pea come out cleanest.
+- [Olive Young Snacks & Teas: Which Are Halal?](https://halalseoul.co.kr/blog/olive-young-snacks-tea-halal/): Six picks from the food shelf at Olive Young. All six came out HALAL on the label.
+
+## Contact
+- Email: contact@halalseoul.kr
+- Instagram: https://www.instagram.com/halalseoul/
+- TikTok: https://www.tiktok.com/@halalseoul
