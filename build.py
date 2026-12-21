@@ -28,8 +28,9 @@ def img(name):
     return f'/img/{name}'
 
 # ---------------------------------------------------------------- shell
-def head(title, desc, path, og='1a3d6bcf9c686.png', lang='en', extra=''):
+def head(title, desc, path, og='1a3d6bcf9c686.png', lang='en', extra='', noindex=False):
     url = SITE + path
+    canon = '<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{url}">'
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -39,7 +40,7 @@ def head(title, desc, path, og='1a3d6bcf9c686.png', lang='en', extra=''):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{url}">
+{canon}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Halal Seoul">
 <meta property="og:title" content="{title}">
@@ -243,6 +244,16 @@ JSONLD = '''<script type="application/ld+json">{"@context":"https://schema.org",
 '''
 
 # ---------------------------------------------------------------- about
+ABOUT_DESC = 'Halal Seoul is a Seoul-based guide and app for Muslims in Korea. It reads Korean food labels and gives one of four verdicts: HALAL, HALAL INGREDIENTS, MASHBOOH or HARAM.'
+ABOUT_LD = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': [
+    {'@type': 'AboutPage', '@id': SITE + '/about#page', 'url': SITE + '/about', 'name': 'About Halal Seoul', 'about': {'@id': SITE + '/#org'}},
+    {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Halal Seoul', 'alternateName': '할랄 서울', 'url': SITE, 'logo': SITE + '/img/c3f76491e520e.png', 'email': MAIL,
+     'description': 'Seoul-based guide and mobile app that checks Korean food labels for Muslims visiting or living in South Korea. Ingredient-based information, not a halal certification.',
+     'address': {'@type': 'PostalAddress', 'addressLocality': 'Dongdaemun-gu, Seoul', 'addressCountry': 'KR'},
+     'areaServed': {'@type': 'Country', 'name': 'South Korea'},
+     'knowsAbout': ['Halal food in Korea', 'Korean food ingredient labels', 'Muslim-friendly travel in Seoul'],
+     'sameAs': [IG, TT, 'https://apps.apple.com/kr/app/halal-seoul/id6782542645', GP]}]}, ensure_ascii=False) + '</script>\n'
+
 def about():
     mosaic = ''.join(f'<div class="mt t{i+1}"><img src="{img(f)}" alt="" loading="lazy"><span>▶</span></div>'
                      for i, f in enumerate(['5ccd937167e29.jpg', '19007315f0e89.jpg', '117d6b13b95b9.jpg', 'c2c2f657170c9.jpg', 'b3eab214ad5cf.jpg', '9a52b332e1a31.jpg']))
@@ -260,6 +271,26 @@ def about():
 <div><b>40+</b><span>countries in our community</span></div>
 <div><b>Free</b><span>halal scanner app</span></div>
 </div></div></section>
+<section class="facts"><div class="w">
+<div class="eyebrow">Quick facts</div>
+<h2 id="what">What is Halal Seoul?</h2>
+<p>Halal Seoul is a Seoul-based guide and mobile app for Muslims visiting or living in South Korea. The app reads the barcode or the Korean ingredient label of a food product and shows whether it is HALAL, HALAL INGREDIENTS, MASHBOOH or HARAM, with the reason. It also maps halal and Muslim-friendly restaurants and prayer rooms.</p>
+<h2 id="verdicts">How does Halal Seoul check Korean food?</h2>
+<p>We read what is printed on the Korean label, the ingredient list and the facility notice, and give one of four verdicts:</p>
+<ul class="vl">
+<li><b>HALAL</b> Ingredients and the facility notice were both checked. Nothing found.</li>
+<li><b>HALAL INGREDIENTS</b> Ingredients are halal, but the label says it shares a facility with pork, beef or chicken, or the facility notice could not be checked.</li>
+<li><b>MASHBOOH</b> Doubtful. Contains beef or chicken (slaughter method unknown), meat-named flavoring, insect-based color or coating, or added ethanol with no amount listed.</li>
+<li><b>HARAM</b> Pork or alcohol in the ingredients.</li>
+</ul>
+<p>Read the full method in <a href="/blog/{S_LABELS}/">How to check if Korean food is halal</a>, or browse <a href="/check/">the most-scanned Korean products, checked</a>.</p>
+<h2 id="certification">Is Halal Seoul a halal certification body?</h2>
+<p>No. Halal Seoul gives ingredient-based information from the label. It is not a halal certificate and not a fatwa. Recipes and factories change, so always check the package in your hand.</p>
+<h2 id="who">Who uses Halal Seoul?</h2>
+<p>Muslim travelers and residents in Korea, mostly from Southeast Asia. About 30K people follow Halal Seoul on Instagram and TikTok, from 40+ countries, and the app has scanned 100K+ Korean food labels.</p>
+<h2 id="get">Where can I get the app?</h2>
+<p>Halal Seoul is free to download on the <a href="{AS}" target="_blank" rel="noopener">App Store</a> and <a href="{GP}" target="_blank" rel="noopener">Google Play</a>. Contact: <a href="mailto:{MAIL}">{MAIL}</a>.</p>
+</div></section>
 <section class="soft"><div class="w">
 <div class="eyebrow">Our work</div><h2>What we do</h2>
 <div class="wgrid">
@@ -345,7 +376,7 @@ def privacy():
 '''
 
 # ---------------------------------------------------------------- blog
-from posts import POSTS  # noqa: E402
+from posts import POSTS, S_LABELS  # noqa: E402
 import checks  # noqa: E402
 
 def _cat(p):
@@ -429,7 +460,37 @@ def blog_post(p):
 </div>
 {PROG_JS}
 '''
-    page(f"/blog/{p['slug']}/", 'pg-post', p['title'] + ' : Halal Seoul Blog', p['desc'], content, active='/blog/', og=p['cover'], extra_head=extra)
+    page(f"/blog/{p['slug']}/", 'pg-post', p['title'] + ' | Halal Seoul', p['desc'], content, active='/blog/', og=p['cover'], extra_head=extra)
+
+# ---------------------------------------------------------------- llms.txt (summary for AI assistants, llmstxt.org)
+def llms_txt():
+    import re as _re
+    txt = lambda h: _re.sub(r'<[^>]+>', '', h).replace('&amp;', '&')
+    posts = ''.join(f"- [{txt(p['h1'])}]({SITE}/blog/{p['slug']}/): {txt(p['dek'])}\n" for p in POSTS)
+    return f'''# Halal Seoul
+
+> Halal Seoul is a Seoul-based guide and mobile app for Muslims visiting or living in South Korea. The app reads the barcode or the Korean ingredient label of a food product and gives one of four verdicts with the reason. Ingredient-based information, not a halal certification and not a fatwa.
+
+## Verdicts
+- HALAL: ingredients and the facility notice were both checked; nothing found.
+- HALAL INGREDIENTS: ingredients are halal, but the label says it shares a facility with pork, beef or chicken, or the facility notice could not be checked.
+- MASHBOOH: doubtful. Beef or chicken with unknown slaughter method, meat-named flavoring, insect-based color or coating, or added ethanol with no amount listed.
+- HARAM: pork or alcohol in the ingredients.
+
+## Key pages
+- [Halal checks]({SITE}/check/): the Korean ramen, snacks, bread and milk Muslims scan most in the app, each with its verdict and reason. Updated weekly.
+- [About Halal Seoul]({SITE}/about): what Halal Seoul is, how it checks food, who uses it.
+- [Blog]({SITE}/blog/): label-by-label halal checks of Korean convenience store food.
+- [Get the app (iOS)](https://apps.apple.com/kr/app/halal-seoul/id6782542645), [Get the app (Android)]({GP}): free to download. Also a map of halal restaurants and prayer rooms.
+- [Bahasa Indonesia]({SITE}/id)
+
+## Blog posts
+{posts}
+## Contact
+- Email: {MAIL}
+- Instagram: {IG}
+- TikTok: {TT}
+'''
 
 # ---------------------------------------------------------------- build
 def main():
@@ -439,11 +500,11 @@ def main():
     shutil.copytree(os.path.join(ROOT, 'img'), os.path.join(DIST, 'img'))
     shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(DIST, 'assets'))
 
-    page('/', 'pg-home', 'Halal Seoul', DESC_EN, home(EN), active=None, overlay=True, extra_head=JSONLD)
+    page('/', 'pg-home', 'Halal Seoul: Halal Food Scanner App for Korea', DESC_EN, home(EN), active=None, overlay=True, extra_head=JSONLD)
     page('/id', 'pg-home', 'Halal Seoul — Cek halal makanan Korea',
          'Aplikasi gratis untuk traveler Muslim di Korea: scan label makanan Korea dan temukan restoran halal terdekat.',
          home(ID), overlay=True, lang='id', extra_head=JSONLD)
-    page('/about', 'pg-about', 'About | Halal Seoul', DESC_EN, about(), active='/about')
+    page('/about', 'pg-about', 'About Halal Seoul: Halal Food Checks for Muslims in Korea', ABOUT_DESC, about(), active='/about', extra_head=ABOUT_LD)
     if False: page('/advertise', 'pg-adv', 'Advertise | Halal Seoul',
          '무슬림 고객, 할랄 서울로 만나세요. 인스타그램·틱톡·할랄 스캐너 앱으로 한국을 찾는 무슬림에게 닿는 광고 — 릴스 광고, 할랄 지도 Partner, 앱 내 노출.',
          advertise(), active='/advertise', lang='ko')
@@ -478,12 +539,16 @@ def main():
     open(os.path.join(DIST, 'CNAME'), 'w').write('halalseoul.co.kr\n')
     open(os.path.join(DIST, '.nojekyll'), 'w').write('')
     urls = ['/', '/id', '/about', '/privacy', '/blog/'] + [f"/blog/{p['slug']}/" for p in POSTS] + (['/reports/'] + [f"/reports/{r['slug']}/" for r in RP] if RP else [])
+    # lastmod: a page's real last content change, not the build date
+    LASTMOD = {'/': '2026-12-21', '/id': '2026-12-01', '/about': '2026-12-21', '/blog/': max(p['date'] for p in POSTS)}
+    LASTMOD.update({f"/blog/{p['slug']}/": p['date'] for p in POSTS})
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
-        f'  <url><loc>{SITE}{u}</loc><lastmod>2026-12-01</lastmod></url>\n' for u in urls) + '</urlset>\n'
+        f'  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD.get(u, "2026-12-01")}</lastmod></url>\n' for u in urls) + '</urlset>\n'
+    open(os.path.join(DIST, 'llms.txt'), 'w', encoding='utf-8').write(llms_txt())
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm)
     open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n\n# Bulk scrapers and SEO crawlers: stay out of the product checks\n' + ''.join(f'User-agent: {b}\n' for b in ('CCBot', 'Bytespider', 'AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'DataForSeoBot', 'PetalBot')) + 'Disallow: /check/\n')
     # 404 page: send old Imweb-style paths home
-    nf = head('Page not found | Halal Seoul', DESC_EN, '/404') + '<body class="pg-404">' + header() + f'''<div class="hsm"><section><div class="w"><div class="eyebrow">404</div><h2>Page not found<span class="en">찾으시는 페이지가 없어요</span></h2><div class="btns"><a class="hbtn" href="/">Go home</a><a class="hbtn ghost" href="/blog/">Blog</a></div></div></section>{foot()}</div></body></html>'''
+    nf = head('Page not found | Halal Seoul', DESC_EN, '/404', noindex=True) + '<body class="pg-404">' + header() + f'''<div class="hsm"><section><div class="w"><div class="eyebrow">404</div><h2>Page not found<span class="en">찾으시는 페이지가 없어요</span></h2><div class="btns"><a class="hbtn" href="/">Go home</a><a class="hbtn ghost" href="/blog/">Blog</a></div></div></section>{foot()}</div></body></html>'''
     open(os.path.join(DIST, '404.html'), 'w', encoding='utf-8').write(nf)
     print('built', len(urls), 'pages')
 
