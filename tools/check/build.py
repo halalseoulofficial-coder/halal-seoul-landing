@@ -207,7 +207,13 @@ def product_page(p, related, month):
 </div></article>
 '''
     title = f"Is {name} Halal? Ingredient Check | Halal Seoul"
+    if len(title) > 60:  # search engines cut titles past ~60 chars
+        title = f"Is {name} Halal? | Halal Seoul"
     desc = f"{lab}: {ans} {name} ({p['name_ko']}) checked from the Korean label by Halal Seoul."
+    if len(desc) > 150:
+        desc = f"{lab}: {ans} Checked from the Korean label by Halal Seoul."
+    if len(desc) > 155:
+        desc = desc[:152].rsplit(' ', 1)[0].rstrip(',.;:') + '…'
     return head(title, desc, path, ld) + body + FOOT
 
 
@@ -240,7 +246,7 @@ document.querySelectorAll('.clist .grp').forEach(function(g){{g.hidden=!g.queryS
 bs.forEach(function(b){{b.onclick=function(){{f=b.dataset.f;bs.forEach(function(x){{x.classList.toggle('on',x===b)}});go()}}}});inp.oninput=function(){{q=inp.value.trim().toLowerCase();go()}}}})();</script>
 '''
     title = "Is It Halal? Korean Ramen, Snacks & Drinks Checked | Halal Seoul"
-    desc = "Halal checks for the Korean ramen, snacks, bread and milk Muslims scan most: the verdict and the reason for each. Ingredient-based check, not a halal certificate."
+    desc = "The Korean ramen, snacks, bread and milk Muslims scan most, each with its halal verdict and the reason. Ingredient-based check, not a halal certificate."
     return head(title, desc, "/check/", ld) + body + FOOT
 
 
