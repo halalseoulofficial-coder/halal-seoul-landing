@@ -1,0 +1,72 @@
+{
+  "slug": "rescene-bake405-cu-breads-halal",
+  "date": "2026-12-04",
+  "ig_urls": ["https://www.instagram.com/p/DggsbCYiH3Q/"],
+  "title": "Are the RESCENE x Bake405 Breads at CU Halal? Cinnamon Roll, Melon Bread and 3 More Checked",
+  "h1": "RESCENE Cinnamon Roll, Melon Bread & 3 More: Halal?",
+  "card": "RESCENE Cinnamon Roll, Melon Bread & 3 More: Halal?",
+  "kicker": "New in stores · Dec 2026",
+  "dek": "Five K-pop member breads at CU, and none of them has meat inside. One small ingredient still keeps four of them doubtful.",
+  "desc": "RESCENE x Bake405 breads at CU: May's Cinnamon Roll has halal ingredients. Melon Bread, Corn Cream Bread, Strawberry Jam Sand and Choco Hotteok are MASHBOOH.",
+  "cover": "cover-new-2026-12-04.jpg",
+  "cover_alt": "Sweet breads on a Korean convenience store bakery shelf",
+  "short_answer": "<strong>May's Cinnamon Roll has halal ingredients</strong>, but it's made in a facility that also handles pork and chicken. <strong>The other four are MASHBOOH</strong>: there's no meat, but each lists added ethanol (주정) with no amount.",
+  "src_line": "CU convenience stores · December 2026",
+  "intro": [],
+  "items": [
+    {
+      "name": "May's Cinnamon Roll",
+      "ko": "메이의 시나몬롤",
+      "verdict": "hi",
+      "note": "Clean recipe; shared facility with pork and chicken",
+      "body": ["The closest of the five to a full HALAL. Nothing haram or doubtful in the ingredient list, but the label says the same facility also handles pork and chicken, so it sits at HALAL INGREDIENTS."],
+      "ingredients": null,
+      "contains": null,
+      "facility": "돼지고기, 닭고기 함유 제품과 같은 제조시설 (요약)"
+    },
+    {
+      "name": "Minami's Melon Bread",
+      "ko": "미나미의 메론빵",
+      "verdict": "m",
+      "note": "Added ethanol (주정), amount not listed",
+      "body": ["A soft bun with a crisp sugar top. No meat or alcoholic drinks, but 주정 (added ethanol) is in the list with no percentage, so we can't say whether it's a tiny processing amount. MASHBOOH."],
+      "ingredients": null,
+      "contains": null,
+      "facility": null
+    },
+    {
+      "name": "Woni's Corn Cream Bread",
+      "ko": "원이의 콘크림빵",
+      "verdict": "m",
+      "note": "Added ethanol (주정), amount not listed",
+      "body": ["Sweet corn cream in a soft roll. Same story as the melon bread: no meat, but added ethanol with no amount given keeps it at MASHBOOH."],
+      "ingredients": null,
+      "contains": null,
+      "facility": null
+    },
+    {
+      "name": "Zena's Strawberry Jam Sand",
+      "ko": "제나의 딸기잼샌드",
+      "verdict": "m",
+      "note": "Added ethanol (주정), amount not listed",
+      "body": ["Strawberry jam sandwiched in bread. The jam and bread are fine, but 주정 shows up without an amount, so it stays MASHBOOH."],
+      "ingredients": null,
+      "contains": null,
+      "facility": null
+    },
+    {
+      "name": "Liv's Choco Hotteok",
+      "ko": "리브의 초코호떡",
+      "verdict": "m",
+      "note": "Added ethanol (주정), amount not listed",
+      "body": ["A chocolate-filled hotteok, the Korean sweet pancake. Flour, chocolate filling, egg and whey, plus 주정 near the end of the list with no amount. MASHBOOH."],
+      "ingredients": "밀가루, 코로네초코필링, 설탕, 키리나코코아필링, 쇼트닝, 전란액, 당류가공품, 효모, 유청, 정제소금, 유화제, 기타가공품, 곡류가공품, 글리세린에스테르, 주정, 쇼트닝, 천일염, 이형제, 혼합제제",
+      "contains": null,
+      "facility": "돼지고기 함유 제품과 같은 제조시설 (요약)"
+    }
+  ],
+  "gallery": null,
+  "tip": {"color": "amber", "title": "💡 Why 주정 makes it MASHBOOH", "text": "주정 is added ethanol, often used to keep bread fresh. Many scholars accept tiny processing amounts that don't come from alcoholic drinks, but Korean labels rarely give the percentage. Without the number we can't confirm either way, so we call it doubtful."},
+  "outro": [],
+  "checked": "Checked December 2026 from the labels on the packs."
+}

@@ -1,0 +1,72 @@
+{
+  "slug": "alfort-maple-corn-oreo-thins-binch-halal",
+  "date": "2026-12-06",
+  "ig_urls": ["https://www.instagram.com/p/Dgl1-tYCGFg/"],
+  "title": "Are Alfort Mini Chocolate, Crown Gold Maple Corn, Oreo Thins Matcha and Binch Hwang Cheese Halal?",
+  "h1": "Alfort, Gold Maple Corn & 3 More Korean Snacks: Halal?",
+  "card": "Alfort, Gold Maple Corn & 3 More Korean Snacks: Halal?",
+  "kicker": "Snacks · Dec 2026",
+  "dek": "Five new snacks people keep scanning in Korea. Two pass, and two surprise: a cheese cookie with beef and a clam ramen with pork.",
+  "desc": "Alfort Mini Chocolate and Crown Gold Maple Corn are HALAL. Oreo Thins Matcha has halal ingredients, Binch Hwang Cheese is MASHBOOH, Real Clam Jjamppong is HARAM.",
+  "cover": "cover-new-2026-12-06.jpg",
+  "cover_alt": "Cookies and snacks on a Korean convenience store shelf",
+  "short_answer": "<strong>Alfort Mini Chocolate and Crown Gold Maple Corn are HALAL.</strong> Oreo Thins Matcha has halal ingredients but shares a factory with pork, Binch Hwang Cheese is MASHBOOH, and <strong>Real Clam Jjamppong ramen is HARAM</strong>.",
+  "src_line": "Korean convenience stores · December 2026",
+  "intro": [],
+  "items": [
+    {
+      "name": "Alfort Mini Chocolate",
+      "ko": "알포트 미니 초콜릿",
+      "verdict": "h",
+      "note": "Biscuit and milk chocolate; nothing haram, no meat in the factory",
+      "body": ["The little sailing-ship chocolate biscuits. Sugar, flour, milk powder, cocoa and vegetable fats, with no meat, gelatin or alcohol and no meat in the facility line. HALAL."],
+      "ingredients": "설탕, 밀가루, 전지분유, 코코아매스, 쇼트닝, 전립분, 식물성유지, 코코아버터, 유화제, 팽창제, 정제소금, 합성향료, d-토코페롤",
+      "contains": null,
+      "facility": null
+    },
+    {
+      "name": "Crown Gold Maple Corn",
+      "ko": "크라운 골드 메이플콘",
+      "verdict": "h",
+      "note": "Corn snack with maple syrup and butter",
+      "body": ["A puffed corn snack coated in maple syrup, caramel and butter. Dairy is fine, and there's no meat or alcohol on the label. HALAL."],
+      "ingredients": "옥분, 설탕, 혼합식용유, 가공버터, 메이플시럽, 캐러멜소스, 버터혼합분말, 가당연유, 결정셀룰로스, 가공소금, 카라멜색소, 정제소금, 향료, 팽창제제, 유화제 (요약)",
+      "contains": null,
+      "facility": null
+    },
+    {
+      "name": "Oreo Thins Matcha",
+      "ko": "오레오 씬즈 말차",
+      "verdict": "hi",
+      "note": "Clean recipe; factory also handles pork, beef and chicken",
+      "body": ["The thin Oreo with a matcha cream. Nothing haram in the recipe, but the factory line lists pork, beef and chicken, so it's HALAL INGREDIENTS."],
+      "ingredients": "밀가루, 설탕, 분당, 식물성유지, 가공유지, 말차블렌드, 말차분말, 혼합분유, 코코아분말, 물엿, 포도당, 옥수수전분, 정제소금, 팽창제, 향료, 레시틴, 바닐린 (요약)",
+      "contains": null,
+      "facility": "돼지고기, 쇠고기, 닭고기 함유 제품과 같은 제조시설 (요약)"
+    },
+    {
+      "name": "Lotte Binch x Hwang Cheese",
+      "ko": "빈츠 X 황치즈",
+      "verdict": "m",
+      "note": "Beef listed in the allergy line; slaughter unknown",
+      "body": ["A cheese twist on the Binch chocolate biscuit. The surprise is beef in the allergy line, likely from a flavour base, and the label doesn't say how it was slaughtered. MASHBOOH."],
+      "ingredients": "빈츠황치즈스위트, 밀가루, 설탕, 쇼트닝, 기타가공품, 당류가공품, 크림치즈분말, 산도조절제, 향료, 정제소금, 체다치즈분말, 유청단백분말, 혼합제제, 레시틴, 효소제",
+      "contains": "쇠고기 (요약)",
+      "facility": null
+    },
+    {
+      "name": "Real Clam Jjamppong Ramen",
+      "ko": "놀라운라면 리얼바지락짬뽕",
+      "verdict": "x",
+      "note": "Seafood noodle soup, but the seasoning contains pork",
+      "body": ["With clams on the front, this spicy seafood ramen looks safe. The seasoning contains pork, so it's HARAM. A good reminder that seafood flavours still need a label check."],
+      "ingredients": "소맥분, 바지락, 변성전분, 팜유, 해물건더기블럭, 정제소금, 바지락육수분말, 바지락엑기스분말, L-글루탐산나트륨, 복합조미식품, 백설탕, 고춧가루, 후추분말, 소스, 향미유 등",
+      "contains": "돼지고기",
+      "facility": null
+    }
+  ],
+  "gallery": null,
+  "tip": null,
+  "outro": [],
+  "checked": "Checked December 2026 from the labels on the packs."
+}
