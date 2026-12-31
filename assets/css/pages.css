@@ -174,7 +174,7 @@
 .pg-blog .hsm .card:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .pg-blog .hsm .card p{margin-top:8px;font-size:16px;color:#4e5968;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pg-blog .hsm .card .dm{margin-top:12px}
-.pg-blog .hsm [hidden]{display:none!important}
+.pg-blog .hsm [hidden],.pg-check .hsm [hidden]{display:none!important}
 @media(max-width:900px){
 .pg-blog .hsm .bl-top{padding:44px 0 0}.pg-blog .hsm .feat{margin-top:28px}.pg-blog .hsm .bl-top p{font-size:17px}
 .pg-blog .hsm .feat{grid-template-columns:1fr;gap:22px;padding-bottom:40px}
