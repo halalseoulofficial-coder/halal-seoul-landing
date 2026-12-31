@@ -58,7 +58,9 @@ def head(title, desc, path, og='1a3d6bcf9c686.png', lang='en', extra='', noindex
 {extra}</head>
 '''
 
-NAV = [('/about', 'ABOUT'), ('/#app', 'GET THE APP'), ('/check/', 'HALAL CHECK'), ('/blog/', 'BLOG'), ('/reports/', 'REPORTS')]
+# Reports tab taken down 2026-12-31 (Seungmin). Set REPORTS_ON = True to bring back the tab, pages, PDFs and sitemap lines.
+REPORTS_ON = False
+NAV = [('/about', 'ABOUT'), ('/#app', 'GET THE APP'), ('/check/', 'HALAL CHECK'), ('/blog/', 'BLOG')] + ([('/reports/', 'REPORTS')] if REPORTS_ON else [])
 # /check/ pages are built on the main branch by tools/check/build.py (weekly refresh PR); deploy.sh keeps them.
 
 SHORT = {'GET THE APP': '<span class="nl">GET&nbsp;THE&nbsp;</span>APP', 'HALAL CHECK': '<span class="nl">HALAL&nbsp;</span>CHECK'}
@@ -533,8 +535,16 @@ def main():
 
     # Reports (Korean, for brands and institutions)
     import reports as _rp
-    RP = _rp.load()
-    shutil.copytree(os.path.join(ROOT, 'reports', 'files'), os.path.join(DIST, 'reports', 'files'))
+    RP = _rp.load() if REPORTS_ON else []
+    if not REPORTS_ON:  # old links (/reports/, /reports/<slug>/) go to the home page, not a 404
+        for u in ['/reports/'] + [f"/reports/{r['slug']}/" for r in _rp.load()]:
+            os.makedirs(os.path.join(DIST, u.strip('/')), exist_ok=True)
+            open(os.path.join(DIST, u.strip('/'), 'index.html'), 'w').write(
+                f'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+                f'<meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="{SITE}/"><title>Halal Seoul</title></head>'
+                f'<body><a href="/">Halal Seoul</a></body></html>\n')
+    if REPORTS_ON:
+        shutil.copytree(os.path.join(ROOT, 'reports', 'files'), os.path.join(DIST, 'reports', 'files'))
     for r in RP:
         shutil.copy(os.path.join(ROOT, 'reports', 'files', 'cover-' + r['slug'] + '.jpg'), os.path.join(DIST, 'img', 'report-' + r['slug'] + '.jpg'))
     if RP:

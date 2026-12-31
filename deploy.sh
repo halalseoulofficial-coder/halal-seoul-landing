@@ -25,5 +25,10 @@ for f in terms.html refund-policy.html; do
   [ -f "$SITE/$f" ] && sed -i 's#<span>사업장주소: 서울 동대문구 이문로9가길 14 (이문동) 506호</span><span>연락처: 07080955734</span>#<span>사업장주소: 서울 동대문구 이문로9가길 14 (이문동)</span>#' "$SITE/$f"
 done
 [ -d "$SITE/check" ] && find "$SITE/check" -name index.html -exec sed -i "s#\(base\|pages\)\.css?v=[0-9a-f]*#\1.css?v=$CSSV#g" {} +
+# Reports tab is off (build.py REPORTS_ON): drop the REPORTS link from /check/ pages and their builder too
+if grep -q "^REPORTS_ON = False" build.py; then
+  [ -d "$SITE/check" ] && find "$SITE/check" -name index.html -exec sed -i 's#<a href="/reports/">REPORTS</a>##g' {} +
+  [ -f "$SITE/tools/check/build.py" ] && sed -i 's#<a href="/reports/">REPORTS</a>##g' "$SITE/tools/check/build.py"
+fi
 git add -A && git commit -q -m "${1:-Update site}" && git pull -q --rebase origin main 2>/dev/null; git push -q origin HEAD:main && echo "deployed main" || { echo "MAIN PUSH FAILED"; exit 1; }
 cd "$SRC" && git add -A && git commit -q -m "${1:-Update site} (source)" || true; git push -q origin HEAD:source && echo "pushed source"
