@@ -22,36 +22,42 @@
         {
           "name": "Beksul Olive Oil",
           "verdict": "halal",
-          "image_url": "https://halalseoul.co.kr/magazine/0102/p01.jpg"
+          "image_url": "https://halalseoul.co.kr/magazine/0102/p01.jpg",
+          "barcode": "8801007093437"
         },
         {
           "name": "Beksul Sesame Oil",
           "verdict": "halal",
-          "image_url": "https://halalseoul.co.kr/magazine/0102/p02.jpg"
+          "image_url": "https://halalseoul.co.kr/magazine/0102/p02.jpg",
+          "barcode": "8801007441375"
         },
         {
           "name": "Otoki Gold Mayonnaise",
           "verdict": "halal_ingredients",
           "image_url": "https://halalseoul.co.kr/magazine/0102/p03.jpg",
-          "reason": "Label warns of a shared factory with pork."
+          "reason": "Label warns of a shared factory with pork.",
+          "barcode": "8801045969176"
         },
         {
           "name": "Chungjungone Low Sugar Oyster Sauce",
           "verdict": "halal_ingredients",
           "image_url": "https://halalseoul.co.kr/magazine/0102/p04.jpg",
-          "reason": "Label warns of a shared factory with pork."
+          "reason": "Label warns of a shared factory with pork.",
+          "barcode": "8801052132068"
         },
         {
           "name": "Sindang-dong Tteokbokki Snack",
           "verdict": "halal_ingredients",
           "image_url": "https://halalseoul.co.kr/magazine/0102/p05.jpg",
-          "reason": "Label warns of a shared factory with pork."
+          "reason": "Label warns of a shared factory with pork.",
+          "barcode": "8801019613647"
         },
         {
           "name": "Sindang-dong Jjajang Snack",
           "verdict": "mashbooh",
           "image_url": "https://halalseoul.co.kr/magazine/0102/p06.jpg",
-          "reason": "Beef, slaughter not confirmed."
+          "reason": "Beef, slaughter not confirmed.",
+          "barcode": "8801019613937"
         },
         {
           "name": "Buldak Sauce",
@@ -63,7 +69,8 @@
           "name": "Otoki Ketchup",
           "verdict": "mashbooh",
           "image_url": "https://halalseoul.co.kr/magazine/0102/p08.jpg",
-          "reason": "Added ethanol (주정)."
+          "reason": "Added ethanol (주정).",
+          "barcode": "8801045100012"
         },
         {
           "name": "Chungjungone Soy Sauce",
@@ -103,39 +110,46 @@
         {
           "name": "Honey Butter Chip",
           "verdict": "halal",
-          "image_url": "https://halalseoul.co.kr/magazine/1226/p01.jpg"
+          "image_url": "https://halalseoul.co.kr/magazine/1226/p01.jpg",
+          "barcode": "8801019606540"
         },
         {
           "name": "Saeukkang",
           "verdict": "halal_ingredients",
-          "image_url": "https://halalseoul.co.kr/magazine/1226/p02.jpg"
+          "image_url": "https://halalseoul.co.kr/magazine/1226/p02.jpg",
+          "barcode": "8801043065450"
         },
         {
           "name": "Kkokkalcorn",
           "verdict": "halal_ingredients",
-          "image_url": "https://halalseoul.co.kr/magazine/1226/p03.jpg"
+          "image_url": "https://halalseoul.co.kr/magazine/1226/p03.jpg",
+          "barcode": "8801062861903"
         },
         {
           "name": "Postick",
           "verdict": "halal_ingredients",
-          "image_url": "https://halalseoul.co.kr/magazine/1226/p04.jpg"
+          "image_url": "https://halalseoul.co.kr/magazine/1226/p04.jpg",
+          "barcode": "8801043036436"
         },
         {
           "name": "O!Gamja Gratin",
           "verdict": "mashbooh",
-          "image_url": "https://halalseoul.co.kr/magazine/1226/p05.jpg"
+          "image_url": "https://halalseoul.co.kr/magazine/1226/p05.jpg",
+          "barcode": "8801117752804"
         },
         {
           "name": "Spicy Saeukkang",
           "verdict": "haram",
           "image_url": "https://halalseoul.co.kr/magazine/1226/p06.jpg",
-          "reason": "Contains pork."
+          "reason": "Contains pork.",
+          "barcode": "8801043065405"
         },
         {
           "name": "Buldak Original",
           "verdict": "mashbooh",
           "image_url": "https://halalseoul.co.kr/magazine/1226/p07.jpg",
-          "reason": "Chicken and beef, slaughter not confirmed."
+          "reason": "Chicken and beef, slaughter not confirmed.",
+          "barcode": "8801073210363"
         },
         {
           "name": "Carbonara Buldak",
@@ -147,13 +161,15 @@
           "name": "Cheese Buldak",
           "verdict": "mashbooh",
           "image_url": "https://halalseoul.co.kr/magazine/1226/p09.jpg",
-          "reason": "Chicken and beef, slaughter not confirmed."
+          "reason": "Chicken and beef, slaughter not confirmed.",
+          "barcode": "8801073210967"
         },
         {
           "name": "Rosé Buldak",
           "verdict": "mashbooh",
           "image_url": "https://halalseoul.co.kr/magazine/1226/p10.jpg",
-          "reason": "Chicken and beef, slaughter not confirmed."
+          "reason": "Chicken and beef, slaughter not confirmed.",
+          "barcode": "8801073212619"
         }
       ]
     }
