@@ -85,18 +85,20 @@ def dash(c):
     d = c["dash"]
     series = [T.ACT_H, T.SCAN_H, T.PER_H, T.NODATA_H, T.TOUR_H, T.NH_H]
     rows = ""
+    n = len(d["months"]); bw = min(9, round((46 - 2.4 * (n - 1)) / n, 2))
+    rev = getattr(T.D, "REVISION_IDX", 3)
     for idx, ((name, words), hs) in enumerate(zip(d["rows"], series)):
         bars = ""
         for i, h in enumerate(hs):
-            st = f"width:9mm;height:{h}%;background:{G}"
-            if idx == 5 and i == 3:
-                st = f"width:9mm;height:{h}%;background:repeating-linear-gradient(135deg,{G} 0 1.1mm,#fff 1.1mm 1.9mm);outline:0.5pt solid {G};outline-offset:-0.5pt"
+            st = f"width:{bw}mm;height:{h}%;background:{G}"
+            if idx == 5 and i >= rev:
+                st = f"width:{bw}mm;height:{h}%;background:repeating-linear-gradient(135deg,{G} 0 1.1mm,#fff 1.1mm 1.9mm);outline:0.5pt solid {G};outline-offset:-0.5pt"
             bars += f'<div style="{st}"></div>'
         rows += f'''<div style="display:grid;grid-template-columns:40mm 46mm 1fr;column-gap:7mm;align-items:center;padding:4.2mm 0;border-top:0.5pt solid {LINE}">
 <div style="font-size:10.6pt;font-weight:700;color:{DEEP};line-height:1.35">{name}</div>
 <div style="display:flex;align-items:flex-end;gap:2.4mm;height:15mm">{bars}</div>
 <div style="font-size:10pt;line-height:1.62;color:{TXT};text-wrap:pretty">{words}</div></div>'''
-    ml = "".join(f'<div style="width:9mm;text-align:center">{m}</div>' for m in d["months"])
+    ml = "".join(f'<div style="width:{bw}mm;text-align:center">{m}</div>' for m in d["months"])
     return f'''<section class="page"><div class="col"><div class="rh">{c["heads"][1]}</div>
 <h2 style="font-size:27pt;line-height:1.36;margin-top:24mm">{d["title"]}</h2>
 <p class="lead">{d["body"]}</p>
@@ -177,19 +179,31 @@ def who(c):
 
 def gap(c):
     d = c["gap"]
-    empty = {1, 5, 7, 10, 14, 16, 20, 23}
+    empty = set(d.get("grid_empty_idx", [1, 5, 7, 10, 14, 16, 20, 23]))
+    n = len(c["dash"]["months"]); mw = min(10, round((58 - 3 * (n - 1)) / n, 2))
     cells = "".join(
         f'<div style="width:23.5mm;height:12mm;border:0.7pt dashed {NOD};display:flex;align-items:center;justify-content:center;font-size:7.8pt;color:{NOTE}">{d["grid_empty"]}</div>' if i in empty else f'<div>{B.barcode(i + 3, 23.5, 12)}</div>'
         for i in range(24))
-    months = "".join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:1.8mm"><div style="width:10mm;height:{h*0.48}mm;background:{G if i>1 else "#b7cbc3"}"></div><div style="font-size:8.8pt;color:{SUB}">{m}</div></div>' for i, (m, h) in enumerate(zip(c["dash"]["months"], T.NODATA_H)))
+    months = "".join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:1.8mm"><div style="width:{mw}mm;height:{h*0.48}mm;background:{G if i>1 else "#b7cbc3"}"></div><div style="font-size:8.8pt;color:{SUB}">{m}</div></div>' for i, (m, h) in enumerate(zip(c["dash"]["months"], T.NODATA_H)))
     return f'''<section class="page"><div class="col">{head(c, 5, d)}
 <div class="push"><div class="lab">{d["grid_title"]}</div>
 <div style="display:grid;grid-template-columns:repeat(6,23.5mm);column-gap:4.9mm;row-gap:4mm">{cells}</div>
 <div style="display:grid;grid-template-columns:58mm 1fr;column-gap:12mm;margin-top:9mm;padding-top:4mm;border-top:0.8pt solid {G};align-items:end">
- <div><div class="lab">{d["month_title"]}</div><div style="display:flex;gap:4mm;align-items:flex-end">{months}</div></div>
+ <div><div class="lab">{d["month_title"]}</div><div style="display:flex;gap:3mm;align-items:flex-end">{months}</div></div>
  <div><div class="lab">{d["search_lead"]}</div><div style="font-size:12.5pt;font-weight:600;color:{DEEP};line-height:1.55;text-wrap:balance">{d["search"]}</div></div>
 </div></div>
 </div>{foot(c, 7)}</section>'''
+
+def vbar(counts, step=10):
+    """Cumulative verdict counts -> bar widths rounded to `step`% (largest remainder, sums to 100)."""
+    if not counts:
+        return None
+    keys = [("HARAM", "haram"), ("MASHBOOH", "mashbooh"), ("HALAL", "halal"), ("HI", "hi"), ("NA", "unknown")]
+    tot = sum(counts.values()); raw = [(k, 100 * counts.get(s, 0) / tot / step) for k, s in keys]
+    base = {k: int(v) for k, v in raw}; left = 100 // step - sum(base.values())
+    for k, v in sorted(raw, key=lambda kv: -(kv[1] - int(kv[1])))[:left]:
+        base[k] += 1
+    return [(k, base[k] * step) for k, _ in keys if base[k]]
 
 def verdict(c):
     d = c["verdict"]
@@ -201,8 +215,8 @@ def verdict(c):
     return f'''<section class="page">
 <div style="position:absolute;right:0;top:0;width:38mm;height:297mm;display:flex;flex-direction:column">{seg}</div>
 <div class="col" style="width:128mm">{head(c, 6, d)}
-<div class="push"><div class="lab">{d["row_scan"]}</div>{bar([("HARAM",40),("MASHBOOH",40),("HALAL",15),("HI",5)])}
-<div class="lab" style="margin-top:6mm">{d["row_buy"]}</div>{bar([("HARAM",10),("MASHBOOH",45),("HALAL",30),("HI",5),("NA",10)])}
+<div class="push"><div class="lab">{d["row_scan"]}</div>{bar(vbar(getattr(T.D, "CUM_SCAN_VERDICT", None)) or [("HARAM",40),("MASHBOOH",40),("HALAL",15),("HI",5)])}
+<div class="lab" style="margin-top:6mm">{d["row_buy"]}</div>{bar(vbar(getattr(T.D, "CUM_BUY_VERDICT", None)) or [("HARAM",10),("MASHBOOH",45),("HALAL",30),("HI",5),("NA",10)])}
 {leg}<div class="note" style="margin-top:7mm">{d["note"]}</div></div>
 </div>{foot(c, 8)}</section>'''
 
