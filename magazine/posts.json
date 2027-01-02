@@ -1,0 +1,161 @@
+{
+  "posts": [
+    {
+      "code": "DhrJzeWCKHY",
+      "title": "10 Korean sauces and snacks. Only 2 are halal.",
+      "posted_on": "2027-01-02",
+      "topic": "Sauces",
+      "cover_url": "https://halalseoul.co.kr/magazine/0102/s01.jpg",
+      "slides": [
+        "https://halalseoul.co.kr/magazine/0102/s01.jpg",
+        "https://halalseoul.co.kr/magazine/0102/s02.jpg",
+        "https://halalseoul.co.kr/magazine/0102/s03.jpg",
+        "https://halalseoul.co.kr/magazine/0102/s04.jpg",
+        "https://halalseoul.co.kr/magazine/0102/s05.jpg",
+        "https://halalseoul.co.kr/magazine/0102/s06.jpg",
+        "https://halalseoul.co.kr/magazine/0102/s07.jpg",
+        "https://halalseoul.co.kr/magazine/0102/s08.jpg"
+      ],
+      "short_answer": "Only the two oils came back HALAL. Three are HALAL INGREDIENTS with a shared factory warning, and five are MASHBOOH because of meat we could not confirm or added ethanol.",
+      "products_title": "All 10 products",
+      "products": [
+        {
+          "name": "Beksul Olive Oil",
+          "verdict": "halal",
+          "image_url": "https://halalseoul.co.kr/magazine/0102/p01.jpg"
+        },
+        {
+          "name": "Beksul Sesame Oil",
+          "verdict": "halal",
+          "image_url": "https://halalseoul.co.kr/magazine/0102/p02.jpg"
+        },
+        {
+          "name": "Otoki Gold Mayonnaise",
+          "verdict": "halal_ingredients",
+          "image_url": "https://halalseoul.co.kr/magazine/0102/p03.jpg",
+          "reason": "Label warns of a shared factory with pork."
+        },
+        {
+          "name": "Chungjungone Low Sugar Oyster Sauce",
+          "verdict": "halal_ingredients",
+          "image_url": "https://halalseoul.co.kr/magazine/0102/p04.jpg",
+          "reason": "Label warns of a shared factory with pork."
+        },
+        {
+          "name": "Sindang-dong Tteokbokki Snack",
+          "verdict": "halal_ingredients",
+          "image_url": "https://halalseoul.co.kr/magazine/0102/p05.jpg",
+          "reason": "Label warns of a shared factory with pork."
+        },
+        {
+          "name": "Sindang-dong Jjajang Snack",
+          "verdict": "mashbooh",
+          "image_url": "https://halalseoul.co.kr/magazine/0102/p06.jpg",
+          "reason": "Beef, slaughter not confirmed."
+        },
+        {
+          "name": "Buldak Sauce",
+          "verdict": "mashbooh",
+          "image_url": "https://halalseoul.co.kr/magazine/0102/p07.jpg",
+          "reason": "Chicken and beef, slaughter not confirmed."
+        },
+        {
+          "name": "Otoki Ketchup",
+          "verdict": "mashbooh",
+          "image_url": "https://halalseoul.co.kr/magazine/0102/p08.jpg",
+          "reason": "Added ethanol (주정)."
+        },
+        {
+          "name": "Chungjungone Soy Sauce",
+          "verdict": "mashbooh",
+          "image_url": "https://halalseoul.co.kr/magazine/0102/p09.jpg",
+          "reason": "Added ethanol (주정)."
+        },
+        {
+          "name": "Haechandle Gochujang",
+          "verdict": "mashbooh",
+          "image_url": "https://halalseoul.co.kr/magazine/0102/p10.jpg",
+          "reason": "Added ethanol (주정)."
+        }
+      ]
+    },
+    {
+      "code": "DhZIITXFxCf",
+      "title": "Halal or not? 6 chips and 4 Buldak cups",
+      "posted_on": "2026-12-26",
+      "topic": "Snacks",
+      "cover_url": "https://halalseoul.co.kr/magazine/1226/s01.jpg",
+      "slides": [
+        "https://halalseoul.co.kr/magazine/1226/s01.jpg",
+        "https://halalseoul.co.kr/magazine/1226/s02.jpg",
+        "https://halalseoul.co.kr/magazine/1226/s03.jpg",
+        "https://halalseoul.co.kr/magazine/1226/s04.jpg",
+        "https://halalseoul.co.kr/magazine/1226/s05.jpg",
+        "https://halalseoul.co.kr/magazine/1226/s06.jpg",
+        "https://halalseoul.co.kr/magazine/1226/s07.jpg",
+        "https://halalseoul.co.kr/magazine/1226/s08.jpg",
+        "https://halalseoul.co.kr/magazine/1226/s09.jpg",
+        "https://halalseoul.co.kr/magazine/1226/s10.jpg"
+      ],
+      "short_answer": "Honey Butter Chip is HALAL and three chips are HALAL INGREDIENTS. Spicy Saeukkang is HARAM because it contains pork, and all 4 Buldak cups are MASHBOOH.",
+      "products_title": "All 10 products",
+      "products": [
+        {
+          "name": "Honey Butter Chip",
+          "verdict": "halal",
+          "image_url": "https://halalseoul.co.kr/magazine/1226/p01.jpg"
+        },
+        {
+          "name": "Saeukkang",
+          "verdict": "halal_ingredients",
+          "image_url": "https://halalseoul.co.kr/magazine/1226/p02.jpg"
+        },
+        {
+          "name": "Kkokkalcorn",
+          "verdict": "halal_ingredients",
+          "image_url": "https://halalseoul.co.kr/magazine/1226/p03.jpg"
+        },
+        {
+          "name": "Postick",
+          "verdict": "halal_ingredients",
+          "image_url": "https://halalseoul.co.kr/magazine/1226/p04.jpg"
+        },
+        {
+          "name": "O!Gamja Gratin",
+          "verdict": "mashbooh",
+          "image_url": "https://halalseoul.co.kr/magazine/1226/p05.jpg"
+        },
+        {
+          "name": "Spicy Saeukkang",
+          "verdict": "haram",
+          "image_url": "https://halalseoul.co.kr/magazine/1226/p06.jpg",
+          "reason": "Contains pork."
+        },
+        {
+          "name": "Buldak Original",
+          "verdict": "mashbooh",
+          "image_url": "https://halalseoul.co.kr/magazine/1226/p07.jpg",
+          "reason": "Chicken and beef, slaughter not confirmed."
+        },
+        {
+          "name": "Carbonara Buldak",
+          "verdict": "mashbooh",
+          "image_url": "https://halalseoul.co.kr/magazine/1226/p08.jpg",
+          "reason": "Chicken and beef, slaughter not confirmed."
+        },
+        {
+          "name": "Cheese Buldak",
+          "verdict": "mashbooh",
+          "image_url": "https://halalseoul.co.kr/magazine/1226/p09.jpg",
+          "reason": "Chicken and beef, slaughter not confirmed."
+        },
+        {
+          "name": "Rosé Buldak",
+          "verdict": "mashbooh",
+          "image_url": "https://halalseoul.co.kr/magazine/1226/p10.jpg",
+          "reason": "Chicken and beef, slaughter not confirmed."
+        }
+      ]
+    }
+  ]
+}
